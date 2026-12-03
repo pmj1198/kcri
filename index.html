@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>한국커리어정책연구소</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-soft: #f1f5f9;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-light: #64748b;
+    --border: #e2e8f0;
+    --primary: #14243e;
+    --primary-soft: #1e3a5f;
+    --accent: #0f766e;
+    --accent-soft: #ccfbf1;
+    --gold: #b45309;
+    --gold-soft: #fef3c7;
+    --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    --radius: 16px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-soft: #1b2640;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-light: #94a3b8;
+      --border: #27344f;
+      --primary: #e2e8f0;
+      --primary-soft: #93c5fd;
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.14);
+      --gold: #fbbf24;
+      --gold-soft: rgba(251, 191, 36, 0.14);
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: calc(32px + env(safe-area-inset-bottom));
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .container {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Header / Nav */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  @media (prefers-color-scheme: dark) {
+    .topbar { background: rgba(11, 17, 32, 0.88); }
+  }
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 60px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+    color: var(--primary);
+  }
+  .brand-logo-wrap {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 3px 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    flex-shrink: 0;
+  }
+  .brand-logo-img {
+    height: 30px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+  }
+  .hero-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+  @media (min-width: 820px) {
+    .hero-layout { grid-template-columns: 1.35fr 0.65fr; }
+  }
+  .hero-emblem-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 18px 20px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    text-align: center;
+    max-width: 320px;
+  }
+  .hero-emblem-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+  }
+  .brand-sub {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-light);
+    letter-spacing: 0.02em;
+  }
+  .nav-links {
+    display: none;
+    gap: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .nav-links a:hover { color: var(--accent); }
+  @media (min-width: 760px) {
+    .nav-links { display: flex; }
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #101e36 0%, #1b365d 55%, #0f5257 100%);
+    color: #ffffff;
+    padding: 52px 0 48px;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: clamp(26px, 4.5vw, 40px);
+    line-height: 1.25;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 14px;
+    max-width: 720px;
+  }
+  .hero p {
+    font-size: clamp(15px, 2vw, 17px);
+    color: rgba(255, 255, 255, 0.86);
+    max-width: 660px;
+    margin-bottom: 24px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 11px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: #14b8a6; color: #042f2e; }
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 32px;
+  }
+  @media (min-width: 680px) {
+    .hero-stats { grid-template-columns: repeat(4, 1fr); }
+  }
+  .stat-box {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .stat-num { font-size: 20px; font-weight: 800; color: #5eead4; }
+  .stat-label { font-size: 12.5px; color: rgba(255, 255, 255, 0.82); margin-top: 2px; }
+
+  /* Sections */
+  section { padding: 44px 0; }
+  .sec-head { margin-bottom: 24px; }
+  .sec-kicker {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .sec-title {
+    font-size: clamp(21px, 3vw, 27px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+  .sec-desc {
+    font-size: 14.5px;
+    color: var(--text-muted);
+    max-width: 680px;
+  }
+
+  /* Grid Cards */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 720px) {
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .card-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+  .card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+    letter-spacing: -0.015em;
+  }
+  .card p {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: var(--surface-soft);
+    color: var(--text-muted);
+  }
+
+  /* R&D Highlight */
+  .rnd-section {
+    background: var(--surface-soft);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .rnd-hero-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .pill-gold {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--gold-soft);
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .stage-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  @media (min-width: 680px) {
+    .stage-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 960px) {
+    .stage-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  .stage-item {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .stage-step {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .stage-title { font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+  .stage-meta { font-size: 12.5px; color: var(--text-muted); }
+
+  .deck-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .deck-pill {
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  /* Profile */
+  .profile-wrap {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  @media (min-width: 760px) {
+    .profile-wrap { grid-template-columns: 280px 1fr; }
+  }
+  .profile-photo-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .profile-photo {
+    width: 168px;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin: 0 auto 14px;
+    display: block;
+    background: var(--surface-soft);
+  }
+  .profile-name { font-size: 20px; font-weight: 800; color: var(--primary); }
+  .profile-role { font-size: 13.5px; color: var(--accent); font-weight: 600; margin-top: 2px; }
+  .profile-certs {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    text-align: left;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .profile-certs li { list-style: none; margin-bottom: 6px; padding-left: 14px; position: relative; }
+  .profile-certs li::before { content: "•"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+  .career-list {
+    display: grid;
+    gap: 10px;
+  }
+  .career-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  @media (min-width: 560px) {
+    .career-row {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+  .career-org { font-size: 14.5px; font-weight: 700; color: var(--primary); }
+  .career-pos { font-size: 13.5px; color: var(--text-muted); font-weight: 500; }
+  .career-period { font-size: 12.5px; color: var(--text-light); font-weight: 600; white-space: nowrap; }
+
+  /* Filterable Portfolio */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .filter-btn {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-btn.active {
+    background: var(--primary);
+    color: var(--bg);
+    border-color: var(--primary);
+  }
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 680px) {
+    .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .pf-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px 16px;
+  }
+  .pf-item.hidden { display: none; }
+  .pf-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .pf-cat {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .pf-date { font-size: 12px; color: var(--text-light); font-weight: 600; }
+  .pf-title { font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 3px; }
+  .pf-desc { font-size: 13.5px; color: var(--text-muted); }
+
+  .partners-box {
+    margin-top: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+  }
+  .partners-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13.5px;
+  }
+  .partners-row:last-child { border-bottom: none; }
+  @media (min-width: 640px) {
+    .partners-row { grid-template-columns: 120px 1fr; gap: 12px; }
+  }
+  .partners-label { font-weight: 700; color: var(--primary); }
+  .partners-val { color: var(--text-muted); }
+
+  /* Contact & Company Info */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 720px) {
+    .contact-grid { grid-template-columns: 1.2fr 1fr; }
+  }
+  .info-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .info-table th {
+    text-align: left;
+    padding: 9px 10px 9px 0;
+    color: var(--text-light);
+    font-weight: 600;
+    width: 115px;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+  }
+  .info-table td {
+    padding: 9px 0;
+    color: var(--text);
+    font-weight: 500;
+    border-bottom: 1px solid var(--border);
+  }
+  .info-table tr:last-child th,
+  .info-table tr:last-child td { border-bottom: none; }
+
+  .contact-cta {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    background: linear-gradient(135deg, #14243e, #1e3a5f);
+    color: #ffffff;
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  .contact-cta h3 { font-size: 18px; font-weight: 800; color: #ffffff; margin-bottom: 6px; }
+  .contact-cta p { font-size: 13.5px; color: rgba(255, 255, 255, 0.82); }
+  .contact-links { display: flex; flex-direction: column; gap: 8px; }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 0 12px;
+    font-size: 12.5px;
+    color: var(--text-light);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a href="#top" class="brand">
+      <span class="brand-logo-wrap">
+        <img class="brand-logo-img" src="logo2.png" alt="KCPI 한국커리어정책연구소 로고">
+      </span>
+      <span>
+        한국커리어정책연구소
+        <span class="brand-sub">PEOPLE · OPPORTUNITY · BETTER SOCIETY</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#services">핵심 사업</a>
+      <a href="#rnd">교구 연구개발</a>
+      <a href="#director">대표 소개</a>
+      <a href="#portfolio">수행 실적</a>
+      <a href="#contact">기관 정보·문의</a>
+    </nav>
+  </div>
+</header>
+
+<section id="top" class="hero">
+  <div class="container">
+    <div class="hero-layout">
+      <div>
+        <div class="hero-badge">사람의 가능성을, 더 나은 사회로 · 교육서비스업 (930915)</div>
+        <h1>진로를 명확하게, 취업을 자신있게</h1>
+        <p>
+          한국커리어정책연구소는 인력개발정책학 전문성과 현장 상담·강의 경험을 바탕으로,
+          학교·대학·공공기관 맞춤형 진로·취업 교육과 이주배경·정책 교육 프로그램 및 자체 교구를 연구·개발합니다.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">출강·사업 협업 문의</a>
+          <a href="#rnd" class="btn btn-ghost">교구 R&amp;D · 성장 로드맵</a>
+        </div>
+      </div>
+      <div class="hero-emblem-card">
+        <img src="logo1.png" alt="한국커리어정책연구소 공식 심볼 로고">
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-box">
+        <div class="stat-num">2026.09.17</div>
+        <div class="stat-label">개업일 (충남 천안 · 일반과세자)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">세금계산서</div>
+        <div class="stat-label">공공기관·대학 공식 계약 가능</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">1급 자격</div>
+        <div class="stat-label">직업상담사 · 사회복지사</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">4단계 교구</div>
+        <div class="stat-label">체류자격 진로설계 시리즈</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-kicker">Core Business</div>
+      <h2 class="sec-title">핵심 사업 분야</h2>
+      <p class="sec-desc">공공·교육 현장의 수요에 맞춘 5대 핵심 역량을 중심으로 위탁사업, 출강, 컨설팅, 교구 개발을 수행합니다.</p>
+    </div>
+
+    <div class="grid-3">
+      <article class="card">
+        <div class="card-icon">🧭</div>
+        <h3>진로설계 · 취업 컨설팅</h3>
+        <p>초·중·고, 대학생, 구직청년, 중장년을 대상으로 맞춤형 진로탐색, 1:1 입사지원서·자소서 첨삭, 모의면접 클리닉 및 소그룹 집단상담을 운영합니다.</p>
+        <div class="tag-list">
+          <span class="tag">대학일자리센터</span>
+          <span class="tag">AI 활용 취업</span>
+          <span class="tag">모의면접</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">🌏</div>
+        <h3>이주배경 · 유학생 진로교육</h3>
+        <p>외국 국적 학생과 이주배경 청소년·유학생을 위해 체류자격(비자) 기반 진로·진학·취업 설계 교육과 지역 가족센터·교육청 연계 워크숍을 진행합니다.</p>
+        <div class="tag-list">
+          <span class="tag">체류자격 진로</span>
+          <span class="tag">다문화 청소년</span>
+          <span class="tag">유학생 정주</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">🏛️</div>
+        <h3>참여형 정책 · 노동인권 교육</h3>
+        <p>청소년·청년이 직접 참여하는 모의 조례 제정, 참여예산 실습, 전생애 노동인권 및 정책 이해 워크숍을 체험형 커리큘럼으로 제공합니다.</p>
+        <div class="tag-list">
+          <span class="tag">모의 조례</span>
+          <span class="tag">참여예산</span>
+          <span class="tag">노동교육</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">🧩</div>
+        <h3>직업심리검사 · 취약계층 상담</h3>
+        <p>흥미·적성·가치관·강점지능 검사 해석과 함께 경계선지능 청년 등 취업취약계층을 위한 눈높이 맞춤 직무·진로 프로그램을 설계합니다.</p>
+        <div class="tag-list">
+          <span class="tag">진로심리검사</span>
+          <span class="tag">취약계층</span>
+          <span class="tag">효과성 분석</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">📦</div>
+        <h3>교육 프로그램 · 교구 R&amp;D</h3>
+        <p>현장 강의 노하우와 정책·이론 근거를 결합해 보드게임·카드형 진로교구와 강사 지도서를 자체 연구·개발하고 공공기관 보급을 추진합니다.</p>
+        <div class="tag-list">
+          <span class="tag">자체 교구 제작</span>
+          <span class="tag">커리큘럼 개발</span>
+          <span class="tag">위탁연구</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">🤖</div>
+        <h3>생성형 AI 실무 · 종사자 교육</h3>
+        <p>직업상담사·고용서비스 종사자와 직장인을 대상으로 생성형 AI 활용 직업상담 'A to Z' 및 AI 기반 업무 생산성 향상 실습을 진행합니다.</p>
+        <div class="tag-list">
+          <span class="tag">AI 직업상담</span>
+          <span class="tag">보수교육</span>
+          <span class="tag">실습 워크숍</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="rnd" class="rnd-section">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-kicker">Research &amp; Development</div>
+      <h2 class="sec-title">지속적 연구·개발: 자체 교구 시리즈</h2>
+      <p class="sec-desc">일회성 강의에 그치지 않고, 최신 법·제도와 진로이론을 반영한 참여형 교육 교구를 지속적으로 연구·개발하고 있습니다.</p>
+    </div>
+
+    <div class="rnd-hero-card">
+      <span class="pill-gold">2027년판 개발 진행 중 · 핵심 R&amp;D 프로젝트</span>
+      <h3 style="font-size: 20px; font-weight: 800; color: var(--primary); margin-bottom: 8px;">
+        「내 길 찾기 카드: 비자와 진로」 (체류자격 기반 진로설계 교구)
+      </h3>
+      <p style="font-size: 14.5px; color: var(--text-muted);">
+        이주배경 아동·청소년과 외국인 유학생이 복잡한 체류자격(비자) 제도와 진로·취업 경로를
+        어려운 행정 용어 대신 쉬운 한국어와 사례 활동으로 자연스럽게 익히도록 설계한 연구소 첫 자체 교구입니다.
+      </p>
+
+      <div class="stage-grid">
+        <div class="stage-item">
+          <div class="stage-step">1단계 · 초등 저학년</div>
+          <div class="stage-title">첫걸음</div>
+          <div class="stage-meta">1~2학년·한글 미해득 학생 대상 · 나와 우리 동네의 일 (40분 × 2차시)</div>
+        </div>
+        <div class="stage-item">
+          <div class="stage-step">2단계 · 초등 고학년</div>
+          <div class="stage-title">주니어</div>
+          <div class="stage-meta">3~6학년 대상 · 나의 힘과 두 가지 말 (40분 × 4차시)</div>
+        </div>
+        <div class="stage-item">
+          <div class="stage-step">3단계 · 중·고등</div>
+          <div class="stage-title">청소년판</div>
+          <div class="stage-meta">중3~고3·학교 밖 청소년 대상 · 비자와 진로 경로 (3회기)</div>
+        </div>
+        <div class="stage-item">
+          <div class="stage-step">4단계 · 대학·청년</div>
+          <div class="stage-title">유학생판</div>
+          <div class="stage-meta">어학당·대학·구직 졸업생 대상 · 졸업에서 취업까지 (3회기)</div>
+        </div>
+      </div>
+
+      <div class="deck-pills">
+        <span class="deck-pill">비자 카드 12장 (F·D·E·G·귀화)</span>
+        <span class="deck-pill">진로 경로 카드 16장</span>
+        <span class="deck-pill">지원기관 카드 16장</span>
+        <span class="deck-pill">인물 사례 카드 12장</span>
+        <span class="deck-pill">질문 카드 24장</span>
+        <span class="deck-pill">「내 경험 강점 지도」·경로판·활동지</span>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom: 16px;">
+      <div class="card">
+        <h3>학술 이론과 정책 근거 기반 설계</h3>
+        <p>사회인지진로이론(SCCT), 진로결정 자기효능감, 지식의 자원(Funds of Knowledge), Gottfredson 제한타협이론과 교육부·법무부·여가부 최신 정책을 체계적으로 반영했습니다.</p>
+      </div>
+      <div class="card">
+        <h3>연 2회 최신 법·제도 검증 체계</h3>
+        <p>49개 핵심 항목을 근거 대장으로 관리하며 매년 2월·8월 정기 점검을 통해 체류자격·취업·훈련 기준의 변경 사항을 교구와 지도서에 지속 반영합니다.</p>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="stage-step">1년차 · 기반 구축</div>
+        <h3>교구 시안 개발 · 사업자 전환</h3>
+        <p>기존 대학·기관 강의·컨설팅 실적을 연구소 공식 계약 체계로 전환하고, 진로 및 정책교육 자체 교구 시안을 개발합니다.</p>
+      </div>
+      <div class="card">
+        <div class="stage-step">2년차 · 기관 보급</div>
+        <h3>교구 납품 · 공공 위탁 확대</h3>
+        <p>자체 교구를 완성해 학교·기관 납품을 개시하고, 대규모 프로젝트 수주 시 협력강사 용역 투입 체계로 위탁사업을 확대합니다.</p>
+      </div>
+      <div class="card">
+        <div class="stage-step">3년차 · 출판 확장</div>
+        <h3>지도서 단행본 출판 · 보급</h3>
+        <p>현장 검증을 마친 교육 프로그램 지도서를 단행본으로 출판하고, 교구·콘텐츠의 온라인 및 전국 기관 보급을 추진합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="director">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-kicker">Leadership</div>
+      <h2 class="sec-title">대표 소개</h2>
+      <p class="sec-desc">현장과 연구를 함께 잇는 진로·취업교육 전문가 박미정 대표가 직접 연구하고 강의합니다.</p>
+    </div>
+
+    <div class="profile-wrap">
+      <aside class="profile-photo-card">
+        <img class="profile-photo" src="image1.png" alt="한국커리어정책연구소 박미정 대표">
+        <div class="profile-name">박미정</div>
+        <div class="profile-role">대표 · 진로·취업교육 전문가</div>
+        <ul class="profile-certs">
+          <li>숙명여자대학교 일반대학원 인력개발정책학 박사(수료)</li>
+          <li>직업상담사 1급 · 사회복지사 1급 · 평생교육사 2급</li>
+          <li>이민정책 · 이주배경 청소년 · 경력개발 연구</li>
+          <li>전직서비스 관련 도서 공동집필 참여</li>
+          <li>인권 · 학교폭력예방교육 전문 강의</li>
+        </ul>
+      </aside>
+
+      <div class="career-list">
+        <div class="career-row">
+          <div>
+            <div class="career-org">한국커리어정책연구소</div>
+            <div class="career-pos">대표 (진로·정책 연구, 교구 개발, 기업·기관 출강)</div>
+          </div>
+          <div class="career-period">2026.09 ~ 현재</div>
+        </div>
+        <div class="career-row">
+          <div>
+            <div class="career-org">㈜마이오퍼</div>
+            <div class="career-pos">취업전담이사</div>
+          </div>
+          <div class="career-period">2026.03 ~ 현재</div>
+        </div>
+        <div class="career-row">
+          <div>
+            <div class="career-org">충남경제진흥원</div>
+            <div class="career-pos">취업전문강사</div>
+          </div>
+          <div class="career-period">2026.03 ~ 현재</div>
+        </div>
+        <div class="career-row">
+          <div>
+            <div class="career-org">한국기술교육대학교 고용서비스인재교육추진단</div>
+            <div class="career-pos">보조강사 (고용서비스 종사자 AI 실습 교육)</div>
+          </div>
+          <div class="career-period">2024.06 ~ 현재</div>
+        </div>
+        <div class="career-row">
+          <div>
+            <div class="career-org">한국진로적성검사연구원 / 오엠알커리어넷</div>
+            <div class="career-pos">진로연구강사 (전국 초·중·고 검사 해석 및 활동 강의)</div>
+          </div>
+          <div class="career-period">2023.09 ~ 현재</div>
+        </div>
+        <div class="career-row">
+          <div>
+            <div class="career-org">서울특별시교육청</div>
+            <div class="career-pos">초·중·고 진로특강 및 멘토링 강사</div>
+          </div>
+          <div class="career-period">2023.08 ~ 현재</div>
+        </div>
+        <div class="career-row">
+          <div>
+            <div class="career-org">前 한국기술교육대학교 잡카페</div>
+            <div class="career-pos">취업상담 컨설턴트</div>
+          </div>
+          <div class="career-period">2022.03 ~ 2024.04</div>
+        </div>
+        <div class="career-row">
+          <div>
+            <div class="career-org">前 한숲복지재단 / 前 ㈜한국평생교육원</div>
+            <div class="career-pos">노인교육 총괄 / 교육운영팀 이사</div>
+          </div>
+          <div class="career-period">2011.07 ~ 2019.09</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio" style="background: var(--surface-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-kicker">Track Record</div>
+      <h2 class="sec-title">주요 출강 · 컨설팅 실적</h2>
+      <p class="sec-desc">분야별 버튼을 눌러 대학·학교·기관별 주요 수행 실적을 확인해 보세요.</p>
+    </div>
+
+    <div class="filter-bar" role="tablist" aria-label="실적 분류">
+      <button class="filter-btn active" data-filter="all" type="button">전체</button>
+      <button class="filter-btn" data-filter="univ" type="button">대학 컨설팅</button>
+      <button class="filter-btn" data-filter="school" type="button">초·중·고 진로</button>
+      <button class="filter-btn" data-filter="org" type="button">기관 · 지자체</button>
+    </div>
+
+    <div class="portfolio-grid" id="pfGrid">
+      <div class="pf-item" data-cat="org">
+        <div class="pf-top"><span class="pf-cat">기관·지자체</span><span class="pf-date">2026.03 ~ 현재</span></div>
+        <div class="pf-title">충남경제진흥원</div>
+        <div class="pf-desc">찾아가는 진로특강(순천향대·논산폴리텍대 등) 및 취업박람회 자소서 컨설팅(백석대)</div>
+      </div>
+      <div class="pf-item" data-cat="univ">
+        <div class="pf-top"><span class="pf-cat">대학 컨설팅</span><span class="pf-date">2026.06 ~ 10</span></div>
+        <div class="pf-title">순천향대학교</div>
+        <div class="pf-desc">교양과목 연계 입사지원서 컨설팅 및 취업워크숍 진행</div>
+      </div>
+      <div class="pf-item" data-cat="univ">
+        <div class="pf-top"><span class="pf-cat">대학 컨설팅</span><span class="pf-date">2025.04 ~ 2026.06</span></div>
+        <div class="pf-title">부천대학교</div>
+        <div class="pf-desc">간호학·유아교육학과 온라인 입사지원서 컨설팅</div>
+      </div>
+      <div class="pf-item" data-cat="univ">
+        <div class="pf-top"><span class="pf-cat">대학 컨설팅</span><span class="pf-date">2024.05 ~ 2026.06</span></div>
+        <div class="pf-title">선문대학교</div>
+        <div class="pf-desc">AI 자소서 프로그램 활용 취업 컨설팅 및 면접지도</div>
+      </div>
+      <div class="pf-item" data-cat="org">
+        <div class="pf-top"><span class="pf-cat">기관·지자체</span><span class="pf-date">2024.06 ~ 현재</span></div>
+        <div class="pf-title">한국기술교육대학교 능력개발교육원</div>
+        <div class="pf-desc">고용서비스 종사자 보수·신규 과정(생성형 AI 활용 직업상담 A to Z) 보조</div>
+      </div>
+      <div class="pf-item" data-cat="school">
+        <div class="pf-top"><span class="pf-cat">초·중·고 진로</span><span class="pf-date">2023.08 ~ 현재</span></div>
+        <div class="pf-title">서울시교육청 · 한국진로적성검사연구원</div>
+        <div class="pf-desc">전국 초·중·고 진로직업교육, 진로심리검사 해석 및 멘토링 강의</div>
+      </div>
+      <div class="pf-item" data-cat="univ">
+        <div class="pf-top"><span class="pf-cat">대학 컨설팅</span><span class="pf-date">2022.03 ~ 2025.11</span></div>
+        <div class="pf-title">한국기술교육대 · 남서울대 · 동서울대 · 한국폴리텍대</div>
+        <div class="pf-desc">자소서 첨삭, 면접 클리닉, 실전취업전략캠프, AI 기반 자기소개서 특강</div>
+      </div>
+      <div class="pf-item" data-cat="school">
+        <div class="pf-top"><span class="pf-cat">초·중·고 진로</span><span class="pf-date">2023.12 ~ 2024.09</span></div>
+        <div class="pf-title">세종장영실고 · 대구전자공고 · 천안북일고</div>
+        <div class="pf-desc">이력서·자소서·대입 면접 특강, MBTI 기반 취업 특강, 진로 스트레스 관리</div>
+      </div>
+      <div class="pf-item" data-cat="org">
+        <div class="pf-top"><span class="pf-cat">기관·지자체</span><span class="pf-date">2020.12</span></div>
+        <div class="pf-title">천안YWCA 여성인력개발센터</div>
+        <div class="pf-desc">지역산업맞춤형 일자리사업 취업상담 및 구직자 컨설팅</div>
+      </div>
+      <div class="pf-item" data-cat="school">
+        <div class="pf-top"><span class="pf-cat">초·중·고 진로</span><span class="pf-date">2011 ~ 2014</span></div>
+        <div class="pf-title">(주)한국평생교육원</div>
+        <div class="pf-desc">특성화고 취업캠프 운영 및 재취업 컨설팅(입사서류 클리닉)</div>
+      </div>
+    </div>
+
+    <div class="partners-box">
+      <div class="partners-row">
+        <div class="partners-label">대학교</div>
+        <div class="partners-val">한국기술교육대 · 선문대 · 순천향대 · 남서울대 · 동서울대 · 부천대 · 서일대 · 수원대 · 한국폴리텍대(서울·논산) 등 다수</div>
+      </div>
+      <div class="partners-row">
+        <div class="partners-label">중·고등학교</div>
+        <div class="partners-val">천안북일고 · 세종장영실고 · 대구전자공고 · 진천상업고 · 대천여상 · 동아마이스터고 · 장항공고 등 다수</div>
+      </div>
+      <div class="partners-row">
+        <div class="partners-label">초등학교</div>
+        <div class="partners-val">망월초 · 송원초 · 모충초 · 천안봉서초 · 서울하늘초 · 구즉초 · 불당초 등 다수</div>
+      </div>
+      <div class="partners-row">
+        <div class="partners-label">공공·교육기관</div>
+        <div class="partners-val">충남경제진흥원 · 한국기술교육대 능력개발교육원 · 대전생명복지관 · 평송청소년문화센터 · 여성새로일하기센터 · 여성인력개발센터 · 현대직업전문학교 등 다수</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-kicker">Organization &amp; Contact</div>
+      <h2 class="sec-title">연구소 정보 및 문의</h2>
+      <p class="sec-desc">출강, 교육 위탁, 컨설팅, 자체 교구 협업 및 정부사업 파트너십 문의를 환영합니다.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="card">
+        <table class="info-table">
+          <tr>
+            <th>상호</th>
+            <td>한국커리어정책연구소 (KCPI)</td>
+          </tr>
+          <tr>
+            <th>대표자</th>
+            <td>박미정</td>
+          </tr>
+          <tr>
+            <th>개업일</th>
+            <td>2026년 9월 17일</td>
+          </tr>
+          <tr>
+            <th>사업자번호</th>
+            <td>773-06-03640</td>
+          </tr>
+          <tr>
+            <th>사업자 유형</th>
+            <td>개인사업자 (일반과세자 · 세금계산서 발행 가능)</td>
+          </tr>
+          <tr>
+            <th>업태 · 종목</th>
+            <td>교육서비스업 · 기타 교육지원 서비스업, 교육관련 자문 및 평가업</td>
+          </tr>
+          <tr>
+            <th>소재지</th>
+            <td>충청남도 천안시 서북구 쌍용대로 67, 4층 403호(쌍용동, 인화빌딩)</td>
+          </tr>
+          <tr>
+            <th>수행 방식</th>
+            <td>발주 기관 현장 출강, 대면·비대면 컨설팅, 협력강사 용역 투입, 자체 교구 설계·저작권 보유</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="contact-cta">
+        <div>
+          <h3>강의 · 위탁사업 · 교구 문의</h3>
+          <p>기관 일정과 대상에 맞춘 커리큘럼 및 제안서 발송이 가능합니다. 편하신 경로로 연락해 주세요.</p>
+        </div>
+        <div class="contact-links">
+          <a class="contact-link" href="tel:010-9622-2254">
+            <span>전화 문의</span>
+            <span>010-9622-2254 →</span>
+          </a>
+          <div class="contact-link" style="user-select: text;">
+            <span>회사 이메일</span>
+            <span>kcpikorea@gmail.com</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    © 2026 한국커리어정책연구소 (Korea Career Policy Research Institute) · 대표 박미정 · 사업자등록번호 773-06-03640
+  </div>
+</footer>
+
+<script>
+  (function () {
+    const buttons = document.querySelectorAll('.filter-btn');
+    const items = document.querySelectorAll('.pf-item');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        buttons.forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+        items.forEach(function (item) {
+          if (filter === 'all' || item.getAttribute('data-cat') === filter) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
