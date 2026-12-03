@@ -6,40 +6,21 @@
 <title>한국커리어정책연구소</title>
 <style>
   :root {
-    --bg: #f8fafc;
+    --bg: #ffffff;
     --surface: #ffffff;
-    --surface-soft: #f1f5f9;
-    --text: #0f172a;
-    --text-muted: #475569;
-    --text-light: #64748b;
-    --border: #e2e8f0;
-    --primary: #14243e;
-    --primary-soft: #1e3a5f;
-    --accent: #0f766e;
-    --accent-soft: #ccfbf1;
-    --gold: #b45309;
-    --gold-soft: #fef3c7;
-    --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
-    --radius: 16px;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0b1120;
-      --surface: #131c31;
-      --surface-soft: #1b2640;
-      --text: #f1f5f9;
-      --text-muted: #cbd5e1;
-      --text-light: #94a3b8;
-      --border: #27344f;
-      --primary: #e2e8f0;
-      --primary-soft: #93c5fd;
-      --accent: #2dd4bf;
-      --accent-soft: rgba(45, 212, 191, 0.14);
-      --gold: #fbbf24;
-      --gold-soft: rgba(251, 191, 36, 0.14);
-      --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
-    }
+    --surface-soft: #f6f8fa;
+    --text: #18202c;
+    --text-muted: #4b5563;
+    --text-light: #6b7280;
+    --border: #e5e7eb;
+    --primary: #14284b;
+    --primary-soft: #1f3d6e;
+    --accent: #1b5c63;
+    --accent-soft: #eef5f5;
+    --gold: #8a5a19;
+    --gold-soft: #f7f3eb;
+    --shadow: none;
+    --radius: 8px;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -67,12 +48,8 @@
     position: sticky;
     top: 0;
     z-index: 40;
-    background: rgba(255, 255, 255, 0.9);
-    backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.96);
     border-bottom: 1px solid var(--border);
-  }
-  @media (prefers-color-scheme: dark) {
-    .topbar { background: rgba(11, 17, 32, 0.88); }
   }
   .topbar-inner {
     display: flex;
@@ -117,9 +94,9 @@
   }
   .hero-emblem-card {
     background: #ffffff;
-    border-radius: 18px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
     padding: 18px 20px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
     text-align: center;
     max-width: 320px;
   }
@@ -150,33 +127,31 @@
 
   /* Hero */
   .hero {
-    background: linear-gradient(135deg, #101e36 0%, #1b365d 55%, #0f5257 100%);
-    color: #ffffff;
-    padding: 52px 0 48px;
+    background: #f6f8fa;
+    color: var(--text);
+    padding: 44px 0 40px;
+    border-bottom: 1px solid var(--border);
   }
   .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 12px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    font-size: 12.5px;
-    font-weight: 600;
-    margin-bottom: 16px;
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.01em;
+    margin-bottom: 10px;
   }
   .hero h1 {
-    font-size: clamp(26px, 4.5vw, 40px);
-    line-height: 1.25;
+    font-size: clamp(26px, 4.5vw, 38px);
+    line-height: 1.28;
     font-weight: 800;
     letter-spacing: -0.03em;
+    color: var(--primary);
     margin-bottom: 14px;
     max-width: 720px;
   }
   .hero p {
-    font-size: clamp(15px, 2vw, 17px);
-    color: rgba(255, 255, 255, 0.86);
+    font-size: clamp(15px, 2vw, 16.5px);
+    color: var(--text-muted);
     max-width: 660px;
     margin-bottom: 24px;
   }
@@ -191,49 +166,44 @@
     justify-content: center;
     gap: 6px;
     padding: 11px 18px;
-    border-radius: 10px;
+    border-radius: 6px;
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
     border: none;
-    transition: transform 0.15s ease, opacity 0.15s ease;
+    transition: opacity 0.15s ease;
   }
-  .btn:active { transform: scale(0.98); }
-  .btn-primary { background: #14b8a6; color: #042f2e; }
+  .btn:active { opacity: 0.85; }
+  .btn-primary { background: var(--primary); color: #ffffff; }
   .btn-ghost {
-    background: rgba(255, 255, 255, 0.12);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: #ffffff;
+    color: var(--primary);
+    border: 1px solid #cbd5e1;
   }
 
   .hero-stats {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
-    margin-top: 32px;
+    margin-top: 28px;
   }
   @media (min-width: 680px) {
     .hero-stats { grid-template-columns: repeat(4, 1fr); }
   }
   .stat-box {
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
     padding: 14px 16px;
   }
-  .stat-num { font-size: 20px; font-weight: 800; color: #5eead4; }
-  .stat-label { font-size: 12.5px; color: rgba(255, 255, 255, 0.82); margin-top: 2px; }
+  .stat-num { font-size: 18px; font-weight: 800; color: var(--primary); }
+  .stat-label { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
 
   /* Sections */
   section { padding: 44px 0; }
   .sec-head { margin-bottom: 24px; }
   .sec-kicker {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--accent);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    margin-bottom: 6px;
+    display: none;
   }
   .sec-title {
     font-size: clamp(21px, 3vw, 27px);
@@ -272,15 +242,11 @@
     box-shadow: var(--shadow);
   }
   .card-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    background: var(--accent-soft);
+    font-size: 12px;
+    font-weight: 800;
     color: var(--accent);
-    display: grid;
-    place-items: center;
-    font-size: 18px;
-    margin-bottom: 12px;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
   }
   .card h3 {
     font-size: 17px;
@@ -489,7 +455,7 @@
   }
   .filter-btn {
     padding: 8px 14px;
-    border-radius: 999px;
+    border-radius: 6px;
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--text-muted);
@@ -695,7 +661,7 @@
 
     <div class="grid-3">
       <article class="card">
-        <div class="card-icon">🧭</div>
+        <div class="card-icon">01</div>
         <h3>진로설계 · 취업 컨설팅</h3>
         <p>초·중·고, 대학생, 구직청년, 중장년을 대상으로 맞춤형 진로탐색, 1:1 입사지원서·자소서 첨삭, 모의면접 클리닉 및 소그룹 집단상담을 운영합니다.</p>
         <div class="tag-list">
@@ -706,7 +672,7 @@
       </article>
 
       <article class="card">
-        <div class="card-icon">🌏</div>
+        <div class="card-icon">02</div>
         <h3>이주배경 · 유학생 진로교육</h3>
         <p>외국 국적 학생과 이주배경 청소년·유학생을 위해 체류자격(비자) 기반 진로·진학·취업 설계 교육과 지역 가족센터·교육청 연계 워크숍을 진행합니다.</p>
         <div class="tag-list">
@@ -717,7 +683,7 @@
       </article>
 
       <article class="card">
-        <div class="card-icon">🏛️</div>
+        <div class="card-icon">03</div>
         <h3>참여형 정책 · 노동인권 교육</h3>
         <p>청소년·청년이 직접 참여하는 모의 조례 제정, 참여예산 실습, 전생애 노동인권 및 정책 이해 워크숍을 체험형 커리큘럼으로 제공합니다.</p>
         <div class="tag-list">
@@ -728,7 +694,7 @@
       </article>
 
       <article class="card">
-        <div class="card-icon">🧩</div>
+        <div class="card-icon">04</div>
         <h3>직업심리검사 · 취약계층 상담</h3>
         <p>흥미·적성·가치관·강점지능 검사 해석과 함께 경계선지능 청년 등 취업취약계층을 위한 눈높이 맞춤 직무·진로 프로그램을 설계합니다.</p>
         <div class="tag-list">
@@ -739,7 +705,7 @@
       </article>
 
       <article class="card">
-        <div class="card-icon">📦</div>
+        <div class="card-icon">05</div>
         <h3>교육 프로그램 · 교구 R&amp;D</h3>
         <p>현장 강의 노하우와 정책·이론 근거를 결합해 보드게임·카드형 진로교구와 강사 지도서를 자체 연구·개발하고 공공기관 보급을 추진합니다.</p>
         <div class="tag-list">
@@ -750,7 +716,7 @@
       </article>
 
       <article class="card">
-        <div class="card-icon">🤖</div>
+        <div class="card-icon">06</div>
         <h3>생성형 AI 실무 · 종사자 교육</h3>
         <p>직업상담사·고용서비스 종사자와 직장인을 대상으로 생성형 AI 활용 직업상담 'A to Z' 및 AI 기반 업무 생산성 향상 실습을 진행합니다.</p>
         <div class="tag-list">
