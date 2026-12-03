@@ -439,6 +439,47 @@
   .career-pos { font-size: 13.5px; color: var(--text-muted); font-weight: 500; }
   .career-period { font-size: 12.5px; color: var(--text-light); font-weight: 600; white-space: nowrap; }
 
+  .research-block {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+  .research-heading {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .research-list {
+    display: grid;
+    gap: 10px;
+  }
+  .research-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+  }
+  .research-badge {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .research-citation {
+    font-size: 13.5px;
+    color: var(--text);
+    line-height: 1.55;
+    font-weight: 500;
+  }
+
   /* Filterable Portfolio */
   .filter-bar {
     display: flex;
@@ -884,6 +925,24 @@
         </div>
       </div>
     </div>
+
+    <div class="research-block">
+      <h3 class="research-heading">학술 연구 · 논문 실적</h3>
+      <div class="research-list">
+        <div class="research-item">
+          <span class="research-badge">학술지 게재 · 2026</span>
+          <div class="research-citation">박미정, 이영민(2026). 다문화 배경 대학생의 직업정보 부족과 경제적 어려움이 취업준비행동에 미치는 영향: 가정형편 인식의 조절효과. <em>한국콘텐츠학회 논문지</em>, 26(10), 1124-1136.</div>
+        </div>
+        <div class="research-item">
+          <span class="research-badge">학술지 게재 · 2026</span>
+          <div class="research-citation">박미정, 민나온(2026). 이민처 신설에 대한 정책전문가의 인식유형 분석: Q 방법론을 바탕으로. <em>한국이민정책학보</em>, 9(3), 27-50.</div>
+        </div>
+        <div class="research-item">
+          <span class="research-badge">석사학위논문 · 2024</span>
+          <div class="research-citation">박미정(2024). 4년제 인문·사회계열 대졸자의 취업성과 결정요인에 관한 실증분석. 숙명여자대학교 석사학위논문.</div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -943,11 +1002,6 @@
         <div class="pf-title">세종장영실고 · 대구전자공고 · 천안북일고</div>
         <div class="pf-desc">이력서·자소서·대입 면접 특강, MBTI 기반 취업 특강, 진로 스트레스 관리</div>
       </div>
-      <div class="pf-item" data-cat="org">
-        <div class="pf-top"><span class="pf-cat">기관·지자체</span><span class="pf-date">2020.12</span></div>
-        <div class="pf-title">천안YWCA 여성인력개발센터</div>
-        <div class="pf-desc">지역산업맞춤형 일자리사업 취업상담 및 구직자 컨설팅</div>
-      </div>
       <div class="pf-item" data-cat="school">
         <div class="pf-top"><span class="pf-cat">초·중·고 진로</span><span class="pf-date">2011 ~ 2014</span></div>
         <div class="pf-title">(주)한국평생교육원</div>
@@ -970,7 +1024,7 @@
       </div>
       <div class="partners-row">
         <div class="partners-label">공공·교육기관</div>
-        <div class="partners-val">충남경제진흥원 · 한국기술교육대 능력개발교육원 · 대전생명복지관 · 평송청소년문화센터 · 여성새로일하기센터 · 여성인력개발센터 · 현대직업전문학교 등 다수</div>
+        <div class="partners-val">충남경제진흥원 · 한국기술교육대 능력개발교육원 · 대전생명복지관 · 평송청소년문화센터 · 여성새로일하기센터 · 현대직업전문학교 등 다수</div>
       </div>
     </div>
   </div>
