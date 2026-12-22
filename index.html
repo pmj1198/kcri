@@ -220,6 +220,57 @@
   .stat-num { font-size: 18px; font-weight: 800; color: var(--primary); }
   .stat-label { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
 
+  .cert-bar {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .cert-bar-label {
+    display: flex;
+    align-items: center;
+    padding: 11px 16px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  @media (min-width: 900px) {
+    .cert-bar-label { border-right: 1px solid var(--border); }
+  }
+  .cert-items {
+    display: grid;
+    grid-template-columns: 1fr;
+    flex: 1 1 320px;
+  }
+  @media (min-width: 900px) {
+    .cert-items { grid-template-columns: repeat(3, 1fr); }
+  }
+  .cert-item {
+    padding: 10px 16px;
+    border-top: 1px solid var(--border);
+  }
+  @media (min-width: 900px) {
+    .cert-item { border-top: none; border-left: 1px solid var(--border); }
+    .cert-item:first-child { border-left: none; }
+  }
+  .cert-item-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: -0.01em;
+  }
+  .cert-item-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-top: 1px;
+  }
+
   /* Sections */
   section { padding: 44px 0; }
   .sec-head { margin-bottom: 24px; }
@@ -669,6 +720,24 @@
         <div class="stat-label">체류자격 진로설계 시리즈</div>
       </div>
     </div>
+
+    <div class="cert-bar" aria-label="공공조달 및 기업 인증">
+      <div class="cert-bar-label">공공조달 · 기업 인증</div>
+      <div class="cert-items">
+        <div class="cert-item">
+          <div class="cert-item-title">여성기업 확인</div>
+          <div class="cert-item-meta">중소벤처기업부 확인서 발급 (2026.12.22~2029.12.21)<br>공공기관 5,000만 원 이하 1인 견적 수의계약 활용</div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-item-title">중소기업(소상공인) 확인</div>
+          <div class="cert-item-meta">중소기업·소상공인확인서 발급 (2026.12.18)</div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-item-title">나라장터(G2B) 입찰 등록업체</div>
+          <div class="cert-item-meta">입찰참가자격 등록 완료 · 학술·연구용역 (2026.12.15)</div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1037,6 +1106,10 @@
           <tr>
             <th>사업자 유형</th>
             <td>개인사업자 (일반과세자 · 세금계산서 발행 가능)</td>
+          </tr>
+          <tr>
+            <th>공공조달 · 인증</th>
+            <td>나라장터(G2B) 입찰 등록업체 · 여성기업 확인 · 중소기업(소상공인) 확인</td>
           </tr>
           <tr>
             <th>업태 · 종목</th>
