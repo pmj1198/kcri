@@ -502,9 +502,143 @@
   footer { margin-top: 22px; border-top: 1px solid var(--line); padding: 18px 0 10px; text-align: center; font-size: 12px; color: var(--light); }
   .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin-bottom: 6px; font-weight: 600; color: var(--muted); }
   .footer-links a:hover { color: var(--deep); }
+
+  /* 1-tap intro cover (명함 열기): 음성·배경음 재생을 사용자 제스처 안에서 시작 */
+  body.cover-locked { overflow: hidden; }
+  .cover {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+    background: var(--paper);
+    opacity: 1;
+    transition: opacity 0.42s ease;
+  }
+  .cover.is-leaving { opacity: 0; pointer-events: none; }
+  .cover[hidden] { display: none; }
+  .cover-card {
+    position: relative;
+    width: 100%;
+    max-width: 396px;
+    max-height: calc(100dvh - 48px);
+    overflow: hidden;
+    background: var(--deep);
+    color: #ffffff;
+    border-radius: 22px;
+    padding: 40px 32px 22px;
+    text-align: center;
+    box-shadow: 0 24px 56px rgba(20, 56, 44, 0.22), 0 2px 6px rgba(20, 56, 44, 0.12);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.42s ease;
+  }
+  .cover-card::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid rgba(201, 176, 123, 0.38);
+    border-radius: 15px;
+    pointer-events: none;
+  }
+  .cover.is-leaving .cover-card { transform: scale(0.985); }
+  .cover-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 9px 13px;
+  }
+  .cover-logo img { display: block; width: 150px; height: auto; }
+  .cover-rule { width: 34px; height: 1px; margin: 20px auto 16px; background: var(--gold-soft); opacity: 0.9; }
+  .cover-tagline { font-size: 13px; font-weight: 600; letter-spacing: 0.01em; color: #cfe0d6; line-height: 1.5; }
+  .cover-identity { display: flex; align-items: center; justify-content: center; gap: 9px; margin-top: 12px; }
+  .cover-name { font-size: 42px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: #ffffff; }
+  .cover-role {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #e6f0ea;
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    border-radius: 999px;
+    padding: 1px 10px;
+    line-height: 1.5;
+  }
+  .cover-org { margin-top: 7px; font-size: 14.5px; font-weight: 700; color: #ffffff; line-height: 1.35; }
+  .cover-org-en { margin-top: 2px; font-size: 9.5px; font-weight: 500; letter-spacing: 0.07em; color: rgba(255, 255, 255, 0.62); }
+  .cover-btn {
+    margin-top: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 52px;
+    padding: 12px 34px;
+    border: 1px solid var(--gold-soft);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--deep);
+    font: inherit;
+    font-size: 16.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    box-shadow: 0 10px 22px rgba(8, 26, 20, 0.28);
+    transition: background 0.15s ease, transform 0.08s ease;
+  }
+  .cover-btn svg { width: 15px; height: 15px; fill: var(--deep); flex-shrink: 0; }
+  .cover-btn:hover { background: #ffffff; }
+  .cover-btn:active { transform: translateY(1px); }
+  .cover-btn:focus-visible, .cover-silent:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 3px; }
+  .cover-hint { margin-top: 11px; font-size: 12px; font-weight: 500; color: rgba(255, 255, 255, 0.72); line-height: 1.45; }
+  .cover-foot { margin-top: 22px; padding-top: 13px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+  .cover-silent {
+    display: inline-block;
+    padding: 4px 6px;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #cfe0d6;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .cover-silent:hover { color: #ffffff; }
+  @media (max-height: 560px) {
+    .cover-card { padding: 26px 24px 16px; }
+    .cover-name { font-size: 34px; }
+    .cover-btn { margin-top: 18px; min-height: 48px; }
+    .cover-foot { margin-top: 14px; }
+  }
 </style>
 </head>
-<body>
+<body class="cover-locked">
+
+<div class="cover" id="cover" role="dialog" aria-modal="true" aria-label="박미정 대표 디지털 명함 표지">
+  <div class="cover-card" id="coverCard">
+    <div class="cover-logo"><img src="kcpi-logo.png" alt="한국커리어정책연구소 로고" width="760" height="450"></div>
+    <div class="cover-rule" aria-hidden="true"></div>
+    <p class="cover-tagline">사람의 가능성을, 더 나은 사회로</p>
+    <div class="cover-identity">
+      <span class="cover-name">박미정</span>
+      <span class="cover-role">대표</span>
+    </div>
+    <p class="cover-org">한국커리어정책연구소</p>
+    <p class="cover-org-en">Korea Career Policy Institute</p>
+    <button type="button" class="cover-btn" id="coverOpen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.4 5.46a.9.9 0 0 1 1.38-.75l9.2 6.1a1.2 1.2 0 0 1 0 2l-9.2 6.1a.9.9 0 0 1-1.38-.75V5.46Z"/></svg>
+      <span>명함 열기</span>
+    </button>
+    <p class="cover-hint">누르면 음성 인사와 함께 명함이 열려요</p>
+    <div class="cover-foot">
+      <button type="button" class="cover-silent" id="coverSilent">소리 없이 보기</button>
+    </div>
+  </div>
+</div>
 
 <header class="topbar">
   <div class="container topbar-inner">
@@ -582,9 +716,9 @@
             <span class="voice-label" id="voiceLabel">음성 인사말 듣기</span>
             <span class="voice-sub" id="voiceSub">한국커리어정책연구소 대표 박미정</span>
           </div>
-          <span class="voice-time" id="voiceTime">0:00 / 0:13</span>
+          <span class="voice-time" id="voiceTime">0:00 / 0:15</span>
         </div>
-        <div class="voice-progress" id="voiceProgress" role="slider" tabindex="0" aria-label="음성 인사말 재생 위치" aria-valuemin="0" aria-valuemax="13" aria-valuenow="0" aria-valuetext="0:00 / 0:13">
+        <div class="voice-progress" id="voiceProgress" role="slider" tabindex="0" aria-label="음성 인사말 재생 위치" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" aria-valuetext="0:00 / 0:15">
           <span class="voice-track"><span class="voice-fill" id="voiceFill"></span></span>
         </div>
       </div>
@@ -743,7 +877,7 @@
     var subEl = document.getElementById("voiceSub");
 
     if (audio && voiceEl && playBtn && progress && fill && timeEl && labelEl && subEl) {
-      var FALLBACK_DURATION = 13.3;
+      var FALLBACK_DURATION = 15.2;
       var DEFAULT_LABEL = "음성 인사말 듣기";
       var DEFAULT_SUB = "한국커리어정책연구소 대표 박미정";
       var INVITE_LABEL = "화면을 누르면 인사말이 바로 나와요";
@@ -935,7 +1069,44 @@
       });
 
       paintVoice();
-      attemptAutoplay();
+      voiceEl.setAttribute("data-voice", "idle");
+
+      /* 1탭 인트로 커버: '명함 열기' 클릭의 사용자 제스처 안에서 audio.play()를 즉시 동기 호출 */
+      var cover = document.getElementById("cover");
+      var coverSilent = document.getElementById("coverSilent");
+      var coverHideTimer = null;
+      function hideCover() {
+        if (!cover || cover.hidden || cover.classList.contains("is-leaving")) return;
+        document.body.classList.remove("cover-locked");
+        cover.classList.add("is-leaving");
+        cover.setAttribute("aria-hidden", "true");
+        window.clearTimeout(coverHideTimer);
+        coverHideTimer = window.setTimeout(function () {
+          cover.hidden = true;
+          cover.classList.remove("is-leaving");
+        }, 440);
+      }
+      function openFromCover() {
+        if (audio.paused) {
+          if (audio.ended) { try { audio.currentTime = 0; } catch (err) {} }
+          var p;
+          try { p = audio.play(); } catch (err) { p = null; armInvite(); }
+          if (p && typeof p.catch === "function") {
+            p.catch(function () { armInvite(); });
+          }
+        }
+        hideCover();
+      }
+      if (cover) {
+        cover.addEventListener("click", function (e) {
+          if (coverSilent && e.target && e.target.closest && e.target.closest("#coverSilent")) {
+            e.stopPropagation();
+            hideCover();
+            return;
+          }
+          openFromCover();
+        });
+      }
     }
   })();
 </script>
