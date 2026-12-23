@@ -10,7 +10,7 @@
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:site_name" content="한국커리어정책연구소" />
 <meta property="og:title" content="박미정 대표 | 한국커리어정책연구소 디지털 명함" />
-<meta property="og:description" content="연락처 저장 한 번으로 이름·직함·연구소·전화·이메일이 저장됩니다. 인사말 복사, QR 스캔으로 바로 연결되는 한국커리어정책연구소 박미정 대표의 공식 디지털 명함." />
+<meta property="og:description" content="연락처 저장 한 번으로 이름·직함·연구소·전화·이메일이 저장됩니다. QR 스캔으로 바로 연결되는 한국커리어정책연구소 박미정 대표의 공식 디지털 명함." />
 <meta property="og:url" content="https://kcpi.kr/card/" />
 <link rel="canonical" href="https://kcpi.kr/card/" />
 <meta property="og:image" content="https://kcpi.kr/card/og-card.png" />
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="한국커리어정책연구소 박미정 대표 디지털 명함" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="박미정 대표 | 한국커리어정책연구소 디지털 명함" />
-<meta name="twitter:description" content="연락처 저장 한 번으로 이름·직함·연구소·전화·이메일이 저장되고, 인사말 복사·QR 스캔으로 바로 연결됩니다." />
+<meta name="twitter:description" content="연락처 저장 한 번으로 이름·직함·연구소·전화·이메일이 저장되고, QR 스캔으로 바로 연결됩니다." />
 <meta name="twitter:image" content="https://kcpi.kr/card/og-card.png" />
 <link rel="icon" type="image/png" href="/logo2.png">
 <script type="application/ld+json">
@@ -129,16 +129,14 @@
     .layout {
       grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
       grid-template-areas:
-        "card greet"
-        "actions greet"
-        "links qr"
-        "certs qr";
+        "card qr"
+        "actions links"
+        "actions certs";
       column-gap: 20px;
       align-items: start;
     }
     .bizcard-wrap { grid-area: card; }
     .actions-block { grid-area: actions; }
-    .greet { grid-area: greet; }
     .qr-panel { grid-area: qr; }
     .links { grid-area: links; }
     .certs { grid-area: certs; }
@@ -239,7 +237,7 @@
   .act svg { width: 17px; height: 17px; flex-shrink: 0; }
   .act:hover { border-color: var(--deep); }
   .act:active { transform: translateY(1px); }
-  .act:focus-visible, .copy-btn:focus-visible, .link-copy:focus-visible, .qr-download:focus-visible, .top-link:focus-visible {
+  .act:focus-visible, .qr-download:focus-visible, .top-link:focus-visible {
     outline: 2px solid var(--deep);
     outline-offset: 2px;
   }
@@ -253,57 +251,6 @@
   .kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--gold); margin-bottom: 5px; }
   .panel h2 { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: var(--deep); line-height: 1.3; }
   .panel-head p { margin-top: 6px; font-size: 13px; color: var(--muted); line-height: 1.6; }
-
-  /* Greetings */
-  .greet-list { display: grid; gap: 10px; margin-top: 14px; }
-  .greet-item { border: 1px solid var(--line-soft); background: #faf8f3; border-radius: 12px; padding: 12px 12px 13px; }
-  .greet-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-  .greet-label {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 800;
-    color: var(--deep);
-    background: var(--deep-soft);
-    border-radius: 999px;
-    padding: 3px 10px;
-    letter-spacing: -0.01em;
-    white-space: nowrap;
-  }
-  .copy-btn {
-    flex-shrink: 0;
-    min-height: 34px;
-    padding: 6px 12px;
-    border-radius: 8px;
-    border: 1px solid var(--deep);
-    background: var(--deep);
-    color: #ffffff;
-    font: inherit;
-    font-size: 12.5px;
-    font-weight: 700;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background 0.15s ease, border-color 0.15s ease;
-  }
-  .copy-btn:hover { background: var(--deep-dark); }
-  .copy-btn.is-copied { background: var(--ok); border-color: var(--ok); }
-  .greet-preview { font-size: 12.8px; color: #3f4a45; line-height: 1.62; white-space: pre-line; }
-  .greet-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; margin-top: 12px; }
-  .link-copy {
-    min-height: 38px;
-    padding: 7px 13px;
-    border-radius: 9px;
-    border: 1px solid var(--line);
-    background: #ffffff;
-    color: var(--deep);
-    font: inherit;
-    font-size: 12.5px;
-    font-weight: 700;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .link-copy:hover { border-color: var(--deep); }
-  .link-copy.is-copied { border-color: var(--ok); color: var(--ok); }
-  .copy-status { font-size: 12px; font-weight: 600; color: var(--ok); min-height: 18px; }
 
   /* QR */
   .qr-panel { display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -319,22 +266,28 @@
   }
   .qr-box img { display: block; width: 100%; height: auto; border-radius: 6px; }
   .qr-url { margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--deep); letter-spacing: 0.01em; }
+  .qr-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; max-width: 100%; }
   .qr-download {
-    margin-top: 10px;
     display: inline-flex;
     align-items: center;
     gap: 6px;
     min-height: 40px;
-    padding: 8px 15px;
+    padding: 8px 14px;
     border-radius: 9px;
     border: 1px solid var(--line);
     background: #ffffff;
+    font: inherit;
     font-size: 12.5px;
     font-weight: 700;
     color: var(--deep);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
   }
   .qr-download svg { width: 14px; height: 14px; flex-shrink: 0; }
   .qr-download:hover { border-color: var(--deep); }
+  .qr-download.is-copied { border-color: var(--ok); color: var(--ok); background: #f3faf6; }
+  .copy-status { font-size: 12px; font-weight: 600; color: var(--ok); min-height: 18px; margin-top: 6px; }
 
   /* Quick links */
   .link-list { list-style: none; display: grid; gap: 8px; margin-top: 12px; }
@@ -453,49 +406,6 @@
         <p class="act-note">연락처 저장을 누르면 이름·직함·연구소·전화·이메일이 휴대폰 연락처에 저장됩니다.</p>
       </section>
 
-      <section class="panel greet" aria-labelledby="greet-title">
-        <div class="panel-head">
-          <div class="kicker">ONE-TAP GREETING</div>
-          <h2 id="greet-title">인사말 + 명함 링크 복사</h2>
-          <p>상황에 맞는 인사말을 누르면 문구와 명함 주소가 함께 복사됩니다. 카카오톡·문자에 붙여넣어 보내 보세요.</p>
-        </div>
-        <div class="greet-list">
-          <div class="greet-item">
-            <div class="greet-top">
-              <span class="greet-label">첫 인사</span>
-              <button type="button" class="copy-btn" data-greet="first">인사말 복사</button>
-            </div>
-            <p class="greet-preview">안녕하세요, 한국커리어정책연구소 대표 박미정입니다.
-처음 인사드립니다. 제 디지털 명함을 보내드려요.
-연락처를 바로 저장하실 수 있습니다.
-https://kcpi.kr/card/</p>
-          </div>
-          <div class="greet-item">
-            <div class="greet-top">
-              <span class="greet-label">통화 직후 인사</span>
-              <button type="button" class="copy-btn" data-greet="call">인사말 복사</button>
-            </div>
-            <p class="greet-preview">안녕하세요, 방금 통화한 한국커리어정책연구소 박미정입니다.
-통화 감사합니다. 제 연락처와 연구소 소개를 함께 보내드려요.
-https://kcpi.kr/card/</p>
-          </div>
-          <div class="greet-item">
-            <div class="greet-top">
-              <span class="greet-label">강의·미팅 후 인사</span>
-              <button type="button" class="copy-btn" data-greet="after">인사말 복사</button>
-            </div>
-            <p class="greet-preview">안녕하세요, 오늘 자리에서 뵌 한국커리어정책연구소 박미정입니다.
-함께해 주셔서 감사합니다.
-연구소 홈페이지 https://kcpi.kr/ 와 제 명함을 함께 보내드려요.
-https://kcpi.kr/card/</p>
-          </div>
-        </div>
-        <div class="greet-foot">
-          <button type="button" class="link-copy" id="copyLinkBtn">링크만 복사</button>
-          <span class="copy-status" id="copyStatus" role="status" aria-live="polite"></span>
-        </div>
-      </section>
-
       <section class="panel qr-panel" aria-labelledby="qr-title">
         <div class="panel-head">
           <div class="kicker">QR CODE</div>
@@ -506,10 +416,17 @@ https://kcpi.kr/card/</p>
           <img src="qr-kcpi-card.png" width="924" height="924" alt="https://kcpi.kr/card/ 로 연결되는 QR 코드" loading="lazy">
         </div>
         <p class="qr-url">https://kcpi.kr/card/</p>
-        <a class="qr-download" href="qr-kcpi-card.png" download="kcpi_card_qr.png">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
-          <span>QR 이미지 저장</span>
-        </a>
+        <div class="qr-actions">
+          <a class="qr-download" href="qr-kcpi-card.png" download="kcpi_card_qr.png">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+            <span>QR 이미지 저장</span>
+          </a>
+          <button type="button" class="qr-download" id="copyLinkBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>명함 링크 복사</span>
+          </button>
+        </div>
+        <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
       </section>
 
       <section class="panel links" aria-labelledby="links-title">
@@ -572,11 +489,6 @@ https://kcpi.kr/card/</p>
 <script>
   (function () {
     var CARD_URL = "https://kcpi.kr/card/";
-    var GREETINGS = {
-      first: "안녕하세요, 한국커리어정책연구소 대표 박미정입니다.\n처음 인사드립니다. 제 디지털 명함을 보내드려요.\n연락처를 바로 저장하실 수 있습니다.\n" + CARD_URL,
-      call: "안녕하세요, 방금 통화한 한국커리어정책연구소 박미정입니다.\n통화 감사합니다. 제 연락처와 연구소 소개를 함께 보내드려요.\n" + CARD_URL,
-      after: "안녕하세요, 오늘 자리에서 뵌 한국커리어정책연구소 박미정입니다.\n함께해 주셔서 감사합니다.\n연구소 홈페이지 https://kcpi.kr/ 와 제 명함을 함께 보내드려요.\n" + CARD_URL
-    };
 
     function fallbackCopy(text) {
       var ta = document.createElement("textarea");
@@ -607,46 +519,21 @@ https://kcpi.kr/card/</p>
     }
 
     var statusEl = document.getElementById("copyStatus");
-    var copyControls = document.querySelectorAll(".copy-btn, .link-copy");
-
-    function flash(btn, ok, statusOk, statusFail) {
-      var original = btn.getAttribute("data-label") || btn.textContent.trim();
-      btn.setAttribute("data-label", original);
-      if (ok) {
-        copyControls.forEach(function (other) {
-          if (other !== btn) {
-            if (other.hasAttribute("data-label")) other.textContent = other.getAttribute("data-label");
-            other.classList.remove("is-copied");
-          }
-        });
-        btn.textContent = "복사됨";
-        btn.classList.add("is-copied");
-        statusEl.textContent = statusOk;
-      } else {
-        statusEl.textContent = statusFail;
-      }
-    }
-
-    var greetBtns = document.querySelectorAll(".copy-btn[data-greet]");
-    greetBtns.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var key = btn.getAttribute("data-greet");
-        var text = GREETINGS[key] || "";
-        copyText(text).then(function (ok) {
-          flash(btn, ok,
-            "인사말과 명함 링크가 복사됐어요. 카카오톡·문자에 붙여넣어 보내세요.",
-            "복사가 되지 않았어요. 문구를 길게 눌러 직접 복사해 주세요.");
-        });
-      });
-    });
-
     var linkBtn = document.getElementById("copyLinkBtn");
     if (linkBtn) {
+      var linkLabel = linkBtn.querySelector("span") || linkBtn;
+      var linkDefault = linkLabel.textContent;
       linkBtn.addEventListener("click", function () {
         copyText(CARD_URL).then(function (ok) {
-          flash(linkBtn, ok,
-            "명함 링크가 복사됐어요: " + CARD_URL,
-            "복사가 되지 않았어요. 주소를 길게 눌러 직접 복사해 주세요.");
+          if (ok) {
+            linkLabel.textContent = "복사됨";
+            linkBtn.classList.add("is-copied");
+            if (statusEl) statusEl.textContent = "명함 링크가 복사됐어요: " + CARD_URL;
+          } else if (statusEl) {
+            linkLabel.textContent = linkDefault;
+            linkBtn.classList.remove("is-copied");
+            statusEl.textContent = "복사가 되지 않았어요. 주소를 길게 눌러 직접 복사해 주세요.";
+          }
         });
       });
     }
