@@ -189,7 +189,7 @@
       font-weight: 700;
       border-bottom-color: var(--accent);
     }
-    #ethics, #prompts, #links { scroll-margin-top: 104px; }
+    body #ethics, body #prompts, body #links { scroll-margin-top: 104px; }
   }
 
   /* Hero */
@@ -2498,6 +2498,12 @@
     Array.prototype.slice.call(document.querySelectorAll('a[href="#ethics"], a[href="#prompts"]')).forEach(function (a) {
       a.addEventListener('click', function () {
         showView('prompts');
+      });
+    });
+
+    Array.prototype.slice.call(document.querySelectorAll('a[href$="#links"]')).forEach(function (a) {
+      a.addEventListener('click', function () {
+        showView('links');
       });
     });
 
