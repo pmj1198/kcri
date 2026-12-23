@@ -12,11 +12,11 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>프롬프트북 | 한국커리어정책연구소</title>
-<meta name="description" content="한국커리어정책연구소 프롬프트북 v1 초안입니다. 외국인 유학생 진로·취업·비자·정주, 이주배경 청소년·청년 진로지도, 대학·지자체·상담사 실무에 쓰는 프롬프트 10개를 검색하고 복사해 클로드·GPT에서 바로 사용할 수 있습니다." />
+<title>프롬프트북·유용한 사이트 | 한국커리어정책연구소</title>
+<meta name="description" content="한국커리어정책연구소 프롬프트북 v1 초안입니다. 외국인 유학생 진로·취업·비자·정주, 이주배경 청소년·청년 진로지도, 대학·지자체·상담사 실무에 쓰는 프롬프트 10개와 함께, 외국인 유학생·이주배경 가정·상담사를 위한 공식 기관 유용한 사이트 22곳을 검색·분류해 볼 수 있습니다." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="프롬프트북 | 한국커리어정책연구소" />
-<meta property="og:description" content="이주배경·외국인 유학생 진로·비자·정주 프롬프트 10개. 검색·분류·원클릭 복사와 공통 윤리 규칙을 한 곳에 담았습니다." />
+<meta property="og:title" content="프롬프트북·유용한 사이트 | 한국커리어정책연구소" />
+<meta property="og:description" content="이주배경·외국인 유학생 진로·비자·정주 프롬프트 10개와 공식 기관 유용한 사이트 22곳. 검색·분류·원클릭 복사와 공통 윤리 규칙을 한 곳에 담았습니다." />
 <meta property="og:url" content="https://kcpi.kr/notes/" />
 <link rel="canonical" href="https://kcpi.kr/notes/" />
 <meta property="og:image" content="https://kcpi.kr/og-image.png" />
@@ -469,6 +469,178 @@
     .ethics-box { padding: 18px 16px 16px; }
   }
 
+  /* View tabs (프롬프트북 / 유용한 사이트) */
+  .view-tabs-wrap {
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+  }
+  .view-tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+  }
+  .view-tab {
+    appearance: none;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 15px 18px 12px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text-muted);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .view-tab:hover { color: var(--accent); }
+  .view-tab.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+  }
+  .view-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+  #ethics, #prompts, #links { scroll-margin-top: 76px; }
+
+  /* Useful links */
+  .helpline-box {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin-top: 20px;
+  }
+  .helpline-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    margin-bottom: 12px;
+  }
+  .helpline-head h3 {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.01em;
+  }
+  .helpline-head span { font-size: 12.5px; color: var(--text-light); }
+  .helpline-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 760px) {
+    .helpline-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .helpline-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+  }
+  .helpline-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 8px;
+  }
+  .helpline-num {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .helpline-name {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .helpline-meta {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    line-height: 1.55;
+  }
+
+  .lcard-list { display: flex; flex-direction: column; gap: 10px; }
+  .lcard {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #ffffff;
+    padding: 16px 18px;
+  }
+  .lcard:hover { border-color: #b9c6d6; }
+  .lcard-main { min-width: 0; }
+  .lmeta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+  .lcat {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 4px;
+    padding: 2px 8px;
+  }
+  .aud {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 1px 8px;
+  }
+  .lname {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+  }
+  .ldesc {
+    font-size: 13.8px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    line-height: 1.6;
+  }
+  .lgo {
+    flex-shrink: 0;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--primary);
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 7px 12px;
+    white-space: nowrap;
+    background: #ffffff;
+    margin-top: 2px;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .lgo:hover { background: var(--surface-soft); color: var(--accent); border-color: #b6c2cf; }
+  .links-note {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-top: 18px;
+    line-height: 1.6;
+  }
+  @media (max-width: 640px) {
+    .view-tab { padding: 14px 14px 11px; font-size: 14.5px; }
+    .helpline-box { padding: 16px 14px; }
+    .lcard { flex-direction: column; gap: 10px; padding: 14px 14px; }
+    .lgo { align-self: flex-start; margin-top: 0; }
+  }
+
 </style>
 </head>
 <body>
@@ -515,7 +687,17 @@
   </div>
 </section>
 
+<section class="view-tabs-wrap" aria-label="페이지 전환">
+  <div class="container">
+    <div class="view-tabs" role="tablist" aria-label="프롬프트북과 유용한 사이트 전환">
+      <button type="button" class="view-tab active" id="tab-prompts" role="tab" aria-selected="true" aria-controls="panel-prompts" data-view="prompts" tabindex="0">프롬프트북 (10)</button>
+      <button type="button" class="view-tab" id="tab-links" role="tab" aria-selected="false" aria-controls="panel-links" data-view="links" tabindex="-1">유용한 사이트 (22)</button>
+    </div>
+  </div>
+</section>
+
 <main>
+<div id="panel-prompts" role="tabpanel" aria-labelledby="tab-prompts">
 <section id="ethics" class="section">
   <div class="container">
     <div class="ethics-box">
@@ -1796,6 +1978,257 @@
     <p class="empty" id="emptyState" hidden>검색 결과가 없습니다. 다른 검색어를 입력하거나 ‘전체 10’을 선택해 보세요.</p>
   </div>
 </section>
+</div>
+
+<div id="panel-links" role="tabpanel" aria-labelledby="tab-links" hidden>
+<section id="links" class="section links-section">
+  <div class="container">
+    <div class="section-kicker">유용한 사이트</div>
+    <h2 class="section-title">외국인 유학생·이주배경 가정·상담사를 위한 공식 누리집</h2>
+    <p class="section-desc">체류·비자부터 한국어 학습, 유학·취업, 생활·통역, 연구·통계까지 현장에서 자주 쓰는 공식 기관 누리집을 한 곳에 모았습니다. 각 주소와 운영 정보는 2026년 12월 기준으로 확인한 내용입니다. 즐겨찾기(북마크)에 <strong>kcpi.kr/notes/#links</strong>를 저장해 두면 다음에 바로 열 수 있습니다.</p>
+
+    <div class="helpline-box">
+      <div class="helpline-head">
+        <h3>다국어 상담 콜센터 빠른 안내</h3>
+        <span>핸드폰에 저장해 두면 급할 때 바로 연결됩니다</span>
+      </div>
+      <div class="helpline-grid">
+        <div class="helpline-card">
+          <div class="helpline-top"><span class="helpline-num">1345</span><span class="helpline-name">외국인종합안내센터 · 법무부</span></div>
+          <p class="helpline-meta">평일 09:00~22:00 · 20개 언어<br>18:00 이후에는 한국어·영어·중국어로 안내</p>
+        </div>
+        <div class="helpline-card">
+          <div class="helpline-top"><span class="helpline-num">1577-1366</span><span class="helpline-name">다누리콜센터 · 성평등가족부</span></div>
+          <p class="helpline-meta">365일 24시간 · 15개 언어<br>한국 생활 상담, 통역, 긴급 지원</p>
+        </div>
+        <div class="helpline-card">
+          <div class="helpline-top"><span class="helpline-num">1522-1866</span><span class="helpline-name">충남외국인주민통합지원콜센터</span></div>
+          <p class="helpline-meta">평일 09:00~18:00, 18:30~21:00<br>주말·공휴일 09:00~18:00 (일요일 16:00까지)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-wrap">
+        <label for="linkSearch" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">유용한 사이트 검색</label>
+        <input class="search-input" id="linkSearch" type="search" placeholder="검색어를 입력하세요 (예: 비자, 통역, 장학, 한국어, 통계)" autocomplete="off">
+      </div>
+      <div class="chips" role="group" aria-label="사이트 분류 필터">
+        <button type="button" class="chip active" data-lcat="all" aria-pressed="true">전체 22</button>
+        <button type="button" class="chip" data-lcat="visa" aria-pressed="false">체류·비자·법률 5</button>
+        <button type="button" class="chip" data-lcat="korean" aria-pressed="false">한국어 학습·평가 5</button>
+        <button type="button" class="chip" data-lcat="career" aria-pressed="false">유학·취업·진로 5</button>
+        <button type="button" class="chip" data-lcat="life" aria-pressed="false">생활·다문화·통역 3</button>
+        <button type="button" class="chip" data-lcat="research" aria-pressed="false">연구·통계·정책 4</button>
+      </div>
+    </div>
+    <p class="result-count" id="linkResultCount" aria-live="polite">사이트 22곳 표시 중 (전체 22곳)</p>
+
+    <div class="lcard-list" id="linkCardList">
+      <article class="lcard" data-cat="visa" data-tags="하이코리아 비자 사증 체류 외국인등록 방문예약 출입국 민원">
+        <div class="lcard-main">
+          <div class="lmeta"><span class="lcat">체류·비자·법률</span><span class="aud">유학생</span><span class="aud">이주배경</span><span class="aud">상담사</span></div>
+          <h3 class="lname">하이코리아</h3>
+          <p class="ldesc">출입국 민원 신청, 방문예약, 체류자격별 안내를 한 곳에서 확인하는 법무부 전자정부 포털입니다.</p>
+        </div>
+        <a class="lgo" href="https://www.hikorea.go.kr/" target="_blank" rel="noopener">바로가기 ↗</a>
+      </article>
+
+      <article class="lcard" data-cat="visa" data-tags="법무부 출입국 외국인정책본부 비자 체류 국적 난민 통계월보 정책">
+        <div class="lcard-main">
+          <div class="lmeta"><span class="lcat">체류·비자·법률</span><span class="aud">이주배경</span><span class="aud">상담사</span><span class="aud">연구자</span></div>
+          <h3 class="lname">법무부 출입국·외국인정책본부</h3>
+          <p class="ldesc">비자·체류·국적·난민 정책과 출입국 통계, 보도자료 등 정책 원문을 확인하는 곳입니다.</p>
+        </div>
+        <a class="lgo" href="https://www.moj.go.kr/immigration/index.do" target="_blank" rel="noopener">바로가기 ↗</a>
+      </article>
+
+      <article class="lcard" data-cat="visa" data-tags="1345 외국인종합안내센터 출입국민원콜센터 전화 상담 통역 비자 체류">
+        <div class="lcard-main">
+          <div class="lmeta"><span class="lcat">체류·비자·법률</span><span class="aud">유학생</span><span class="aud">이주배경</span><span class="aud">보호자</span></div>
+          <h3 class="lname">외국인종합안내센터 1345</h3>
+          <p class="ldesc">체류·출입국 민원과 한국 생활 정보를 20개 언어로 전화 안내하는 법무부 상담 창구입니다. 3자 통역도 지원합니다.</p>
+        </div>
+        <a class="lgo" href="https://www.immigration.go.kr/moj/196/subview.do" target="_blank" rel="noopener">바로가기 ↗</a>
+      </article>
+
+      <article class="lcard" data-cat="visa" data-tags="사회통합정보망 KIIP 사회통합프로그램 한국어 한국문화 영주 국적 귀화 시민교육">
+        <div class="lcard-main">
+          <div class="lmeta"><span class="lcat">체류·비자·법률</span><span class="aud">유학생</span><span class="aud">이주배경</span></div>
+          <h3 class="lname">사회통합정보망 KIIP</h3>
+          <p class="ldesc">사회통합프로그램(KIIP)의 단계 배정, 한국어·한국문화 수업 신청, 이수 확인을 하는 법무부 누리집입니다.</p>
+        </div>
+        <a class="lgo" href="https://www.socinet.go.kr" target="_blank" rel="noopener">바로가기 ↗</a>
+      </article>
+
+      <article class="lcard" data-cat="visa" data-tags="대한법률구조공단 132 법률상담 무료 법률구조 노동 인권 사이버상담">
+        <div class="lcard-main">
+          <div class="lmeta"><span class="lcat">체류·비자·법률</span><span class="aud">이주배경</span><span class="aud">상담사</span></div>
+          <h3 class="lname">대한법률구조공단</h3>
+          <p class="ldesc">국내 거주 외국인도 무료 법률상담을 받을 수 있습니다. 국번 없이 132 또는 누리집 사이버상담으로 신청합니다.</p>
+        </div>
+        <a class="lgo" href="https://www.klac.or.kr" target="_blank" rel="noopener">바로가기 ↗</a>
+      </article>
+
+      <article class="lcard" data-cat="korean" data-tags="누리세종학당 세종학당 한국어 교재 학습자료 한국문화 e-book 교원">
+        <div class="lcard-main">
+          <div class="lmeta"><span class="lcat">한국어 학습·평가</span><span class="aud">유학생</span><span class="aud">이주배경</span><span class="aud">교원</span></div>
+          <h3 class="lname">누리세종학당</h3>
+          <p class="ldesc">세종학당 교재와 학습자료, 한국문화 콘텐츠를 무료로 볼 수 있는 한국어·한국문화 자료 포털입니다.</p>
+        </div>
+        <a class="lgo" href="https://nuri.iksi.or.kr" target="_blank" rel="noopener">바로가기 ↗</a>
+      </article>
+
+      <article class="lcard" data-cat="korean" data-tags="온라인 세종학당 한국어 강의 온라인 수업 진단평가 한국문화">
+        <div class="lcard-main">
+          <div class="lmeta"><span class="lcat">한국어 학습·평가</span><span class="aud">유학생</span><span class="aud">이주배경</span></div>
+          <h3 class="lname">온라인 세종학당</h3>
+          <p class="ldesc">진단평가로 수준을 정한 뒤 수준별 한국어·한국문화 강의를 온라인으로 듣는 학습 플랫폼입니다.</p>
+        </div>
+        <a class="lgo" href="https://www.iksi.or.kr" target="_blank" rel="noopener">바로가기 ↗</a>
+      </article>
+
+      <article class="lcard" data-cat="korean" data-tags="모두의 한국어 교육부 KERIS 한국어 학습 AI 이주배경 학생 보호자">
+        <div class="lcard-main">
+          <div class="lmeta"><span class="lcat">한국어 학습·평가</span><span class="aud">이주배경</span><span class="aud">보호자</span><span class="aud">교원</span></div>
+          <h3 class="lname">모두의 한국어</h3>
+          <p class="ldesc">교육부·KERIS가 운영하는 AI 기반 한국어 학습 서비스입니다. 자가진단과 수준별 콘텐츠, 130개 언어 페이지 번역을 지원합니다.</p>
+        </div>
+        <a class="lgo" href="https://korean.edunet.net" target="_blank" rel="noopener">바로가기 ↗</a>
+      </article>
+
+      <article class="lcard" data-cat="korean" data-tags="TOPIK 토픽 한국어능력시험 시험 일정 접수 성적 기출문제 국립국제교육원">
+        <div class="lcard-main">
+          <div class="lmeta"><span class="lcat">한국어 학습·평가</span><span class="aud">유학생</span><span class="aud">이주배경</span></div>
+          <h3 class="lname">한국어능력시험 TOPIK</h3>
+          <p class="ldesc">TOPIK과 TOPIK IBT, 말하기 시험의 일정·접수·성적 확인과 기출문제를 제공합니다.</p>
+        </div>
+        <a class="lgo" href="https://www.topik.go.kr" target="_blank" rel="noopener">바로가기 ↗</a>
+      </article>
+
+      <article class="lcard" data-cat="korean" data-tags="한국어교수학습샘터 국립국어원 한국어 교원 교사 교안 KSL 다문화가정 교재">
+        <div class="lcard-main">
+          <div class="lmeta"><span class="lcat">한국어 학습·평가</span><span class="aud">교원</span><span class="aud">상담사</span></div>
+          <h3 class="lname">한국어교수학습샘터</h3>
+          <p class="ldesc">국립국어원이 운영하는 한국어 교원용 누리집입니다. 교수·학습 자료, KSL 교육과정, 다문화가정 한국어 교재를 내려받을 수 있습니다.</p>
+        </div>
+        <a class="lgo" href="https://kcenter.korean.go.kr/kcenter/" target="_blank" rel="noopener">바로가기 ↗</a>
+      </article>
+
+      <article class="lcard" data-cat="career" data-tags="스터디인코리아 한국유학종합시스템 study in korea 유학 대학 모집 장학 비자 입학">
+        <div class="lcard-main">
+          <div class="lmeta"><span class="lcat">유학·취업·진로</span><span class="aud">유학생</span><span class="aud">보호자</span></div>
+          <h3 class="lname">한국유학종합시스템 스터디인코리아</h3>
+          <p class="ldesc">유학생 모집 대학·전공 검색, 유학 비자와 생활 안내, 장학 정보를 정부가 한 곳에 모은 유학 포털입니다.</p>
+        </div>
+        <a class="lgo" href="https://www.studyinkorea.go.kr" target="_blank" rel="noopener">바로가기 ↗</a>
+      </article>
+
+      <article class="lcard" data-cat="career" data-tags="K-Work 케이워크 중소벤처기업부 중진공 외국인 유학생 취업 일자리 매칭 E-7-1 고용추천">
+        <div class="lcard-main">
+          <div class="lmeta"><span class="lcat">유학·취업·진로</span><span class="aud">유학생</span></div>
+          <h3 class="lname">K-Work 플랫폼</h3>
+          <p class="ldesc">중소벤처기업부·중진공이 외국인 유학생과 중소기업을 이어 주는 취업 매칭 플랫폼입니다. E-7-1 고용추천 안내도 있습니다.</p>
+        </div>
+        <a class="lgo" href="https://www.k-work.or.kr" target="_blank" rel="noopener">바로가기 ↗</a>
+      </article>
+
+      <article class="lcard" data-cat="career" data-tags="고용24 워크넷 HRD-Net 직업훈련포털 취업 일자리 구직 국민취업지원제도 직업훈련">
+        <div class="lcard-main">
+          <div class="lmeta"><span class="lcat">유학·취업·진로</span><span class="aud">유학생</span><span class="aud">이주배경</span><span class="aud">상담사</span></div>
+          <h3 class="lname">고용24</h3>
+          <p class="ldesc">일자리 검색, 취업 지원 프로그램, 직업훈련(구 HRD-Net) 정보를 한 곳에서 찾는 고용노동부 취업 포털입니다.</p>
+        </div>
+        <a class="lgo" href="https://www.work24.go.kr" target="_blank" rel="noopener">바로가기 ↗</a>
+      </article>
+
+      <article class="lcard" data-cat="career" data-tags="한국장학재단 국가장학금 학자금 대출 장학금 신청">
+        <div class="lcard-main">
+          <div class="lmeta"><span class="lcat">유학·취업·진로</span><span class="aud">유학생</span><span class="aud">보호자</span></div>
+          <h3 class="lname">한국장학재단</h3>
+          <p class="ldesc">국가장학금·학자금 지원, 대출, 장학금 신청과 조회를 하는 장학 포털입니다.</p>
+        </div>
+        <a class="lgo" href="https://www.kosaf.go.kr" target="_blank" rel="noopener">바로가기 ↗</a>
+      </article>
+
+      <article class="lcard" data-cat="career" data-tags="커리어넷 진로 직업 정보 학과 진학 진로검사 진로상담 교육부">
+        <div class="lcard-main">
+          <div class="lmeta"><span class="lcat">유학·취업·진로</span><span class="aud">유학생</span><span class="aud">이주배경</span><span class="aud">상담사</span></div>
+          <h3 class="lname">커리어넷</h3>
+          <p class="ldesc">진로 검사, 직업 정보, 학과·진학 정보를 제공하는 교육부 진로정보망입니다.</p>
+        </div>
+        <a class="lgo" href="https://www.career.go.kr" target="_blank" rel="noopener">바로가기 ↗</a>
+      </article>
+
+      <article class="lcard" data-cat="life" data-tags="다누리 다문화가족지원 포털 결혼이민자 다문화 가족센터 한국생활 정보 통역">
+        <div class="lcard-main">
+          <div class="lmeta"><span class="lcat">생활·다문화·통역</span><span class="aud">이주배경</span><span class="aud">보호자</span><span class="aud">상담사</span></div>
+          <h3 class="lname">다누리</h3>
+          <p class="ldesc">다문화가족과 결혼이민자를 위한 체류·교육·주거·생활 정보, 전국 가족센터 안내를 모은 포털입니다.</p>
+        </div>
+        <a class="lgo" href="https://www.liveinkorea.kr" target="_blank" rel="noopener">바로가기 ↗</a>
+      </article>
+
+      <article class="lcard" data-cat="life" data-tags="다누리콜센터 1577-1366 전화 상담 통역 긴급지원 가정폭력 폭력피해 이주여성 다문화가족">
+        <div class="lcard-main">
+          <div class="lmeta"><span class="lcat">생활·다문화·통역</span><span class="aud">이주배경</span><span class="aud">보호자</span></div>
+          <h3 class="lname">다누리콜센터 1577-1366</h3>
+          <p class="ldesc">365일 24시간 15개 언어로 한국 생활 정보와 통역, 긴급 지원을 상담하는 전화 창구입니다. 3자 통역이 가능합니다.</p>
+        </div>
+        <a class="lgo" href="https://www.liveinkorea.kr/web/lay1/S1T40C44/contents.do" target="_blank" rel="noopener">바로가기 ↗</a>
+      </article>
+
+      <article class="lcard" data-cat="life" data-tags="충남외국인주민통합지원콜센터 1522-1866 충남 천안 전화 상담 통역 노무 체류 충남도">
+        <div class="lcard-main">
+          <div class="lmeta"><span class="lcat">생활·다문화·통역</span><span class="aud">이주배경</span><span class="aud">상담사</span></div>
+          <h3 class="lname">충남외국인주민통합지원콜센터 1522-1866</h3>
+          <p class="ldesc">충남 거주 외국인주민의 행정·체류·노동·생활 고충을 다국어로 상담·통역하는 충남도 콜센터입니다.</p>
+        </div>
+        <a class="lgo" href="http://www.call15221866.cfcc.or.kr/" target="_blank" rel="noopener">바로가기 ↗</a>
+      </article>
+
+      <article class="lcard" data-cat="research" data-tags="이민정책연구원 MRTC 이민 연구 보고서 통계 브리프 IOM 이민정책">
+        <div class="lcard-main">
+          <div class="lmeta"><span class="lcat">연구·통계·정책</span><span class="aud">연구자</span><span class="aud">상담사</span></div>
+          <h3 class="lname">이민정책연구원</h3>
+          <p class="ldesc">법무부와 국제이주기구(IOM)의 협력으로 설립된 이민정책 전문 연구기관입니다. 연구보고서와 통계·정책 브리프를 냅니다.</p>
+        </div>
+        <a class="lgo" href="https://www.mrtc.re.kr" target="_blank" rel="noopener">바로가기 ↗</a>
+      </article>
+
+      <article class="lcard" data-cat="research" data-tags="한국청소년정책연구원 NYPI 청소년 연구 보고서 통계 이주배경 청소년 다문화">
+        <div class="lcard-main">
+          <div class="lmeta"><span class="lcat">연구·통계·정책</span><span class="aud">연구자</span><span class="aud">상담사</span></div>
+          <h3 class="lname">한국청소년정책연구원</h3>
+          <p class="ldesc">청소년 정책 연구기관으로, 이주배경 청소년 관련 연구보고서와 통계를 확인할 수 있습니다.</p>
+        </div>
+        <a class="lgo" href="https://www.nypi.re.kr" target="_blank" rel="noopener">바로가기 ↗</a>
+      </article>
+
+      <article class="lcard" data-cat="research" data-tags="KOSIS 국가통계포털 통계청 국가데이터처 인구 이민 체류외국인 고용 교육 통계표">
+        <div class="lcard-main">
+          <div class="lmeta"><span class="lcat">연구·통계·정책</span><span class="aud">연구자</span><span class="aud">상담사</span></div>
+          <h3 class="lname">국가통계포털 KOSIS</h3>
+          <p class="ldesc">인구·이민·고용·교육 등 국가통계를 주제별로 검색하고 표로 내려받는 통계 포털입니다.</p>
+        </div>
+        <a class="lgo" href="https://kosis.kr" target="_blank" rel="noopener">바로가기 ↗</a>
+      </article>
+
+      <article class="lcard" data-cat="research" data-tags="국가데이터처 통계청 mods 보도자료 데이터 정책 통계">
+        <div class="lcard-main">
+          <div class="lmeta"><span class="lcat">연구·통계·정책</span><span class="aud">연구자</span><span class="aud">상담사</span></div>
+          <h3 class="lname">국가데이터처</h3>
+          <p class="ldesc">통계청이 2025년 10월 국가데이터처로 출범했습니다. 기관 소개, 보도자료, 데이터 정책을 확인합니다.</p>
+        </div>
+        <a class="lgo" href="https://www.mods.go.kr" target="_blank" rel="noopener">바로가기 ↗</a>
+      </article>
+    </div>
+    <p class="empty" id="linkEmptyState" hidden>검색 결과가 없습니다. 다른 검색어를 입력하거나 ‘전체 22’를 선택해 보세요.</p>
+
+    <p class="links-note">링크 및 운영 정보는 2026년 12월 기준 확인본입니다. 기관 사정으로 주소·운영시간이 바뀔 수 있습니다.</p>
+  </div>
+</section>
+</div>
 </main>
 
 <footer>
@@ -1814,7 +2247,7 @@
 
   (function () {
     var cards = Array.prototype.slice.call(document.querySelectorAll('.pcard'));
-    var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter]'));
     var searchInput = document.getElementById('searchInput');
     var resultCount = document.getElementById('resultCount');
     var emptyState = document.getElementById('emptyState');
@@ -1910,6 +2343,120 @@
     });
 
     applyFilter();
+  })();
+
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.view-tab'));
+    var panelPrompts = document.getElementById('panel-prompts');
+    var panelLinks = document.getElementById('panel-links');
+    var linksSection = document.getElementById('links');
+    var promptsSection = document.getElementById('prompts');
+    var ethicsSection = document.getElementById('ethics');
+
+    function showView(view) {
+      var isLinks = view === 'links';
+      panelPrompts.hidden = isLinks;
+      panelLinks.hidden = !isLinks;
+      tabs.forEach(function (t) {
+        var on = t.getAttribute('data-view') === view;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.setAttribute('tabindex', on ? '0' : '-1');
+      });
+    }
+
+    function writeHash(view) {
+      var hash = view === 'links' ? '#links' : '#prompts';
+      if (window.history && history.replaceState) {
+        history.replaceState(null, '', hash);
+      } else {
+        location.hash = hash;
+      }
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var view = tab.getAttribute('data-view');
+        showView(view);
+        writeHash(view);
+      });
+    });
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        next.focus();
+        next.click();
+      });
+    });
+
+    function syncFromHash(scrollTo) {
+      var h = location.hash;
+      if (h === '#links') {
+        showView('links');
+        if (scrollTo && linksSection) linksSection.scrollIntoView();
+      } else if (h === '#prompts') {
+        showView('prompts');
+        if (scrollTo && promptsSection) promptsSection.scrollIntoView();
+      } else if (h === '#ethics') {
+        showView('prompts');
+        if (scrollTo && ethicsSection) ethicsSection.scrollIntoView();
+      } else {
+        showView('prompts');
+      }
+    }
+
+    Array.prototype.slice.call(document.querySelectorAll('a[href="#ethics"], a[href="#prompts"]')).forEach(function (a) {
+      a.addEventListener('click', function () {
+        showView('prompts');
+      });
+    });
+
+    window.addEventListener('hashchange', function () { syncFromHash(false); });
+    syncFromHash(true);
+  })();
+
+  (function () {
+    var linkCards = Array.prototype.slice.call(document.querySelectorAll('.lcard'));
+    var linkChips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-lcat]'));
+    var linkSearch = document.getElementById('linkSearch');
+    var linkCount = document.getElementById('linkResultCount');
+    var linkEmpty = document.getElementById('linkEmptyState');
+    var activeLinkCat = 'all';
+
+    function linkCardText(card) {
+      var extra = card.getAttribute('data-tags') || '';
+      return (card.textContent + ' ' + extra).toLowerCase();
+    }
+
+    function applyLinkFilter() {
+      var q = (linkSearch.value || '').trim().toLowerCase();
+      var shown = 0;
+      linkCards.forEach(function (card) {
+        var okCat = activeLinkCat === 'all' || card.getAttribute('data-cat') === activeLinkCat;
+        var okText = !q || linkCardText(card).indexOf(q) !== -1;
+        var show = okCat && okText;
+        card.hidden = !show;
+        if (show) shown += 1;
+      });
+      linkCount.textContent = '사이트 ' + shown + '곳 표시 중 (전체 ' + linkCards.length + '곳)';
+      linkEmpty.hidden = shown !== 0;
+    }
+
+    linkChips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        linkChips.forEach(function (c) { c.classList.remove('active'); c.setAttribute('aria-pressed', 'false'); });
+        chip.classList.add('active');
+        chip.setAttribute('aria-pressed', 'true');
+        activeLinkCat = chip.getAttribute('data-lcat');
+        applyLinkFilter();
+      });
+    });
+
+    linkSearch.addEventListener('input', applyLinkFilter);
+    applyLinkFilter();
   })();
 
 </script>
