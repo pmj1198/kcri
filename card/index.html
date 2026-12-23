@@ -123,23 +123,15 @@
   main { padding: 14px 0 6px; }
   @media (min-width: 600px) { main { padding: 22px 0 10px; } }
 
-  .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  @media (min-width: 600px) { .layout { gap: 16px; } }
+  .layout { display: flex; flex-direction: column; gap: 12px; }
+  .col-main, .col-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  @media (min-width: 600px) {
+    .layout, .col-main, .col-side { gap: 16px; }
+  }
   @media (min-width: 940px) {
-    .layout {
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-      grid-template-areas:
-        "card qr"
-        "actions links"
-        "actions certs";
-      column-gap: 20px;
-      align-items: start;
-    }
-    .bizcard-wrap { grid-area: card; }
-    .actions-block { grid-area: actions; }
-    .qr-panel { grid-area: qr; }
-    .links { grid-area: links; }
-    .certs { grid-area: certs; }
+    .layout { flex-direction: row; column-gap: 20px; align-items: flex-start; }
+    .col-main { flex: 1.08 1 0; }
+    .col-side { flex: 0.92 1 0; }
   }
 
   /* Deep-green business card */
@@ -244,6 +236,85 @@
   .act-primary { background: var(--deep); border-color: var(--deep); color: #ffffff; }
   .act-primary:hover { background: var(--deep-dark); border-color: var(--deep-dark); }
   .act-note { font-size: 12px; color: var(--light); line-height: 1.55; padding: 0 2px; }
+
+  /* Voice greeting bar */
+  .voice {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 11px 14px 8px;
+  }
+  .voice-play {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 50%;
+    background: var(--deep);
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: 0 5px 12px rgba(20, 56, 44, 0.16);
+    transition: background 0.15s ease, transform 0.05s ease;
+  }
+  .voice-play:hover { background: var(--deep-dark); }
+  .voice-play:active { transform: translateY(1px); }
+  .voice-play:focus-visible, .voice-progress:focus-visible { outline: 2px solid var(--deep); outline-offset: 2px; }
+  .voice-play svg { display: block; width: 18px; height: 18px; fill: currentColor; }
+  .voice-play .vp-play { margin-left: 2px; }
+  .voice-play .vp-pause { display: none; }
+  .voice-play.is-playing .vp-play { display: none; }
+  .voice-play.is-playing .vp-pause { display: block; }
+
+  .voice-body { min-width: 0; display: grid; row-gap: 3px; padding-top: 2px; }
+  .voice-head { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 10px; min-width: 0; }
+  .voice-titles { min-width: 0; display: flex; flex-direction: column; }
+  .voice-label { font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; color: var(--deep); line-height: 1.35; }
+  .voice-sub { font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.4; }
+  .voice-time {
+    flex-shrink: 0;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--light);
+    letter-spacing: 0.01em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .voice-progress {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 22px;
+    margin: -2px -2px -4px;
+    padding: 0 2px;
+    cursor: pointer;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .voice-track {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 4px;
+    border-radius: 999px;
+    background: #e6e1d6;
+    overflow: hidden;
+  }
+  .voice-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0%;
+    border-radius: 999px;
+    background: var(--deep);
+  }
 
   /* Panels */
   .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 16px; }
@@ -358,118 +429,145 @@
 <main>
   <div class="container">
     <div class="layout">
+      <div class="col-main">
 
-      <section class="bizcard-wrap" aria-label="박미정 대표 디지털 명함">
-        <article class="bizcard">
-          <div class="bizcard-top">
-            <div class="bizcard-logo">
-              <img src="kcpi-logo.png" alt="한국커리어정책연구소 로고" width="760" height="450">
+        <section class="bizcard-wrap" aria-label="박미정 대표 디지털 명함">
+          <article class="bizcard">
+            <div class="bizcard-top">
+              <div class="bizcard-logo">
+                <img src="kcpi-logo.png" alt="한국커리어정책연구소 로고" width="760" height="450">
+              </div>
+              <span class="bizcard-badge">DIGITAL CARD</span>
             </div>
-            <span class="bizcard-badge">DIGITAL CARD</span>
-          </div>
-          <p class="bizcard-tagline">사람의 가능성을, 더 나은 사회로</p>
-          <div class="bizcard-identity">
-            <h1 class="bizcard-name">박미정</h1>
-            <span class="bizcard-role">대표</span>
-          </div>
-          <p class="bizcard-org">한국커리어정책연구소</p>
-          <p class="bizcard-org-en">Korea Career Policy Institute</p>
-          <p class="bizcard-spec">진로·취업 컨설팅 · 이민정책 연구 · AI 직무교육</p>
-          <div class="bizcard-rule" aria-hidden="true"></div>
-          <ul class="bizcard-contact">
-            <li><span class="c-lab">H.</span><a href="tel:+821096222254">010-9622-2254</a></li>
-            <li><span class="c-lab">E.</span><a href="mailto:kcpikorea@gmail.com">kcpikorea@gmail.com</a></li>
-            <li><span class="c-lab">W.</span><a href="https://kcpi.kr/">kcpi.kr</a></li>
-          </ul>
-        </article>
-      </section>
+            <p class="bizcard-tagline">사람의 가능성을, 더 나은 사회로</p>
+            <div class="bizcard-identity">
+              <h1 class="bizcard-name">박미정</h1>
+              <span class="bizcard-role">대표</span>
+            </div>
+            <p class="bizcard-org">한국커리어정책연구소</p>
+            <p class="bizcard-org-en">Korea Career Policy Institute</p>
+            <p class="bizcard-spec">진로·취업 컨설팅 · 이민정책 연구 · AI 직무교육</p>
+            <div class="bizcard-rule" aria-hidden="true"></div>
+            <ul class="bizcard-contact">
+              <li><span class="c-lab">H.</span><a href="tel:+821096222254">010-9622-2254</a></li>
+              <li><span class="c-lab">E.</span><a href="mailto:kcpikorea@gmail.com">kcpikorea@gmail.com</a></li>
+              <li><span class="c-lab">W.</span><a href="https://kcpi.kr/">kcpi.kr</a></li>
+            </ul>
+          </article>
+        </section>
 
-      <section class="actions-block" aria-label="빠른 연락">
-        <div class="actions">
-          <a class="act act-primary" id="saveContact" href="park-mijeong.vcf" type="text/vcard">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
-            <span>연락처 저장</span>
-          </a>
-          <a class="act" href="tel:+821096222254">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.4 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
-            <span>전화</span>
-          </a>
-          <a class="act" href="sms:+821096222254">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
-            <span>문자</span>
-          </a>
-          <a class="act" href="mailto:kcpikorea@gmail.com">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-            <span>이메일</span>
-          </a>
-        </div>
-        <p class="act-note">연락처 저장을 누르면 이름·직함·연구소·전화·이메일이 휴대폰 연락처에 저장됩니다.</p>
-      </section>
-
-      <section class="panel qr-panel" aria-labelledby="qr-title">
-        <div class="panel-head">
-          <div class="kicker">QR CODE</div>
-          <h2 id="qr-title">카메라로 스캔</h2>
-          <p>현장에서 상대방 카메라로 스캔하면 명함이 바로 열립니다.</p>
-        </div>
-        <div class="qr-box">
-          <img src="qr-kcpi-card.png" width="924" height="924" alt="https://kcpi.kr/card/ 로 연결되는 QR 코드" loading="lazy">
-        </div>
-        <p class="qr-url">https://kcpi.kr/card/</p>
-        <div class="qr-actions">
-          <a class="qr-download" href="qr-kcpi-card.png" download="kcpi_card_qr.png">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
-            <span>QR 이미지 저장</span>
-          </a>
-          <button type="button" class="qr-download" id="copyLinkBtn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span>명함 링크 복사</span>
+        <section class="voice" aria-label="음성 인사말">
+          <audio id="greetingAudio" src="greeting.mp3" preload="metadata"></audio>
+          <button type="button" class="voice-play" id="voicePlay" aria-label="음성 인사말 재생">
+            <svg class="vp-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.4 5.46a.9.9 0 0 1 1.38-.75l9.2 6.1a1.2 1.2 0 0 1 0 2l-9.2 6.1a.9.9 0 0 1-1.38-.75V5.46Z"/></svg>
+            <svg class="vp-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.8" y="5.2" width="3.6" height="13.6" rx="1.1"/><rect x="13.6" y="5.2" width="3.6" height="13.6" rx="1.1"/></svg>
           </button>
-        </div>
-        <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
-      </section>
+          <div class="voice-body">
+            <div class="voice-head">
+              <div class="voice-titles">
+                <span class="voice-label">음성 인사말 듣기</span>
+                <span class="voice-sub">한국커리어정책연구소 대표 박미정</span>
+              </div>
+              <span class="voice-time" id="voiceTime">0:00 / 0:13</span>
+            </div>
+            <div class="voice-progress" id="voiceProgress" role="slider" tabindex="0" aria-label="음성 인사말 재생 위치" aria-valuemin="0" aria-valuemax="13" aria-valuenow="0" aria-valuetext="0:00 / 0:13">
+              <span class="voice-track"><span class="voice-fill" id="voiceFill"></span></span>
+            </div>
+          </div>
+        </section>
 
-      <section class="panel links" aria-labelledby="links-title">
-        <div class="panel-head">
-          <div class="kicker">KCPI LINKS</div>
-          <h2 id="links-title">연구소 바로가기</h2>
-        </div>
-        <ul class="link-list">
-          <li>
-            <a href="https://kcpi.kr/">
-              <span class="lk-text"><span class="lk-title">홈페이지</span><span class="lk-desc">연구소 소개 · 출강 · 사업 안내</span></span>
-              <span class="lk-arrow" aria-hidden="true">→</span>
+        <section class="actions-block" aria-label="빠른 연락">
+          <div class="actions">
+            <a class="act act-primary" id="saveContact" href="park-mijeong.vcf" type="text/vcard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+              <span>연락처 저장</span>
             </a>
-          </li>
-          <li>
-            <a href="https://kcpi.kr/recruit/">
-              <span class="lk-text"><span class="lk-title">협력강사 등록</span><span class="lk-desc">분야별 협력강사 온라인 등록</span></span>
-              <span class="lk-arrow" aria-hidden="true">→</span>
+            <a class="act" href="tel:+821096222254">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.4 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+              <span>전화</span>
             </a>
-          </li>
-          <li>
-            <a href="https://kcpi.kr/notes/">
-              <span class="lk-text"><span class="lk-title">프롬프트북</span><span class="lk-desc">이주배경·유학생 진로 프롬프트 10</span></span>
-              <span class="lk-arrow" aria-hidden="true">→</span>
+            <a class="act" href="sms:+821096222254">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+              <span>문자</span>
             </a>
-          </li>
-          <li>
-            <a href="https://kcpi.kr/notes/#links">
-              <span class="lk-text"><span class="lk-title">유용한 사이트</span><span class="lk-desc">공식 기관 22곳 바로가기</span></span>
-              <span class="lk-arrow" aria-hidden="true">→</span>
+            <a class="act" href="mailto:kcpikorea@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <span>이메일</span>
             </a>
-          </li>
-        </ul>
-      </section>
+          </div>
+          <p class="act-note">연락처 저장을 누르면 이름·직함·연구소·전화·이메일이 휴대폰 연락처에 저장됩니다.</p>
+        </section>
 
-      <section class="certs" aria-label="기관 인증">
-        <p class="certs-label">공공조달 · 기업 인증</p>
-        <div class="cert-chips">
-          <span class="cert-chip">여성기업 확인</span>
-          <span class="cert-chip">중소기업(소상공인) 확인</span>
-          <span class="cert-chip">나라장터 입찰 등록업체</span>
-        </div>
-      </section>
+      </div>
+
+      <div class="col-side">
+
+        <section class="panel qr-panel" aria-labelledby="qr-title">
+          <div class="panel-head">
+            <div class="kicker">QR CODE</div>
+            <h2 id="qr-title">카메라로 스캔</h2>
+            <p>현장에서 상대방 카메라로 스캔하면 명함이 바로 열립니다.</p>
+          </div>
+          <div class="qr-box">
+            <img src="qr-kcpi-card.png" width="924" height="924" alt="https://kcpi.kr/card/ 로 연결되는 QR 코드" loading="lazy">
+          </div>
+          <p class="qr-url">https://kcpi.kr/card/</p>
+          <div class="qr-actions">
+            <a class="qr-download" href="qr-kcpi-card.png" download="kcpi_card_qr.png">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+              <span>QR 이미지 저장</span>
+            </a>
+            <button type="button" class="qr-download" id="copyLinkBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>명함 링크 복사</span>
+            </button>
+          </div>
+          <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="panel links" aria-labelledby="links-title">
+          <div class="panel-head">
+            <div class="kicker">KCPI LINKS</div>
+            <h2 id="links-title">연구소 바로가기</h2>
+          </div>
+          <ul class="link-list">
+            <li>
+              <a href="https://kcpi.kr/">
+                <span class="lk-text"><span class="lk-title">홈페이지</span><span class="lk-desc">연구소 소개 · 출강 · 사업 안내</span></span>
+                <span class="lk-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://kcpi.kr/recruit/">
+                <span class="lk-text"><span class="lk-title">협력강사 등록</span><span class="lk-desc">분야별 협력강사 온라인 등록</span></span>
+                <span class="lk-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://kcpi.kr/notes/">
+                <span class="lk-text"><span class="lk-title">프롬프트북</span><span class="lk-desc">이주배경·유학생 진로 프롬프트 10</span></span>
+                <span class="lk-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://kcpi.kr/notes/#links">
+                <span class="lk-text"><span class="lk-title">유용한 사이트</span><span class="lk-desc">공식 기관 22곳 바로가기</span></span>
+                <span class="lk-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <section class="certs" aria-label="기관 인증">
+          <p class="certs-label">공공조달 · 기업 인증</p>
+          <div class="cert-chips">
+            <span class="cert-chip">여성기업 확인</span>
+            <span class="cert-chip">중소기업(소상공인) 확인</span>
+            <span class="cert-chip">나라장터 입찰 등록업체</span>
+          </div>
+        </section>
+
+      </div>
 
     </div>
   </div>
@@ -546,6 +644,129 @@
       if (!isIOS) {
         saveBtn.setAttribute("download", "park-mijeong.vcf");
       }
+    }
+
+    /* 음성 인사말: 자동재생 없이 사용자가 누를 때만 재생 */
+    var audio = document.getElementById("greetingAudio");
+    var playBtn = document.getElementById("voicePlay");
+    var progress = document.getElementById("voiceProgress");
+    var fill = document.getElementById("voiceFill");
+    var timeEl = document.getElementById("voiceTime");
+
+    if (audio && playBtn && progress && fill && timeEl) {
+      var FALLBACK_DURATION = 13.3;
+      var rafId = null;
+      var dragging = false;
+
+      function getDuration() {
+        return (isFinite(audio.duration) && audio.duration > 0) ? audio.duration : FALLBACK_DURATION;
+      }
+      function fmtTime(sec) {
+        if (!isFinite(sec) || sec < 0) sec = 0;
+        var whole = Math.floor(sec);
+        var m = Math.floor(whole / 60);
+        var s = whole % 60;
+        return m + ":" + (s < 10 ? "0" : "") + s;
+      }
+      function paintVoice() {
+        var dur = getDuration();
+        var cur = Math.min(audio.currentTime || 0, dur);
+        var pct = dur > 0 ? (cur / dur) * 100 : 0;
+        fill.style.width = pct.toFixed(2) + "%";
+        timeEl.textContent = fmtTime(cur) + " / " + fmtTime(dur);
+        progress.setAttribute("aria-valuemax", String(Math.round(dur)));
+        progress.setAttribute("aria-valuenow", String(Math.floor(cur)));
+        progress.setAttribute("aria-valuetext", fmtTime(cur) + " / " + fmtTime(dur));
+      }
+      function voiceTick() {
+        paintVoice();
+        if (!audio.paused && !audio.ended) {
+          rafId = window.requestAnimationFrame(voiceTick);
+        } else {
+          rafId = null;
+        }
+      }
+      function startVoiceTick() {
+        if (rafId === null) rafId = window.requestAnimationFrame(voiceTick);
+      }
+      function stopVoiceTick() {
+        if (rafId !== null) { window.cancelAnimationFrame(rafId); rafId = null; }
+      }
+      function setPlayingUI(playing) {
+        playBtn.classList.toggle("is-playing", playing);
+        playBtn.setAttribute("aria-label", playing ? "음성 인사말 일시정지" : "음성 인사말 재생");
+      }
+      function seekToRatio(ratio) {
+        var dur = getDuration();
+        if (!(dur > 0)) return;
+        ratio = Math.max(0, Math.min(1, ratio));
+        audio.currentTime = ratio * dur;
+        paintVoice();
+      }
+      function ratioFromEvent(e) {
+        var rect = progress.getBoundingClientRect();
+        if (!rect.width) return 0;
+        return (e.clientX - rect.left) / rect.width;
+      }
+
+      playBtn.addEventListener("click", function () {
+        if (audio.paused) {
+          var p = audio.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(function () { setPlayingUI(false); });
+          }
+        } else {
+          audio.pause();
+        }
+      });
+
+      audio.addEventListener("loadedmetadata", paintVoice);
+      audio.addEventListener("durationchange", paintVoice);
+      audio.addEventListener("timeupdate", function () { if (!dragging) paintVoice(); });
+      audio.addEventListener("play", function () { setPlayingUI(true); startVoiceTick(); });
+      audio.addEventListener("playing", function () { setPlayingUI(true); startVoiceTick(); });
+      audio.addEventListener("pause", function () { setPlayingUI(false); stopVoiceTick(); paintVoice(); });
+      audio.addEventListener("ended", function () {
+        setPlayingUI(false);
+        stopVoiceTick();
+        audio.currentTime = 0;
+        paintVoice();
+      });
+
+      progress.addEventListener("pointerdown", function (e) {
+        dragging = true;
+        if (progress.setPointerCapture && e.pointerId !== undefined) {
+          try { progress.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+        seekToRatio(ratioFromEvent(e));
+        e.preventDefault();
+      });
+      progress.addEventListener("pointermove", function (e) {
+        if (dragging) seekToRatio(ratioFromEvent(e));
+      });
+      function endVoiceDrag(e) {
+        if (!dragging) return;
+        dragging = false;
+        if (e && e.pointerId !== undefined && progress.releasePointerCapture) {
+          try { progress.releasePointerCapture(e.pointerId); } catch (err) {}
+        }
+      }
+      progress.addEventListener("pointerup", endVoiceDrag);
+      progress.addEventListener("pointercancel", endVoiceDrag);
+
+      progress.addEventListener("keydown", function (e) {
+        var dur = getDuration();
+        var cur = audio.currentTime || 0;
+        var handled = true;
+        if (e.key === "ArrowRight" || e.key === "ArrowUp") seekToRatio((cur + 1) / dur);
+        else if (e.key === "ArrowLeft" || e.key === "ArrowDown") seekToRatio((cur - 1) / dur);
+        else if (e.key === "Home") seekToRatio(0);
+        else if (e.key === "End") seekToRatio(0.999);
+        else handled = false;
+        if (handled) e.preventDefault();
+      });
+
+      paintVoice();
     }
   })();
 </script>
