@@ -18,10 +18,12 @@
   <iframe id="mob" title="mobile"></iframe>
 </div>
 <script>
-  var hash = new URLSearchParams(location.search).get('a') || '';
+  var params = new URLSearchParams(location.search);
+  var hash = params.get('a') || '';
+  var v = params.get('v') || String(Date.now());
   var suffix = hash ? ('#' + hash) : '';
-  document.getElementById('desk').src = 'https://kcpi.kr/recruit/' + suffix;
-  document.getElementById('mob').src = 'https://kcpi.kr/recruit/' + suffix;
+  document.getElementById('desk').src = 'https://kcpi.kr/recruit/?v=' + v + suffix;
+  document.getElementById('mob').src = 'https://kcpi.kr/recruit/?v=' + v + suffix;
 </script>
 </body>
 </html>
