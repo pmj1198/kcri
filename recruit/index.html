@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y1YHDW5TLQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-Y1YHDW5TLQ');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>협력강사 등록 | 한국커리어정책연구소</title>
+<meta name="description" content="한국커리어정책연구소 협력강사 등록 안내입니다. 진로·취업, AI·디지털, 이주배경·다문화, 한국어, 체험·교구 분야 강사님을 모십니다. 1단계 공개 등록 후 실제 배정 확정 시에만 정산 서류를 별도로 요청합니다." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="협력강사 등록 | 한국커리어정책연구소" />
+<meta property="og:description" content="진로·취업, AI·디지털, 이주배경·다문화, 한국어, 체험·교구 분야 협력강사를 모십니다. 2단계 등록으로 지금은 기본 정보와 증빙만 접수합니다." />
+<meta property="og:url" content="https://kcpi.kr/recruit/" />
+<link rel="canonical" href="https://kcpi.kr/recruit/" />
+<meta property="og:image" content="https://kcpi.kr/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<link rel="icon" type="image/png" href="/logo2.png">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-soft: #f6f8fa;
+    --text: #18202c;
+    --text-muted: #4b5563;
+    --text-light: #6b7280;
+    --border: #e5e7eb;
+    --primary: #14284b;
+    --primary-soft: #1f3d6e;
+    --accent: #1b5c63;
+    --accent-soft: #eef5f5;
+    --gold: #8a5a19;
+    --gold-soft: #f7f3eb;
+    --shadow: none;
+    --radius: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: calc(32px + env(safe-area-inset-bottom));
+  }
+  a { color: inherit; text-decoration: none; }
+
+  .container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  /* Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 60px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+    color: var(--primary);
+  }
+  .brand-logo-wrap {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 3px 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    flex-shrink: 0;
+  }
+  .brand-logo-img { height: 30px; width: auto; display: block; object-fit: contain; }
+  .brand-sub {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-light);
+    letter-spacing: 0.02em;
+  }
+  .nav-links {
+    display: none;
+    gap: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+    align-items: center;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a.nav-active { color: var(--primary); }
+  @media (min-width: 860px) {
+    .nav-links { display: flex; }
+  }
+
+  /* Hero */
+  .hero {
+    background: #f6f8fa;
+    color: var(--text);
+    padding: 44px 0 40px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+  @media (min-width: 820px) {
+    .hero-layout { grid-template-columns: 1.35fr 0.65fr; }
+  }
+  .hero-emblem-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+    text-align: center;
+    max-width: 300px;
+    justify-self: start;
+  }
+  .hero-emblem-card img { width: 100%; height: auto; display: block; border-radius: 8px; }
+  .hero-badge {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.01em;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-size: clamp(25px, 4.4vw, 37px);
+    line-height: 1.28;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--primary);
+    margin-bottom: 14px;
+    max-width: 720px;
+  }
+  .hero p {
+    font-size: clamp(15px, 2vw, 16.5px);
+    color: var(--text-muted);
+    max-width: 660px;
+    margin-bottom: 24px;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 11px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+    text-align: center;
+  }
+  .btn:active { opacity: 0.85; }
+  .btn-primary { background: var(--primary); color: #ffffff; }
+  .btn-primary:hover { background: var(--primary-soft); }
+  .btn-ghost {
+    background: #ffffff;
+    color: var(--primary);
+    border: 1px solid #cbd5e1;
+  }
+  .btn-ghost:hover { background: var(--surface-soft); }
+  .btn-lg { padding: 14px 22px; font-size: 15px; }
+  .btn-light { background: #ffffff; color: var(--primary); }
+  .btn-light:hover { background: #eef2f7; }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 28px;
+  }
+  @media (min-width: 680px) {
+    .hero-stats { grid-template-columns: repeat(4, 1fr); }
+  }
+  .stat-box {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .stat-num { font-size: 17px; font-weight: 800; color: var(--primary); }
+  .stat-label { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+
+  /* Sections */
+  section { padding: 44px 0; }
+  .sec-head { margin-bottom: 24px; }
+  .sec-title {
+    font-size: clamp(21px, 3vw, 27px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+  .sec-desc { font-size: 14.5px; color: var(--text-muted); max-width: 700px; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 720px) {
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .card-icon {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+  }
+  .card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+    letter-spacing: -0.015em;
+  }
+  .card p { font-size: 14px; color: var(--text-muted); }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: var(--surface-soft);
+    color: var(--text-muted);
+  }
+
+  .stage-step {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .check-list { list-style: none; margin-top: 10px; }
+  .check-list li {
+    position: relative;
+    padding-left: 15px;
+    font-size: 13.5px;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+  }
+  .check-list li::before {
+    content: "·";
+    position: absolute;
+    left: 2px;
+    top: 0;
+    color: var(--accent);
+    font-weight: 800;
+  }
+
+  .notice {
+    margin-top: 16px;
+    background: var(--accent-soft);
+    border: 1px solid #d5e5e5;
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+  .notice b { color: var(--accent); }
+
+  /* Section soft background */
+  .soft-section {
+    background: var(--surface-soft);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Documents */
+  .doc-list { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 720px) { .doc-list { grid-template-columns: repeat(3, 1fr); } }
+  .doc-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+  }
+  .doc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .doc-name { font-size: 15px; font-weight: 700; color: var(--primary); }
+  .doc-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .doc-badge.optional { background: var(--surface-soft); color: var(--text-light); }
+  .doc-format { font-size: 12.5px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+  .doc-desc { font-size: 13px; color: var(--text-muted); }
+
+  .doc-notes { margin-top: 16px; display: grid; gap: 6px; }
+  .doc-notes p { font-size: 13px; color: var(--text-muted); }
+  .doc-notes p::before { content: "· "; color: var(--accent); font-weight: 800; }
+
+  /* Process */
+  .step-flow {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  @media (min-width: 680px) { .step-flow { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 960px) { .step-flow { grid-template-columns: repeat(4, 1fr); } }
+  .flow-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 15px 16px;
+  }
+  .flow-step { font-size: 11.5px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+  .flow-title { font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+  .flow-meta { font-size: 12.5px; color: var(--text-muted); }
+
+  .cta-panel {
+    background: var(--primary);
+    color: #ffffff;
+    border-radius: var(--radius);
+    padding: 28px 24px;
+  }
+  @media (min-width: 720px) { .cta-panel { padding: 32px 32px; } }
+  .cta-panel h3 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .cta-panel > p { font-size: 14px; color: rgba(255, 255, 255, 0.82); max-width: 640px; }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; align-items: center; }
+  .cta-note { font-size: 12.5px; color: rgba(255, 255, 255, 0.78); margin-top: 12px; }
+  .cta-contact { font-size: 13px; color: rgba(255, 255, 255, 0.82); margin-top: 14px; }
+  .cta-contact strong { color: #ffffff; font-weight: 700; }
+
+  .privacy-line { font-size: 12.5px; color: var(--text-light); margin-top: 14px; }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 0 12px;
+    font-size: 12.5px;
+    color: var(--text-light);
+    text-align: center;
+    line-height: 1.8;
+  }
+  footer a { text-decoration: underline; text-underline-offset: 2px; }
+  footer a:hover { color: var(--accent); }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a href="https://kcpi.kr/" class="brand">
+      <span class="brand-logo-wrap">
+        <img class="brand-logo-img" src="/logo2.png" alt="KCPI 한국커리어정책연구소 로고">
+      </span>
+      <span>
+        한국커리어정책연구소
+        <span class="brand-sub">PEOPLE · OPPORTUNITY · BETTER SOCIETY</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="협력강사 등록 메뉴">
+      <a href="#guide">2단계 안내</a>
+      <a href="#fields">모집 분야</a>
+      <a href="#documents">준비 서류</a>
+      <a href="#apply">접수 방법</a>
+      <a href="https://kcpi.kr/" class="nav-active">홈페이지</a>
+    </nav>
+  </div>
+</header>
+
+<section id="top" class="hero">
+  <div class="container">
+    <div class="hero-layout">
+      <div>
+        <div class="hero-badge">한국커리어정책연구소 협력강사 풀</div>
+        <h1>기관 출강과 위탁사업을 함께할 협력강사를 모십니다</h1>
+        <p>
+          한국커리어정책연구소는 학교·대학·공공기관·기업의 진로·취업, AI·디지털, 이주배경·다문화, 한국어, 체험·교구 교육을
+          함께 운영할 협력강사님을 모시고 있습니다. 지금은 공개 등록에 필요한 정보만 받고,
+          계좌·주소·도장 등 정산 서류는 실제 배정이 확정된 경우에만 별도로 요청합니다.
+        </p>
+        <div class="hero-actions">
+          <a href="#apply" class="btn btn-primary">접수 방법 확인하기</a>
+          <a href="#documents" class="btn btn-ghost">준비 서류 보기</a>
+        </div>
+      </div>
+      <div class="hero-emblem-card">
+        <img src="/logo1.png" alt="한국커리어정책연구소 공식 심볼 로고">
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-box">
+        <div class="stat-num">2단계 등록</div>
+        <div class="stat-label">지금은 기본 정보·증빙만 수집</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">6개 전문 분야</div>
+        <div class="stat-label">진로·취업 · AI·디지털 · 이주배경 등</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">약 5분</div>
+        <div class="stat-label">온라인 등록 작성 시간</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">10MB 이하</div>
+        <div class="stat-label">파일 1개당 업로드 기준</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="guide">
+  <div class="container">
+    <div class="sec-head">
+      <h2 class="sec-title">2단계 등록 안내</h2>
+      <p class="sec-desc">
+        공개 등록 화면에서는 꼭 필요한 정보만 받습니다. 정산에 필요한 민감한 서류는 실제 배정·입찰이 확정된 시점에만
+        담당자가 별도로 안내드리는 경로로 요청합니다.
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <div class="stage-step">1단계 · 지금 공개 등록</div>
+        <h3>기본 정보·활동 조건·경력·증빙 파일</h3>
+        <p>온라인 등록 화면에서 아래 항목을 입력하고 제출하면 접수번호가 바로 발급됩니다.</p>
+        <ul class="check-list">
+          <li>개인정보 수집·이용 동의</li>
+          <li>이름, 휴대전화번호, 이메일, 접수내역 조회용 비밀번호</li>
+          <li>전문 분야, 강의 대상, 활동 가능 지역, 가능 요일·시간, 희망 시간당 강사료</li>
+          <li>최종 학력·전공, 자격증, 주요 경력·출강 이력, 대표 강의 주제</li>
+          <li>강사 프로필, 학력·자격증 증빙, 프로필 사진(선택)</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="stage-step">2단계 · 배정 확정 시</div>
+        <h3>정산·계약에 필요한 서류는 이때만</h3>
+        <p>공개 접수 화면에서는 받지 않으며, 실제 배정·입찰이 확정된 경우에만 별도로 요청드립니다.</p>
+        <ul class="check-list">
+          <li>은행명·계좌번호·예금주</li>
+          <li>자택 주소(원천징수용)</li>
+          <li>도장 이미지</li>
+          <li>사업자 정보(세금계산서 발행용)</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="notice">
+      <b>안내</b> · 계좌번호, 자택 주소, 도장 등 정산 서류는 공개 접수 화면과 이 안내 페이지에서 수집하지 않습니다.
+      배정 확정 전에는 이메일로도 먼저 보내지 않으시도록 부탁드립니다.
+    </div>
+  </div>
+</section>
+
+<section id="fields" class="soft-section">
+  <div class="container">
+    <div class="sec-head">
+      <h2 class="sec-title">모집 분야 및 강의 대상</h2>
+      <p class="sec-desc">아래 분야 가운데 해당되는 분야를 복수로 선택해 등록하실 수 있습니다. 경험이 있는 분야만 선택하셔도 됩니다.</p>
+    </div>
+
+    <div class="grid-3">
+      <article class="card">
+        <div class="card-icon">01</div>
+        <h3>진로·취업</h3>
+        <p>진로탐색, 1:1 입사지원서·자기소개서 컨설팅, 모의면접, 직업심리검사 해석, 취업 특강.</p>
+        <div class="tag-list">
+          <span class="tag">대학일자리센터</span>
+          <span class="tag">초·중·고 진로</span>
+          <span class="tag">모의면접</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">02</div>
+        <h3>AI·디지털</h3>
+        <p>디지털 리터러시, AI 기반 업무 효율화, AI 활용 취업·진로 준비 실습 교육.</p>
+        <div class="tag-list">
+          <span class="tag">디지털 리터러시</span>
+          <span class="tag">업무 효율화</span>
+          <span class="tag">AI 취업·진로</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">03</div>
+        <h3>이주배경·다문화</h3>
+        <p>이주배경 청소년·유학생 진로·진학·취업 설계, 체류자격 기반 진로교육, 지역 연계 워크숍.</p>
+        <div class="tag-list">
+          <span class="tag">체류자격 진로</span>
+          <span class="tag">다문화 청소년</span>
+          <span class="tag">유학생 정주</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">04</div>
+        <h3>한국어</h3>
+        <p>외국인 유학생·이주배경 학습자를 위한 한국어교육, 생활·직업 목적 한국어 수업.</p>
+        <div class="tag-list">
+          <span class="tag">한국어교육</span>
+          <span class="tag">유학생</span>
+          <span class="tag">직업 목적 한국어</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">05</div>
+        <h3>체험·교구</h3>
+        <p>보드게임·카드형 교구를 활용한 참여형 진로 수업, 워크숍·활동형 프로그램 운영.</p>
+        <div class="tag-list">
+          <span class="tag">교구 활용 수업</span>
+          <span class="tag">참여형 워크숍</span>
+          <span class="tag">활동 중심</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">06</div>
+        <h3>기타</h3>
+        <p>참여형 정책·노동인권 교육, 모의 조례·참여예산 등 위 분야 외 진로·취업·교육 주제.</p>
+        <div class="tag-list">
+          <span class="tag">정책·노동인권</span>
+          <span class="tag">참여예산</span>
+          <span class="tag">모의 조례</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="card" style="margin-top: 16px;">
+      <h3 style="margin-bottom: 2px;">강의 대상</h3>
+      <p>출강 가능한 대상을 복수로 선택해 주세요.</p>
+      <div class="tag-list" style="margin-top: 10px;">
+        <span class="tag">초·중·고</span>
+        <span class="tag">대학</span>
+        <span class="tag">성인</span>
+        <span class="tag">기관 종사자</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="documents">
+  <div class="container">
+    <div class="sec-head">
+      <h2 class="sec-title">준비 서류</h2>
+      <p class="sec-desc">아래 서류를 미리 준비해 두시면 온라인 등록이 빠르게 진행됩니다. 파일은 1개당 10MB 이하로 올려 주세요.</p>
+    </div>
+
+    <div class="doc-list">
+      <div class="doc-item">
+        <div class="doc-top">
+          <span class="doc-name">강사 프로필</span>
+          <span class="doc-badge">필수</span>
+        </div>
+        <div class="doc-format">PDF · HWP · HWPX · DOCX · DOC / 10MB 이하</div>
+        <div class="doc-desc">강사 소개, 주요 경력·출강 이력, 대표 강의 주제를 담은 1~2쪽 분량의 프로필입니다.</div>
+      </div>
+
+      <div class="doc-item">
+        <div class="doc-top">
+          <span class="doc-name">학력·자격증 증빙</span>
+          <span class="doc-badge">필수</span>
+        </div>
+        <div class="doc-format">PDF · JPG · PNG · ZIP 등 / 10MB 이하</div>
+        <div class="doc-desc">학위증·자격증 사본 등입니다. 서류가 여러 장이면 ZIP 파일 하나로 묶어 올려 주세요.</div>
+      </div>
+
+      <div class="doc-item">
+        <div class="doc-top">
+          <span class="doc-name">프로필 사진</span>
+          <span class="doc-badge optional">선택</span>
+        </div>
+        <div class="doc-format">JPG · PNG / 10MB 이하</div>
+        <div class="doc-desc">기관 제안서와 강사 소개 자료에 사용합니다. 없으셔도 등록하실 수 있습니다.</div>
+      </div>
+    </div>
+
+    <div class="doc-notes">
+      <p>첨부 파일 3개 합계는 25MB 이하를 권장합니다.</p>
+      <p>파일명에 강사님 이름을 넣어 주시면 확인과 정리에 도움이 됩니다. 예: 홍길동_강사프로필.pdf</p>
+      <p>제출하신 서류는 협력강사 풀 검토와 기관 제출 목적으로만 사용합니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="apply" class="soft-section">
+  <div class="container">
+    <div class="sec-head">
+      <h2 class="sec-title">접수 방법</h2>
+      <p class="sec-desc">온라인 등록 화면에서 4단계로 입력하시면 제출 즉시 접수번호가 발급됩니다. 이메일 접수도 함께 받고 있습니다.</p>
+    </div>
+
+    <div class="step-flow">
+      <div class="flow-item">
+        <div class="flow-step">절차 01</div>
+        <div class="flow-title">온라인 등록 작성</div>
+        <div class="flow-meta">동의, 기본 정보, 활동 조건, 경력·파일 순서로 약 5분</div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-step">절차 02</div>
+        <div class="flow-title">접수번호 발급</div>
+        <div class="flow-meta">KCPI-YYYYMMDD-NNN 형식 · 확인 메일 발송</div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-step">절차 03</div>
+        <div class="flow-title">접수내역 조회</div>
+        <div class="flow-meta">접수번호와 본인이 정한 비밀번호로 상태 확인</div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-step">절차 04</div>
+        <div class="flow-title">검토 및 배정 연락</div>
+        <div class="flow-meta">배정 확정 시 정산 서류를 별도로 요청</div>
+      </div>
+    </div>
+
+    <div class="cta-panel">
+      <h3>지금 협력강사 등록을 시작하세요</h3>
+      <p>제출하신 내용은 협력강사 풀 검토와 출강·용역 배정에만 사용됩니다. 등록 후에는 접수내역 조회 탭에서 진행 상태를 확인하실 수 있습니다.</p>
+
+      <div class="cta-actions">
+        <span id="ctaOnlineWrap" hidden>
+          <a class="btn btn-primary btn-lg" id="ctaOnline" href="#" style="background: #ffffff; color: #14284b;" target="_blank" rel="noopener">온라인으로 협력강사 등록하기</a>
+        </span>
+        <span id="ctaEmailWrap">
+          <a class="btn btn-primary btn-lg" id="ctaEmail" href="mailto:kcpikorea@gmail.com?subject=%5B%ED%95%9C%EA%B5%AD%EC%BB%A4%EB%A6%AC%EC%96%B4%EC%A0%95%EC%B1%85%EC%97%B0%EA%B5%AC%EC%86%8C%5D%20%ED%98%91%EB%A0%A5%EA%B0%95%EC%82%AC%20%EB%93%B1%EB%A1%9D%20%EC%8B%A0%EC%B2%AD&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20%ED%95%9C%EA%B5%AD%EC%BB%A4%EB%A6%AC%EC%96%B4%EC%A0%95%EC%B1%85%EC%97%B0%EA%B5%AC%EC%86%8C%20%ED%98%91%EB%A0%A5%EA%B0%95%EC%82%AC%20%EB%93%B1%EB%A1%9D%EC%9D%84%20%EC%8B%A0%EC%B2%AD%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A%0A%E2%96%A0%20%EC%9D%B4%EB%A6%84%3A%0A%E2%96%A0%20%ED%9C%B4%EB%8C%80%EC%A0%84%ED%99%94%EB%B2%88%ED%98%B8%3A%0A%E2%96%A0%20%EC%9D%B4%EB%A9%94%EC%9D%BC%3A%0A%E2%96%A0%20%EC%A0%84%EB%AC%B8%20%EB%B6%84%EC%95%BC%20%28%EB%B3%B5%EC%88%98%20%EC%84%A0%ED%83%9D%29%3A%20%EC%A7%84%EB%A1%9C%C2%B7%EC%B7%A8%EC%97%85%20/%20AI%C2%B7%EB%94%94%EC%A7%80%ED%84%B8%20/%20%EC%9D%B4%EC%A3%BC%EB%B0%B0%EA%B2%BD%C2%B7%EB%8B%A4%EB%AC%B8%ED%99%94%20/%20%ED%95%9C%EA%B5%AD%EC%96%B4%20/%20%EC%B2%B4%ED%97%98%C2%B7%EA%B5%90%EA%B5%AC%20/%20%EA%B8%B0%ED%83%80%0A%E2%96%A0%20%EA%B0%95%EC%9D%98%20%EB%8C%80%EC%83%81%20%28%EB%B3%B5%EC%88%98%20%EC%84%A0%ED%83%9D%29%3A%20%EC%B4%88%C2%B7%EC%A4%91%C2%B7%EA%B3%A0%20/%20%EB%8C%80%ED%95%99%20/%20%EC%84%B1%EC%9D%B8%20/%20%EA%B8%B0%EA%B4%80%20%EC%A2%85%EC%82%AC%EC%9E%90%0A%E2%96%A0%20%ED%99%9C%EB%8F%99%20%EA%B0%80%EB%8A%A5%20%EC%A7%80%EC%97%AD%3A%0A%E2%96%A0%20%EA%B0%80%EB%8A%A5%20%EC%9A%94%EC%9D%BC%C2%B7%EC%8B%9C%EA%B0%84%3A%0A%E2%96%A0%20%ED%9D%AC%EB%A7%9D%20%EC%8B%9C%EA%B0%84%EB%8B%B9%20%EA%B0%95%EC%82%AC%EB%A3%8C%20%28%EB%98%90%EB%8A%94%20%ED%98%91%EC%9D%98%29%3A%0A%E2%96%A0%20%EC%B5%9C%EC%A2%85%20%ED%95%99%EB%A0%A5%C2%B7%EC%A0%84%EA%B3%B5%3A%0A%E2%96%A0%20%EC%9E%90%EA%B2%A9%EC%A6%9D%3A%0A%E2%96%A0%20%EC%A3%BC%EC%9A%94%20%EA%B2%BD%EB%A0%A5%C2%B7%EC%B6%9C%EA%B0%95%20%EC%9D%B4%EB%A0%A5%20%283~5%EC%A4%84%29%3A%0A%E2%96%A0%20%EB%8C%80%ED%91%9C%20%EA%B0%95%EC%9D%98%20%EC%A3%BC%EC%A0%9C%20/%20%ED%95%9C%20%EC%A4%84%20%EC%86%8C%EA%B0%9C%20%28%EC%84%A0%ED%83%9D%29%3A%0A%0A%E2%96%A0%20%EC%B2%A8%EB%B6%80%20%ED%8C%8C%EC%9D%BC%20%28%EA%B0%81%2010MB%20%EC%9D%B4%ED%95%98%29%0A1.%20%EA%B0%95%EC%82%AC%20%ED%94%84%EB%A1%9C%ED%95%84%20%28PDF/HWP/HWPX/DOCX/DOC%29%0A2.%20%ED%95%99%EB%A0%A5%C2%B7%EC%9E%90%EA%B2%A9%EC%A6%9D%20%EC%A6%9D%EB%B9%99%20%28PDF/JPG/PNG/ZIP%20%EB%93%B1%29%0A3.%20%ED%94%84%EB%A1%9C%ED%95%84%20%EC%82%AC%EC%A7%84%20%28%EC%84%A0%ED%83%9D%2C%20JPG/PNG%29%0A%0A%E2%80%BB%20%EA%B3%84%EC%A2%8C%EB%B2%88%ED%98%B8%C2%B7%EC%9E%90%ED%83%9D%20%EC%A3%BC%EC%86%8C%C2%B7%EB%8F%84%EC%9E%A5%20%EB%93%B1%20%EC%A0%95%EC%82%B0%20%EC%84%9C%EB%A5%98%EB%8A%94%20%EC%8B%A4%EC%A0%9C%20%EB%B0%B0%EC%A0%95%EC%9D%B4%20%ED%99%95%EC%A0%95%EB%90%9C%20%EA%B2%BD%EC%9A%B0%EC%97%90%EB%A7%8C%20%EB%B3%84%EB%8F%84%EB%A1%9C%20%EC%9A%94%EC%B2%AD%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%20%EC%9D%B4%20%EB%A9%94%EC%9D%BC%EC%97%90%20%ED%8F%AC%ED%95%A8%ED%95%98%EC%A7%80%20%EB%A7%88%EC%84%B8%EC%9A%94.">이메일로 사전 접수하기 (kcpikorea@gmail.com)</a>
+        </span>
+      </div>
+
+      <p class="cta-note" id="ctaNote">온라인 접수 시스템을 연결 중이며, 이메일 접수도 상시 받고 있습니다.</p>
+
+      <p class="cta-contact">문의 <strong>kcpikorea@gmail.com</strong> · 접수 확인 후 출강·입찰 일정에 맞춰 순차적으로 연락드립니다.</p>
+    </div>
+
+    <p class="privacy-line">
+      개인정보 수집·이용 안내: 입력하신 정보는 협력강사 풀 등록·관리와 출강·용역 배정 검토 목적으로만 사용하며, 보유 기간이 끝나거나 삭제를 요청하시면 지체 없이 파기합니다.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-links">
+      <a href="https://kcpi.kr/">한국커리어정책연구소 홈페이지</a>
+      <a href="https://kcpi.kr/recruit/">협력강사 등록 안내</a>
+      <a href="mailto:kcpikorea@gmail.com">kcpikorea@gmail.com</a>
+    </div>
+    © 2026 한국커리어정책연구소 (Korea Career Policy Research Institute) · 대표 박미정
+  </div>
+</footer>
+
+<script>
+  /* Apps Script 웹앱 배포 후 받은 주소(https://script.google.com/macros/s/.../exec)를 아래 따옴표 안에 넣으면
+     온라인 등록 버튼이 자동으로 표시됩니다. 비워 두면 이메일 사전 접수 버튼이 표시됩니다. */
+  const APPS_SCRIPT_URL = "";
+
+  (function () {
+    var url = String(APPS_SCRIPT_URL || "").trim();
+    var onlineWrap = document.getElementById('ctaOnlineWrap');
+    var emailWrap = document.getElementById('ctaEmailWrap');
+    var online = document.getElementById('ctaOnline');
+    var note = document.getElementById('ctaNote');
+    if (url) {
+      online.href = url;
+      onlineWrap.hidden = false;
+      emailWrap.hidden = true;
+      note.textContent = '온라인 등록 화면으로 이동합니다. 제출 즉시 접수번호가 발급되며, 접수내역 조회도 같은 화면에서 하실 수 있습니다.';
+    } else {
+      onlineWrap.hidden = true;
+      emailWrap.hidden = false;
+    }
+  })();
+</script>
+</body>
+</html>
