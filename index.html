@@ -552,6 +552,146 @@
   .profile-certs li { list-style: none; margin-bottom: 6px; padding-left: 14px; position: relative; }
   .profile-certs li::before { content: "•"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
 
+  /* Director voice greeting bar */
+  .voice-bar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "play titles time"
+      "play progress progress"
+      "link link link";
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 2px;
+    margin-top: 22px;
+    padding: 12px 14px 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  @media (min-width: 760px) {
+    .voice-bar {
+      grid-template-columns: auto auto minmax(120px, 1fr) auto auto;
+      grid-template-areas: "play titles progress time link";
+      column-gap: 16px;
+      row-gap: 0;
+      padding: 12px 18px;
+    }
+  }
+  .voice-play {
+    grid-area: play;
+    align-self: center;
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #ffffff;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.05s ease;
+  }
+  .voice-play:hover { background: var(--primary-soft); }
+  .voice-play:active { transform: translateY(1px); }
+  .voice-play:focus-visible, .voice-progress:focus-visible, .voice-card-link:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+  .voice-play svg { display: block; width: 18px; height: 18px; fill: currentColor; }
+  .voice-play .vp-play { margin-left: 2px; }
+  .voice-play .vp-pause { display: none; }
+  .voice-play.is-playing .vp-play { display: none; }
+  .voice-play.is-playing .vp-pause { display: block; }
+
+  .voice-titles {
+    grid-area: titles;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .voice-label { font-size: 14px; font-weight: 800; letter-spacing: -0.01em; color: var(--primary); line-height: 1.35; }
+  .voice-sub { font-size: 11.5px; font-weight: 600; color: var(--text-light); line-height: 1.4; }
+  @media (min-width: 760px) {
+    .voice-label { font-size: 14.5px; }
+    .voice-sub { font-size: 12px; }
+  }
+  .voice-time {
+    grid-area: time;
+    justify-self: end;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-light);
+    letter-spacing: 0.01em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  @media (min-width: 760px) { .voice-time { font-size: 12px; } }
+
+  .voice-progress {
+    grid-area: progress;
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 24px;
+    margin: 0 -2px;
+    padding: 0 2px;
+    cursor: pointer;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+    border-radius: 999px;
+  }
+  .voice-track {
+    position: relative;
+    width: 100%;
+    height: 4px;
+    background: #E5E9EF;
+    border-radius: 999px;
+    overflow: hidden;
+    transition: height 0.12s ease;
+  }
+  .voice-progress:hover .voice-track { height: 6px; }
+  .voice-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0%;
+    background: var(--primary);
+    border-radius: 999px;
+  }
+
+  .voice-card-link {
+    grid-area: link;
+    justify-self: end;
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 5px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    width: 100%;
+    justify-content: flex-end;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+  }
+  .voice-card-link:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  @media (min-width: 760px) {
+    .voice-card-link {
+      width: auto;
+      margin-top: 0;
+      padding-top: 0;
+      padding-left: 16px;
+      border-top: 0;
+      border-left: 1px solid var(--border);
+      align-self: center;
+    }
+  }
+
   .career-list {
     display: grid;
     gap: 10px;
@@ -1080,6 +1220,23 @@
       </div>
     </div>
 
+    <div class="voice-bar" id="directorVoice">
+      <button class="voice-play" type="button" aria-label="대표 인사말 재생">
+        <svg class="vp-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="vp-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+      </button>
+      <div class="voice-titles">
+        <span class="voice-label">대표 인사말 듣기</span>
+        <span class="voice-sub">한국커리어정책연구소 대표 박미정</span>
+      </div>
+      <div class="voice-progress" role="slider" tabindex="0" aria-label="대표 인사말 재생 위치" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" aria-valuetext="0:00 / 0:15">
+        <div class="voice-track"><div class="voice-fill"></div></div>
+      </div>
+      <span class="voice-time">0:00 / 0:15</span>
+      <a class="voice-card-link" href="/card/">디지털 명함 보기 <span aria-hidden="true">→</span></a>
+      <audio id="directorGreeting" preload="none" src="/card/greeting.mp3"></audio>
+    </div>
+
     <div class="research-block">
       <h3 class="research-heading">학술 연구 · 논문 실적</h3>
       <div class="research-list">
@@ -1305,6 +1462,123 @@
         menuBtn.focus();
       }
     });
+  })();
+</script>
+
+<script>
+  (function () {
+    var bar = document.getElementById('directorVoice');
+    var audio = document.getElementById('directorGreeting');
+    if (!bar || !audio) return;
+    var playBtn = bar.querySelector('.voice-play');
+    var progress = bar.querySelector('.voice-progress');
+    var fill = bar.querySelector('.voice-fill');
+    var timeEl = bar.querySelector('.voice-time');
+    var FALLBACK_DURATION = 15;
+    var raf = null;
+    var dragging = false;
+
+    function duration() {
+      return (isFinite(audio.duration) && audio.duration > 0) ? audio.duration : FALLBACK_DURATION;
+    }
+    function fmt(sec) {
+      if (!isFinite(sec) || sec < 0) sec = 0;
+      var s = Math.floor(sec);
+      var m = Math.floor(s / 60);
+      s = s % 60;
+      return m + ':' + (s < 10 ? '0' : '') + s;
+    }
+    function paint() {
+      var d = duration();
+      var cur = Math.min(Math.max(audio.currentTime || 0, 0), d);
+      var pct = d > 0 ? (cur / d) * 100 : 0;
+      fill.style.width = pct.toFixed(2) + '%';
+      timeEl.textContent = fmt(cur) + ' / ' + fmt(d);
+      progress.setAttribute('aria-valuemax', String(Math.round(d)));
+      progress.setAttribute('aria-valuenow', String(Math.round(cur)));
+      progress.setAttribute('aria-valuetext', fmt(cur) + ' / ' + fmt(d));
+    }
+    function setPlayingUI(playing) {
+      playBtn.classList.toggle('is-playing', playing);
+      playBtn.setAttribute('aria-label', playing ? '대표 인사말 일시정지' : '대표 인사말 재생');
+    }
+    function tick() {
+      paint();
+      if (!audio.paused && !audio.ended) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        raf = null;
+      }
+    }
+    function startTick() {
+      if (raf === null) raf = requestAnimationFrame(tick);
+    }
+    function stopTick() {
+      if (raf !== null) { cancelAnimationFrame(raf); raf = null; }
+    }
+    function seekTo(sec) {
+      var d = duration();
+      var t = Math.max(0, Math.min(d, sec));
+      try { audio.currentTime = t; } catch (err) {}
+      paint();
+    }
+
+    playBtn.addEventListener('click', function () {
+      if (audio.paused) {
+        if (audio.ended) { try { audio.currentTime = 0; } catch (err) {} }
+        var p = audio.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(function () { setPlayingUI(false); stopTick(); paint(); });
+        }
+      } else {
+        audio.pause();
+      }
+    });
+
+    audio.addEventListener('loadedmetadata', paint);
+    audio.addEventListener('durationchange', paint);
+    audio.addEventListener('timeupdate', function () { if (!dragging) paint(); });
+    audio.addEventListener('play', function () { setPlayingUI(true); startTick(); });
+    audio.addEventListener('playing', function () { setPlayingUI(true); paint(); });
+    audio.addEventListener('pause', function () { setPlayingUI(false); stopTick(); paint(); });
+    audio.addEventListener('ended', function () {
+      stopTick();
+      setPlayingUI(false);
+      try { audio.currentTime = 0; } catch (err) {}
+      paint();
+    });
+
+    function ratioFromEvent(e) {
+      var rect = progress.getBoundingClientRect();
+      if (!rect.width) return 0;
+      return Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    }
+    progress.addEventListener('pointerdown', function (e) {
+      dragging = true;
+      try { progress.setPointerCapture(e.pointerId); } catch (err) {}
+      seekTo(ratioFromEvent(e) * duration());
+    });
+    progress.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      seekTo(ratioFromEvent(e) * duration());
+    });
+    function endDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      try { if (e && e.pointerId != null) progress.releasePointerCapture(e.pointerId); } catch (err) {}
+      paint();
+    }
+    progress.addEventListener('pointerup', endDrag);
+    progress.addEventListener('pointercancel', endDrag);
+    progress.addEventListener('keydown', function (e) {
+      var cur = audio.currentTime || 0;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); seekTo(cur + 2); }
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); seekTo(cur - 2); }
+      else if (e.key === 'Home') { e.preventDefault(); seekTo(0); }
+      else if (e.key === 'End') { e.preventDefault(); seekTo(duration()); }
+    });
+
+    paint();
   })();
 </script>
 </body>
