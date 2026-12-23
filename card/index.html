@@ -81,7 +81,7 @@
     position: sticky;
     top: 0;
     z-index: 40;
-    background: rgba(255, 255, 255, 0.96);
+    background: #ffffff;
     border-bottom: 1px solid var(--line);
   }
   .topbar-inner {
@@ -607,24 +607,24 @@ https://kcpi.kr/card/</p>
     }
 
     var statusEl = document.getElementById("copyStatus");
-    var timers = new WeakMap();
+    var copyControls = document.querySelectorAll(".copy-btn, .link-copy");
 
-    function flash(btn, okLabel, failLabel, ok, statusOk, statusFail) {
+    function flash(btn, ok, statusOk, statusFail) {
       var original = btn.getAttribute("data-label") || btn.textContent.trim();
       btn.setAttribute("data-label", original);
-      if (timers.has(btn)) { clearTimeout(timers.get(btn)); }
       if (ok) {
-        btn.textContent = okLabel;
+        copyControls.forEach(function (other) {
+          if (other !== btn) {
+            if (other.hasAttribute("data-label")) other.textContent = other.getAttribute("data-label");
+            other.classList.remove("is-copied");
+          }
+        });
+        btn.textContent = "복사됨";
         btn.classList.add("is-copied");
         statusEl.textContent = statusOk;
       } else {
         statusEl.textContent = statusFail;
       }
-      timers.set(btn, setTimeout(function () {
-        btn.textContent = original;
-        btn.classList.remove("is-copied");
-        statusEl.textContent = "";
-      }, 2200));
     }
 
     var greetBtns = document.querySelectorAll(".copy-btn[data-greet]");
@@ -633,7 +633,7 @@ https://kcpi.kr/card/</p>
         var key = btn.getAttribute("data-greet");
         var text = GREETINGS[key] || "";
         copyText(text).then(function (ok) {
-          flash(btn, "복사됨", "", ok,
+          flash(btn, ok,
             "인사말과 명함 링크가 복사됐어요. 카카오톡·문자에 붙여넣어 보내세요.",
             "복사가 되지 않았어요. 문구를 길게 눌러 직접 복사해 주세요.");
         });
@@ -644,7 +644,7 @@ https://kcpi.kr/card/</p>
     if (linkBtn) {
       linkBtn.addEventListener("click", function () {
         copyText(CARD_URL).then(function (ok) {
-          flash(linkBtn, "복사됨", "", ok,
+          flash(linkBtn, ok,
             "명함 링크가 복사됐어요: " + CARD_URL,
             "복사가 되지 않았어요. 주소를 길게 눌러 직접 복사해 주세요.");
         });
