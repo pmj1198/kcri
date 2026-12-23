@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y1YHDW5TLQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-Y1YHDW5TLQ');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>프롬프트북 | 한국커리어정책연구소</title>
+<meta name="description" content="한국커리어정책연구소 프롬프트북 v1 초안입니다. 외국인 유학생 진로·취업·비자·정주, 이주배경 청소년·청년 진로지도, 대학·지자체·상담사 실무에 쓰는 프롬프트 10개를 검색하고 복사해 클로드·GPT에서 바로 사용할 수 있습니다." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="프롬프트북 | 한국커리어정책연구소" />
+<meta property="og:description" content="이주배경·외국인 유학생 진로·비자·정주 프롬프트 10개. 검색·분류·원클릭 복사와 공통 윤리 규칙을 한 곳에 담았습니다." />
+<meta property="og:url" content="https://kcpi.kr/notes/" />
+<link rel="canonical" href="https://kcpi.kr/notes/" />
+<meta property="og:image" content="https://kcpi.kr/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<link rel="icon" type="image/png" href="/logo2.png">
+<style>
+
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-soft: #f6f8fa;
+    --text: #18202c;
+    --text-muted: #4b5563;
+    --text-light: #6b7280;
+    --border: #e5e7eb;
+    --primary: #14284b;
+    --primary-soft: #1f3d6e;
+    --accent: #1b5c63;
+    --accent-soft: #eef5f5;
+    --gold: #8a5a19;
+    --gold-soft: #f7f3eb;
+    --radius: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    padding-bottom: calc(32px + env(safe-area-inset-bottom));
+  }
+  a { color: inherit; text-decoration: none; }
+  .container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  /* Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 60px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+    color: var(--primary);
+  }
+  .brand-logo-wrap {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 3px 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    flex-shrink: 0;
+  }
+  .brand-logo-img { height: 30px; width: auto; display: block; object-fit: contain; }
+  .brand-sub {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-light);
+    letter-spacing: 0.02em;
+  }
+  .nav-links {
+    display: none;
+    gap: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+    align-items: center;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a.nav-active { color: var(--primary); }
+  @media (min-width: 860px) {
+    .nav-links { display: flex; }
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--surface-soft);
+    color: var(--text);
+    padding: 44px 0 40px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-badge {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.01em;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-size: clamp(25px, 4.4vw, 37px);
+    line-height: 1.28;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--primary);
+    margin-bottom: 14px;
+    max-width: 760px;
+  }
+  .hero p {
+    font-size: clamp(15px, 2vw, 16.5px);
+    color: var(--text-muted);
+    max-width: 700px;
+    margin-bottom: 24px;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 11px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+    text-align: center;
+    font-family: inherit;
+  }
+  .btn:active { opacity: 0.85; }
+  .btn-primary { background: var(--primary); color: #ffffff; }
+  .btn-primary:hover { background: var(--primary-soft); }
+  .btn-ghost {
+    background: #ffffff;
+    color: var(--primary);
+    border: 1px solid #cbd5e1;
+  }
+  .btn-ghost:hover { background: var(--surface-soft); }
+  .btn-sm { padding: 8px 14px; font-size: 13px; }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 28px;
+  }
+  @media (min-width: 680px) {
+    .hero-stats { grid-template-columns: repeat(4, 1fr); }
+  }
+  .stat-box {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .stat-num { font-size: 19px; font-weight: 800; color: var(--primary); letter-spacing: -0.02em; }
+  .stat-label { font-size: 12.5px; color: var(--text-light); margin-top: 2px; line-height: 1.45; }
+
+  /* Sections */
+  .section { padding: 36px 0 8px; }
+  .section-kicker {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-size: clamp(21px, 3vw, 26px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+  .section-desc { font-size: 14.5px; color: var(--text-muted); max-width: 760px; }
+
+  /* Ethics block (once, top) */
+  .ethics-box {
+    background: var(--gold-soft);
+    border: 1px solid #e8dcc4;
+    border-radius: 8px;
+    padding: 22px 22px 20px;
+  }
+  .ethics-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .ethics-head h2 {
+    font-size: clamp(20px, 2.6vw, 24px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--primary);
+    line-height: 1.3;
+  }
+  .ethics-kicker { font-size: 12.5px; font-weight: 700; color: var(--gold); letter-spacing: 0.02em; margin-bottom: 4px; }
+  .common-text {
+    background: #ffffff;
+    border: 1px solid #e3d6bd;
+    border-radius: 6px;
+    padding: 14px 16px;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .ethics-note { font-size: 13px; color: var(--text-muted); margin-top: 10px; }
+
+  /* Toolbar */
+  .toolbar { margin: 18px 0 10px; display: flex; flex-direction: column; gap: 12px; }
+  .search-wrap { position: relative; }
+  .search-input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--text);
+    background: #ffffff;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .search-input::placeholder { color: var(--text-light); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .chip:hover { border-color: #b6c2cf; color: var(--primary); }
+  .chip.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+  .result-count { font-size: 13px; color: var(--text-light); margin-bottom: 10px; }
+
+  /* Cards */
+  .card-list { display: flex; flex-direction: column; gap: 12px; }
+  .pcard {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #ffffff;
+  }
+  .pcard.open { border-color: #b9c6d6; }
+  .pcard-head {
+    width: 100%;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 14px;
+    align-items: start;
+    text-align: left;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 18px 20px;
+    font-family: inherit;
+    color: inherit;
+  }
+  .pcard-head:hover .ptitle { color: var(--accent); }
+  .pnum {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    padding-top: 4px;
+    min-width: 26px;
+  }
+  .pcat {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 4px;
+    padding: 2px 8px;
+    margin-bottom: 6px;
+  }
+  .ptitle {
+    display: block;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+    transition: color 0.15s ease;
+  }
+  .psummary {
+    display: block;
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-top: 6px;
+    line-height: 1.6;
+  }
+  .ptoggle {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--primary);
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 7px 12px;
+    white-space: nowrap;
+    background: #ffffff;
+    margin-top: 2px;
+  }
+  .pcard.open .ptoggle { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+
+  .pdetail {
+    border-top: 1px solid var(--border);
+    padding: 6px 20px 20px;
+  }
+  .dblock { margin-top: 18px; }
+  .dblock h4 {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: 0.01em;
+    margin-bottom: 8px;
+  }
+  .dblock p { font-size: 14.5px; color: var(--text-muted); }
+  .var-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .var-list li { font-size: 13.5px; color: var(--text-muted); }
+  .var-list code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 6px;
+    color: var(--primary);
+  }
+  .pre-box {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 16px;
+    font-family: inherit;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--text);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+  }
+  .prompt-box {
+    border: 1px solid #d5dde7;
+    border-radius: 6px;
+    background: #ffffff;
+    overflow: hidden;
+  }
+  .prompt-box-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--surface-soft);
+    border-bottom: 1px solid var(--border);
+  }
+  .prompt-box-label { font-size: 12.5px; color: var(--text-light); font-weight: 600; }
+  .prompt-text {
+    background: #ffffff;
+    padding: 14px 16px;
+    font-family: inherit;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--text);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+  }
+  .btn-copy.copied { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .btn-ghost.btn-copy.copied { background: var(--accent); color: #ffffff; }
+  .official-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .official-list li { font-size: 13.5px; color: var(--text-muted); }
+  .official-list a {
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: #b9c6d6;
+    overflow-wrap: anywhere;
+  }
+  .official-list a:hover { color: var(--accent); }
+  .official-note {
+    font-size: 13px;
+    color: var(--text-muted);
+    background: var(--surface-soft);
+    border-left: 3px solid var(--accent);
+    padding: 8px 12px;
+    margin-top: 10px;
+  }
+  .empty {
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+    padding: 28px 20px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14.5px;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    margin-top: 44px;
+    padding: 24px 0 12px;
+    font-size: 12.5px;
+    color: var(--text-light);
+    text-align: center;
+  }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; margin-bottom: 8px; }
+  footer a:hover { color: var(--accent); }
+  .footer-note {
+    max-width: 760px;
+    margin: 0 auto 8px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+  }
+
+  @media (max-width: 640px) {
+    .pcard-head { grid-template-columns: auto 1fr; padding: 16px 16px; }
+    .ptoggle { grid-column: 2; justify-self: start; }
+    .pdetail { padding: 4px 16px 18px; }
+    .ethics-box { padding: 18px 16px 16px; }
+  }
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a href="https://kcpi.kr/" class="brand">
+      <span class="brand-logo-wrap">
+        <img class="brand-logo-img" src="/logo2.png" alt="KCPI 한국커리어정책연구소 로고">
+      </span>
+      <span>
+        한국커리어정책연구소
+        <span class="brand-sub">PEOPLE · OPPORTUNITY · BETTER SOCIETY</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="프롬프트북 메뉴">
+      <a href="#ethics">공통 윤리 규칙</a>
+      <a href="#prompts" class="nav-active">프롬프트 10</a>
+      <a href="https://kcpi.kr/recruit/">협력강사 등록</a>
+      <a href="https://kcpi.kr/">홈페이지</a>
+    </nav>
+  </div>
+</header>
+
+<section id="top" class="hero">
+  <div class="container">
+    <div class="hero-badge">한국커리어정책연구소 프롬프트북 · v1 초안</div>
+    <h1>이주배경·외국인 유학생 진로·비자·정주 프롬프트 10</h1>
+    <p>
+      외국인 유학생의 졸업 전·후 체류와 진로, 이주배경 청소년·청년의 진로지도, 대학·지자체·상담사 실무에 쓰는
+      프롬프트 10개를 담았습니다. 쓰는 상황에 맞는 카드를 골라 프롬프트를 복사한 뒤, 클로드·GPT의 새 대화에서
+      공통 윤리 규칙과 함께 붙여 넣어 사용하세요.
+    </p>
+    <div class="hero-actions">
+      <a href="#prompts" class="btn btn-primary">프롬프트 10개 보기</a>
+      <a href="#ethics" class="btn btn-ghost">공통 윤리 규칙 먼저 보기</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-box"><div class="stat-num">10개</div><div class="stat-label">프롬프트 · 3개 영역</div></div>
+      <div class="stat-box"><div class="stat-num">4 · 3 · 3</div><div class="stat-label">유학생 · 이주배경 · 실무</div></div>
+      <div class="stat-box"><div class="stat-num">1회 배치</div><div class="stat-label">공통 윤리 규칙은 맨 위에 한 번</div></div>
+      <div class="stat-box"><div class="stat-num">v1 초안</div><div class="stat-label">2026.12 · 클로드·GPT 공통</div></div>
+    </div>
+  </div>
+</section>
+
+<main>
+<section id="ethics" class="section">
+  <div class="container">
+    <div class="ethics-box">
+      <div class="ethics-head">
+        <div>
+          <div class="ethics-kicker">먼저 읽어 주세요</div>
+          <h2>공통 윤리·안전 규칙</h2>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm btn-copy" data-copy-target="commonBlock">공통 윤리 규칙 복사</button>
+      </div>
+      <pre class="common-text" id="commonBlock">[공통 윤리·안전 규칙] 모든 프롬프트에 함께 적용합니다.
+
+1. 개인정보는 비식별로만 입력합니다. 이름, 여권번호, 외국인등록번호, 학교명, 연락처, 계정 아이디, 상세 주소는 넣지 않고 &#x27;○○&#x27; 또는 일반 표현(예: 수도권 4년제 대학, OO시)으로 바꿉니다.
+2. 비자·체류자격·법령은 단정하지 않습니다. 가능성과 후보로만 제시하고, 제도명·요건·기간·금액은 &quot;출입국·하이코리아 최신 기준 확인 필요&quot;로 분리해 표기합니다.
+3. 입력에 없는 경력·수치·기관명·법조문을 지어내지 않습니다. 모르는 것은 &#x27;확인 필요&#x27; 또는 &#x27;[본인 확인 필요]&#x27;로 남깁니다.
+4. 최종 판단은 내담자 본인과 공식 기관(법무부 출입국·외국인정책본부, 하이코리아, 고용노동부 고용센터 등)의 최신 안내를 기준으로 합니다.</pre>
+      <p class="ethics-note">이 규칙은 10개 프롬프트에 공통으로 적용되며, 대화를 시작할 때 맨 처음에 한 번만 붙여 넣으면 됩니다. 각 프롬프트 본문에는 되풀이해 넣지 않았습니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="prompts" class="section">
+  <div class="container">
+    <div class="section-kicker">프롬프트 10</div>
+    <h2 class="section-title">상황에 맞는 프롬프트를 찾아 복사하세요</h2>
+    <p class="section-desc">검색어로 제목·요약·본문·태그를 찾고, 분류 칩으로 좁힐 수 있습니다. 카드를 누르면 사용 상황, 가상 입력 예시, 결과 예시 미리보기, 프롬프트 본문이 열립니다.</p>
+
+    <div class="toolbar">
+      <div class="search-wrap">
+        <label for="searchInput" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">프롬프트 검색</label>
+        <input class="search-input" id="searchInput" type="search" placeholder="검색어를 입력하세요 (예: 체류, 면접, 학부모, 상담일지, 장학)" autocomplete="off">
+      </div>
+      <div class="chips" role="group" aria-label="카테고리 필터">
+        <button type="button" class="chip active" data-filter="all" aria-pressed="true">전체 10</button> <button type="button" class="chip" data-filter="student" aria-pressed="false">외국인 유학생 4</button> <button type="button" class="chip" data-filter="youth" aria-pressed="false">이주배경 청소년·청년 3</button> <button type="button" class="chip" data-filter="staff" aria-pressed="false">대학·지자체·상담사 실무 3</button>
+      </div>
+    </div>
+    <p class="result-count" id="resultCount" aria-live="polite">프롬프트 10개 표시 중 (전체 10개)</p>
+
+    <div class="card-list" id="cardList">
+      <article class="pcard" data-cat="student" data-tags="유학생 졸업 체류자격 비자 취업 진로 경로 점검표 외국인 유학생 졸업 전·후 체류·진로 경로 점검표">
+        <button type="button" class="pcard-head" aria-expanded="false" aria-controls="detail-1">
+          <span class="pnum">01</span>
+          <span class="pmain">
+            <span class="pcat">외국인 유학생</span>
+            <span class="ptitle">졸업 전·후 체류·진로 경로 점검표</span>
+            <span class="psummary">전공·학위·희망 직무를 넣으면 확인해야 할 체류·진로 경로 후보와 지금 할 일을 점검표로 정리합니다. 제도명·요건은 ‘출입국·하이코리아 최신 기준 확인 필요’로 분리합니다.</span>
+          </span>
+          <span class="ptoggle">자세히 보기</span>
+        </button>
+        <div class="pdetail" id="detail-1" hidden>
+          <div class="dblock">
+            <h4>사용 상황</h4>
+            <p>외국인 유학생이 졸업을 앞두고 있거나 졸업 후 한국에서 일하고 싶을 때, 상담사 또는 학생 본인이 경로 후보와 준비 항목을 5분 안에 점검표로 받아 보는 용도입니다.</p>
+          </div>
+          <div class="dblock">
+            <h4>입력 변수</h4>
+            <ul class="var-list">
+<li><code>[현재 체류자격] 예: 유학(석사 과정)</code></li>
+<li><code>[학위 과정·전공]</code></li>
+<li><code>[졸업 예정 시점]</code></li>
+<li><code>[희망 직무·산업]</code></li>
+<li><code>[한국어 능력] 예: TOPIK 4급, 회화 중급</code></li>
+<li><code>[희망 체류 기간]</code></li>
+<li><code>[이미 준비한 것] 예: 인턴 경험, 자격증, TOPIK 성적</code></li>
+            </ul>
+          </div>
+          <div class="dblock">
+            <h4>가상 입력 예시</h4>
+            <pre class="pre-box">[학생 정보]
+- 현재 체류자격: 유학 (석사 과정)
+- 학위 과정·전공: 경영학 석사, 마케팅 전공
+- 졸업 예정 시점: 2027년 2월
+- 희망 직무·산업: 마케팅·브랜드 기획 (소비재 기업)
+- 한국어 능력: TOPIK 4급, 회사 업무 한국어는 보완 필요
+- 희망 체류 기간: 졸업 후 3년 이상
+- 이미 준비한 것: 교내 마케팅 공모전 수상 1회, 한국 회사 인턴 3개월, TOPIK 4급</pre>
+          </div>
+          <div class="dblock">
+            <h4>결과 예시 미리보기</h4>
+            <pre class="pre-box">■ 한 줄 요약
+경영학 석사(마케팅) 과정으로 한국 기업 마케팅 직무를 희망하며, 한국어 업무 역량을 보완하면서 졸업 전에 취업 경로를 준비해야 하는 상황입니다.
+
+■ 경로 후보 표
+| 경로 후보 | 관련 제도·자격(확인 필요) | 전제 조건 | 지금 할 일 | 준비 서류 | 확인 필요 |
+| 졸업 직후 전공 관련 취업 후 체류자격 전환 | 졸업생 취업 관련 체류자격 (출입국·하이코리아 최신 기준 확인 필요) | 전공과 직무의 관련성, 고용주 요건 등 | 희망 기업 10곳 정리, 채용 공고의 전공·어학 요건 확인 | 졸업(예정)증명서, 성적증명서, TOPIK 성적, 여권 사본 | 직무 관련성 인정 범위 (출입국·하이코리아 최신 기준 확인 필요) |
+| 취업 준비 기간 활용 | 구직·취업 준비 관련 체류자격 (출입국·하이코리아 최신 기준 확인 필요) | 졸업 후 신청 시점·체류 요건 | 졸업 전 관할 출입국에 신청 시기·서류 문의 | 신청서, 졸업 증빙, 재정 증빙 등 (기관 확인 필요) | 신청 가능 기간·자격 (출입국·하이코리아 최신 기준 확인 필요) |
+| 대학원 진학 | 박사 과정 진학 시 학생 체류자격 유지 (출입국·하이코리아 최신 기준 확인 필요) | 지원 대학 입학 허가 | 관심 전공 2곳 입학 일정 확인 | 연구계획서, 추천서, 성적증명서 | 장학·등록금 (확인 필요) |
+| 귀국 후 한국 기업 취업 | 해외 취업 관련 제도 해당 여부 (출입국·하이코리아 최신 기준 확인 필요) | 한국 기업의 해외 채용 | 한국 기업 해외 채용 공고 확인 | 이력서(국문·영문), 포트폴리오 | 해당 제도 해당 여부 (확인 필요) |
+
+■ 지금 당장 할 일
+1. 관할 출입국·외국인청(하이코리아 → 민원안내)에서 졸업 후 취업 관련 체류자격 요건을 확인한다. — 출입국
+2. 희망 기업 10곳 채용 공고의 &#x27;지원 자격&#x27;에서 전공·TOPIK 요건을 비교표로 정리한다. — 본인
+3. TOPIK 5급을 목표로 다음 시험 일정을 확인하고 접수한다. — 한국산업인력공단
+4. 인턴 경험을 마케팅 직무 성과 중심으로 한 장으로 정리한다. — 본인
+5. 학교 국제교류처 취업 지원 프로그램 일정을 확인한다. — 대학 국제교류처
+
+■ 준비 서류 체크리스트
+- [ ] 여권 사본, 외국인등록증
+- [ ] 졸업(예정)증명서, 성적증명서
+- [ ] TOPIK 성적표
+- [ ] 이력서·자기소개서(국문)
+- [ ] 경력·인턴 증빙
+- [ ] 체류자격별 추가 서류 (출입국·하이코리아 최신 기준 확인 필요)
+
+■ 상담사에게 물어볼 질문
+1. 제 전공과 마케팅 직무가 &#x27;전공 관련&#x27;으로 인정되는지 어떻게 확인하나요?
+2. 졸업 전에 신청해야 하는 체류자격이 있나요?
+3. 한 번에 통과하지 못하면 다시 신청할 수 있나요?
+
+■ 이 점검표로는 알 수 없는 것
+- 제도별 정확한 요건·기간·금액 (출입국·하이코리아 최신 기준 확인 필요)
+- 기업의 외국인 채용 요건 (기업 공고 확인 필요)
+- 국가별 협정 여부 (법무부·출입국 확인 필요)</pre>
+          </div>
+          <div class="dblock">
+            <h4>프롬프트 본문</h4>
+            <div class="prompt-box">
+              <div class="prompt-box-head">
+                <span class="prompt-box-label">대화 맨 처음에 공통 윤리 규칙을 붙인 뒤, 아래 본문을 이어 붙여 복사하세요</span>
+                <button type="button" class="btn btn-primary btn-sm btn-copy" data-copy-target="prompt-1">프롬프트 복사</button>
+              </div>
+              <pre class="prompt-text" id="prompt-1">당신은 외국인 유학생의 진로·취업·체류 상담을 해 온 진로상담사입니다.
+아래 정보를 바탕으로 이 학생이 졸업 전·후에 확인해야 할 체류·진로 경로 점검표를 만들어 주세요.
+
+[학생 정보]
+- 현재 체류자격: [현재 체류자격]
+- 학위 과정·전공: [학위 과정·전공]
+- 졸업 예정 시점: [졸업 예정 시점]
+- 희망 직무·산업: [희망 직무·산업]
+- 한국어 능력: [한국어 능력]
+- 희망 체류 기간: [희망 체류 기간]
+- 이미 준비한 것: [이미 준비한 것]
+
+[출력 형식]
+1. 한 줄 요약: 이 학생의 상황을 2문장으로 정리
+2. 경로 후보 표 (3~4개): 열 이름은
+   | 경로 후보 | 관련 제도·자격(확인 필요) | 전제 조건 | 지금 할 일 | 준비 서류 | 확인 필요 |
+   - 제도명·요건·기간·금액은 단정하지 말고, 확실하지 않으면 같은 칸에 &quot;(출입국·하이코리아 최신 기준 확인 필요)&quot;라고 적어 주세요.
+   - 각 후보는 &#x27;졸업 직후 취업&#x27;, &#x27;취업 준비 기간 활용&#x27;, &#x27;대학원 진학&#x27;, &#x27;귀국 후 한국 기업 취업&#x27;처럼 방향이 다르게 구성해 주세요.
+3. 지금 당장 할 일 5가지 (우선순위 순, 각각 누구에게·어디서 확인하는지 포함)
+4. 준비 서류 체크리스트
+5. 상담사에게 물어볼 질문 3가지
+6. 이 점검표로는 알 수 없는 것: 공식 확인이 필요한 항목 3줄
+
+[주의]
+- 입력에 없는 경력·자격증·성적을 만들어 넣지 마세요.
+- 비자 종류 코드나 체류 기간 숫자를 확신 있게 적지 말고, 확실하지 않으면 &quot;(출입국·하이코리아 최신 기준 확인 필요)&quot;로 표시하세요.
+- 학생이 바로 읽을 수 있는 쉬운 한국어로 쓰세요.</pre>
+            </div>
+          </div>
+          <div class="dblock">
+            <h4>공식 확인 포인트</h4>
+            <ul class="official-list">
+<li><a href="https://www.hikorea.go.kr" target="_blank" rel="noopener">하이코리아</a> — 체류자격별 민원안내·출입국 제도 최신 안내</li>
+<li><a href="https://www.immigration.go.kr" target="_blank" rel="noopener">법무부 출입국·외국인정책본부</a> — 제도·정책 안내 및 보도자료</li>
+<li><a href="https://www.work24.go.kr" target="_blank" rel="noopener">고용24</a> — 취업 지원·직업훈련 정보</li>
+<li><strong>외국인종합안내센터 1345</strong> — 전화 상담(한국어·외국어)</li>
+            </ul>
+            <p class="official-note">비자 종류·요건·체류 기간은 해마다·사안마다 달라질 수 있으므로 반드시 하이코리아와 관할 출입국·외국인청의 최신 기준을 확인하세요.</p>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="student" data-tags="인구감소지역 정주 지역 유학생 이주민 주거 교통 질문지 외국인 유학생 인구감소지역 정주 조건 비교 질문지">
+        <button type="button" class="pcard-head" aria-expanded="false" aria-controls="detail-2">
+          <span class="pnum">02</span>
+          <span class="pmain">
+            <span class="pcat">외국인 유학생</span>
+            <span class="ptitle">인구감소지역 정주 조건 비교 질문지</span>
+            <span class="psummary">인구감소지역 정주를 고민하는 유학생·이주민이 일자리·주거·교통·한국어·정주 지원 5개 축으로 스스로 점검하는 질문 10개와 후보지 비교표 틀입니다.</span>
+          </span>
+          <span class="ptoggle">자세히 보기</span>
+        </button>
+        <div class="pdetail" id="detail-2" hidden>
+          <div class="dblock">
+            <h4>사용 상황</h4>
+            <p>지방·인구감소지역에서 일하고 살고 싶은 유학생·이주민이 막연히 &#x27;지역&#x27;을 고민할 때, 스스로 답해 보고 상담사와 비교표를 채우는 워크시트로 씁니다.</p>
+          </div>
+          <div class="dblock">
+            <h4>입력 변수</h4>
+            <ul class="var-list">
+<li><code>[후보 지역 2~3곳]</code></li>
+<li><code>[전공·직무]</code></li>
+<li><code>[가족 동반 여부]</code></li>
+<li><code>[주거 선호]</code></li>
+<li><code>[이동 수단]</code></li>
+<li><code>[한국어 수준]</code></li>
+<li><code>[정주 지원 관심 분야]</code></li>
+            </ul>
+          </div>
+          <div class="dblock">
+            <h4>가상 입력 예시</h4>
+            <pre class="pre-box">- 후보 지역: 강원도 인구감소지역 1곳, 충청남도 인구감소지역 1곳 (구체 지명은 상담에서 확인)
+- 전공·직무: 간호학 전공, 병원·보건 행정 직무 희망
+- 가족 동반 여부: 혼자 거주 (배우자·자녀 없음)
+- 주거 선호: 대중교통으로 출퇴근 가능한 원룸, 월세 40만 원 이하 선호
+- 이동 수단: 대중교통 (운전면허 없음)
+- 한국어 수준: 중급 (업무 한국어 연습 필요)
+- 정주 지원 관심 분야: 주거 지원, 지역 일자리 연계, 한국어 교육</pre>
+          </div>
+          <div class="dblock">
+            <h4>결과 예시 미리보기</h4>
+            <pre class="pre-box">■ 질문 10개
+[일자리]
+1. 후보 지역에서 내 전공(간호·보건)과 관련된 일자리가 있는 기관은 어디인가요? / 왜: 직무가 없으면 정주가 어렵기 때문 / 확인: 지자체 일자리 누리집, 병원·보건소 채용 공고, 고용24 / 내 답: ______
+2. 내 전공·경력으로 지원할 수 있는 지역 일자리 사업이나 채용 연계가 있나요? / 왜: 지역 특화 일자리 사업 확인 / 확인: 지자체 청년·일자리 담당 부서 / 내 답: ______
+[주거]
+3. 월세 40만 원 이하 주거를 대중교통 30분 이내에서 구할 수 있나요? / 왜: 주거비가 정주의 지속성을 좌우 / 확인: 지역 부동산 시세, 지자체 임대주택 공고 / 내 답: ______
+4. 지역의 전세·월세·주거 지원 제도를 이용할 수 있나요? / 왜: 초기 정착 비용 확인 / 확인: 지자체 주거복지·청년 주거지원 공고 / 내 답: ______
+[교통]
+5. 운전면허 없이 병원·행정기관·시장에 갈 수 있나요? / 왜: 이동권이 생활 만족도를 좌우 / 확인: 지역 버스 시간표, 병원 셔틀 여부 / 내 답: ______
+6. 다른 도시(대도시)까지 이동하는 데 얼마나 걸리나요? / 왜: 병원·대학·가족 방문 / 확인: 기차·버스 시간표 / 내 답: ______
+[한국어·생활]
+7. 지역에서 무료·저가 한국어 교육(사회통합프로그램 등)을 들을 수 있나요? / 왜: 업무 한국어 향상 / 확인: 사회통합프로그램 누리집, 가족센터 / 내 답: ______
+8. 외국인·이주민이 이용할 수 있는 병원, 금융, 행정 통역 지원이 있나요? / 왜: 생활 불편 확인 / 확인: 지역 외국인 지원 기관, 1345 / 내 답: ______
+[정주 지원]
+9. 지역이 외국인·이주민 정주를 위해 운영하는 사업·센터가 있나요? / 왜: 지원 제도 활용 가능성 / 확인: 지자체 누리집 공고 / 내 답: ______
+10. 이 지역에 3년 이상 살아 본 사람의 생활 후기는 어떤가요? / 왜: 현실적인 기대를 맞추기 / 확인: 지역 커뮤니티, 이주민 지원 센터 / 내 답: ______
+
+■ 후보 지역 비교표 틀 (빈칸은 &#x27;조사 필요&#x27;)
+| 점검 항목 | 후보 지역 A | 후보 지역 B | 확인 필요 |
+| 일자리 | 조사 필요 | 조사 필요 | 채용 공고 시점 |
+| 주거비 | 조사 필요 | 조사 필요 | 최신 시세 |
+| 대중교통·이동 | 조사 필요 | 조사 필요 | 배차 간격 |
+| 한국어 접근성 | 조사 필요 | 조사 필요 | 강좌 일정 |
+| 정주 지원 제도 | 조사 필요 | 조사 필요 | 최신 공고 |
+| 생활 편의 | 조사 필요 | 조사 필요 | 병원·시장 위치 |
+
+■ 반드시 공식 확인이 필요한 것
+1. 인구감소지역 지정 현황·지원 사업 (행정안전부·지자체 최신 공고 확인 필요)
+2. 지자체별 정주 지원 사업의 신청 자격·금액 (최신 공고 확인 필요)
+3. 체류자격과 지역 이동·취업 관련 요건 (출입국·하이코리아 최신 기준 확인 필요)
+
+■ 30분 점검 순서
+1단계(10분): 관심 지역 지자체 누리집에서 &#x27;청년·이주민·일자리 지원&#x27; 공고 검색
+2단계(10분): 질문 1·3·5번에 대해 검색으로 답 적기
+3단계(5분): 답하지 못한 질문 표시
+4단계(5분): 상담·현장 방문·전화 문의할 질문 3개 고르기</pre>
+          </div>
+          <div class="dblock">
+            <h4>프롬프트 본문</h4>
+            <div class="prompt-box">
+              <div class="prompt-box-head">
+                <span class="prompt-box-label">대화 맨 처음에 공통 윤리 규칙을 붙인 뒤, 아래 본문을 이어 붙여 복사하세요</span>
+                <button type="button" class="btn btn-primary btn-sm btn-copy" data-copy-target="prompt-2">프롬프트 복사</button>
+              </div>
+              <pre class="prompt-text" id="prompt-2">당신은 인구감소지역 정주·이주 정책을 연구하고 진로상담을 해 온 상담사입니다.
+아래 조건을 가진 사람이 후보 지역에 정주할 수 있을지 스스로 점검할 수 있도록,
+&#x27;질문 10개&#x27;와 &#x27;비교표 틀&#x27;을 만들어 주세요.
+
+[점검자 정보]
+- 후보 지역: [후보 지역 2~3곳]
+- 전공·직무: [전공·직무]
+- 가족 동반 여부: [가족 동반 여부]
+- 주거 선호: [주거 선호]
+- 이동 수단: [이동 수단]
+- 한국어 수준: [한국어 수준]
+- 정주 지원 관심 분야: [정주 지원 관심 분야]
+
+[출력 형식]
+1. 질문 10개를 아래 5개 축별로 2개씩 만드세요.
+   - 축: 일자리 / 주거 / 교통 / 한국어·생활 / 정주 지원
+   - 각 질문은 표로: | 번호 | 질문 | 왜 묻는지 | 어디서 확인하나 | 내 답 적기 |
+   - 질문은 &#x27;예/아니오&#x27;로 끝내지 말고 구체적인 답을 적게 하는 열린 질문으로 써 주세요.
+   - &#x27;어디서 확인하나&#x27;에는 지자체 누리집, 고용센터, 지역 대학, 이주민 지원 센터, 거주 경험 등 구체적인 경로를 적어 주세요.
+2. 후보 지역 비교표 틀:
+   | 점검 항목 | 후보 지역 A | 후보 지역 B | 후보 지역 C | 확인 필요 |
+   행은 일자리, 주거비, 대중교통·이동, 한국어 접근성, 정주 지원 제도, 생활 편의 6개.
+   - 표의 빈칸은 채우지 말고 &#x27;조사 필요&#x27;로 남겨 주세요.
+3. 반드시 공식 확인이 필요한 것 3가지 (인구감소지역 지정 현황·지원 사업은 매년 달라질 수 있음을 표시)
+4. 이 질문지로 30분 안에 할 수 있는 점검 순서 1~4단계
+
+[주의]
+- 인구감소지역 목록, 지원 금액, 사업명을 지어내지 말고 구체적 수치는 &#x27;최신 공고 확인 필요&#x27;로 표시하세요.
+- 비자·체류 관련 내용은 단정하지 말고 &quot;(출입국·하이코리아 최신 기준 확인 필요)&quot;로 표시하세요.
+- 특정 지역을 과장하거나 비하하는 표현은 쓰지 마세요.</pre>
+            </div>
+          </div>
+          <div class="dblock">
+            <h4>공식 확인 포인트</h4>
+            <ul class="official-list">
+<li><a href="https://www.mois.go.kr" target="_blank" rel="noopener">행정안전부</a> — 인구감소지역 지정·지원 제도 안내</li>
+<li><a href="https://www.work24.go.kr" target="_blank" rel="noopener">고용24</a> — 지역 일자리·직업훈련 정보</li>
+<li><a href="https://www.hikorea.go.kr" target="_blank" rel="noopener">하이코리아</a> — 체류자격·체류 관련 민원안내</li>
+<li><strong>외국인종합안내센터 1345</strong> — 전화 상담</li>
+            </ul>
+            <p class="official-note">인구감소지역 목록·지원 사업·금액은 매년 달라지므로 해당 지자체의 최신 공고와 행정안전부 안내를 확인하세요.</p>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="student" data-tags="이력서 자기소개서 자소서 윤문 첨삭 직무 키워드 한국어 유학생 외국인 유학생 유학생 이력서·자소서 한국어 윤문 &amp; 직무 연결">
+        <button type="button" class="pcard-head" aria-expanded="false" aria-controls="detail-3">
+          <span class="pnum">03</span>
+          <span class="pmain">
+            <span class="pcat">외국인 유학생</span>
+            <span class="ptitle">유학생 이력서·자소서 한국어 윤문 &amp; 직무 연결</span>
+            <span class="psummary">유학생이 쓴 한국어 자기소개서·경력 문장을 자연스럽게 다듬고, 채용 공고 키워드와 경험을 연결합니다. 원래 경험은 건드리지 않고 AI 티만 덜어냅니다.</span>
+          </span>
+          <span class="ptoggle">자세히 보기</span>
+        </button>
+        <div class="pdetail" id="detail-3" hidden>
+          <div class="dblock">
+            <h4>사용 상황</h4>
+            <p>유학생의 한국어 자기소개서·경력기술서가 어색하거나 번역투가 강할 때, 또는 채용 공고 키워드와 내 경험이 이어지지 않을 때 문장별 수정안과 직무 연결표를 받는 용도입니다.</p>
+          </div>
+          <div class="dblock">
+            <h4>입력 변수</h4>
+            <ul class="var-list">
+<li><code>[지원 직무]</code></li>
+<li><code>[채용 공고의 주요 업무와 자격 요건]</code></li>
+<li><code>[원문 문장]</code></li>
+<li><code>[강조하고 싶은 강점 2~3개]</code></li>
+<li><code>[글자 수 제한]</code></li>
+            </ul>
+          </div>
+          <div class="dblock">
+            <h4>가상 입력 예시</h4>
+            <pre class="pre-box">[지원 직무]
+물류·재고 관리 사무원 (중견 유통 기업)
+
+[채용 공고의 주요 업무와 자격 요건]
+- 주요 업무: 재고 입출고 관리, 엑셀 재고 대장 관리, 거래처 납기 확인, 부서 간 협업
+- 자격 요건: 엑셀 중급 이상, 문서 작성 가능, 협업 경험
+
+[원문]
+저는 베트남에서 대학교를 졸업했습니다. 저는 한국에 와서 물류에 대해서 많이 배웠습니다. 제가 인턴을 할 때에 재고 조사를 하였습니다. 그리고 엑셀로 재고를 관리하였습니다. 저는 성격이 꼼꼼해서 틀리지 않게 일을 잘합니다. 귀사에 대한 열정이 있습니다. 열심히 하겠습니다.
+
+[강조하고 싶은 강점 2~3개]
+- 꼼꼼함, 엑셀 활용, 한국어와 베트남어 가능
+
+[글자 수 제한]
+600자 이내</pre>
+          </div>
+          <div class="dblock">
+            <h4>결과 예시 미리보기</h4>
+            <pre class="pre-box">■ 1. 문장별 비교표
+| 번호 | 원문 | 다듬은 문장 | 고친 이유 |
+| 1 | 저는 베트남에서 대학교를 졸업했습니다. | 저는 베트남에서 대학을 졸업했습니다. | 어색한 표현 |
+| 2 | 저는 한국에 와서 물류에 대해서 많이 배웠습니다. | 한국에서 물류 관련 수업과 실습을 통해 재고 관리·납기 관리의 기본을 배웠습니다. | 번역투·직무 연결 |
+| 3 | 제가 인턴을 할 때에 재고 조사를 하였습니다. | 인턴 근무 당시 재고 실사와 재고 대장 정리를 담당했습니다. | 어색한 표현 |
+| 4 | 그리고 엑셀로 재고를 관리하였습니다. | 엑셀로 입출고 내역을 정리하고 불일치 항목을 확인했습니다. | 직무 연결 |
+| 5 | 저는 성격이 꼼꼼해서 틀리지 않게 일을 잘합니다. | 꼼꼼한 성격으로 재고 수량을 두 번 확인하는 습관이 있습니다. | 직무 연결 |
+| 6 | 귀사에 대한 열정이 있습니다. 열심히 하겠습니다. | [삭제] | AI 티·상투 표현 |
+
+■ 2. 직무 키워드 연결표
+| 공고 핵심 키워드 | 내 경험 중 연결되는 것 | 연결 문장(제안) | 연결이 약한 경우 보완할 활동 |
+| 재고 입출고 관리 | 인턴 재고 실사 | 인턴 근무 당시 재고 실사와 입출고 대장 정리를 담당했습니다. | — |
+| 엑셀 중급 이상 | 엑셀 재고 대장 관리 | 엑셀로 재고 대장을 정리하고 수량 차이를 확인했습니다. | 엑셀 함수 실습 확인 |
+| 거래처 납기 확인 | 관련 경험 보완 필요 | [본인 확인 후 추가] | 납기·발주 관리 직무 체험 |
+| 부서 간 협업 | 관련 경험 보완 필요 | [본인 확인 후 추가] | 팀 프로젝트·행사 운영 경험 정리 |
+
+■ 3. 다듬은 전체 글 (약 410자)
+저는 베트남에서 대학을 졸업하고, 한국에서 물류 관련 수업과 실습을 통해 재고 관리의 기본을 배웠습니다. 인턴 근무 당시 재고 실사와 입출고 대장 정리를 담당했고, 엑셀로 재고를 관리했습니다. 꼼꼼한 성격으로 수량을 두 번 확인하는 습관이 있으며, 베트남어와 한국어로 소통할 수 있습니다. [본인 확인 후 추가: 납기 관리·부서 협업 경험]
+
+■ 4. 점검 포인트
+- 2번 문장의 &#x27;납기 관리의 기본을 배웠습니다&#x27;는 실제 수업·실습 내용과 맞는지 확인 필요
+- 수치(재고 정확도 등)는 확인된 것만 넣기
+- 상투 표현을 삭제해 분량이 줄었으니, 경험을 구체적으로 보완할 것
+
+■ 5. 면접에서 이어질 질문
+1. 재고 실사 때 가장 어려웠던 점은 무엇이었나요?
+2. 엑셀에서 어떤 기능을 써 보셨나요?
+3. 부서와 의견이 다를 때 어떻게 소통하시겠어요?</pre>
+          </div>
+          <div class="dblock">
+            <h4>프롬프트 본문</h4>
+            <div class="prompt-box">
+              <div class="prompt-box-head">
+                <span class="prompt-box-label">대화 맨 처음에 공통 윤리 규칙을 붙인 뒤, 아래 본문을 이어 붙여 복사하세요</span>
+                <button type="button" class="btn btn-primary btn-sm btn-copy" data-copy-target="prompt-3">프롬프트 복사</button>
+              </div>
+              <pre class="prompt-text" id="prompt-3">당신은 외국인 유학생의 한국어 취업 서류를 다듬어 온 취업 컨설턴트입니다.
+아래 자기소개서(또는 경력기술서) 문장을 한국어가 자연스럽고 직무와 이어지도록 다듬어 주세요.
+단, 원문에 있는 경험·수치·기관은 바꾸거나 새로 만들지 마세요.
+
+[지원 직무]
+[지원 직무]
+
+[채용 공고의 주요 업무와 자격 요건]
+[채용 공고의 주요 업무와 자격 요건]
+
+[원문]
+[원문 문장]
+
+[강조하고 싶은 강점 2~3개]
+[강조하고 싶은 강점 2~3개]
+
+[글자 수 제한]
+[글자 수 제한]
+
+[출력 형식]
+1. 문장별 비교표: | 번호 | 원문 | 다듬은 문장 | 고친 이유 (어색한 표현 / 번역투 / 직무 연결 중 1~2개) |
+   - 원문의 의미를 유지하고 어색한 부분만 자연스럽게 고쳐 주세요.
+2. 직무 키워드 연결표: | 공고 핵심 키워드 | 내 경험 중 연결되는 것 | 연결 문장(제안) | 연결이 약한 경우 보완할 활동 |
+   - 원문에 없는 경험은 쓰지 말고, 경험이 없으면 &#x27;관련 경험 보완 필요&#x27;로 적어 주세요.
+3. 다듬은 전체 글 (문단 나누기, 글자 수 제한 준수, 정확히 몇 자인지 표시)
+4. 점검 포인트 3가지: 과장·확인되지 않은 수치·AI 문체 같은 위험 요소가 있으면 표시
+5. 면접에서 이어질 질문 3개
+
+[주의]
+- AI가 쓴 것처럼 보이는 상투적 표현(&quot;귀사에 대한 열정&quot;, &quot;글로벌 인재로서&quot;)은 쓰지 마세요.
+- 원문에 없는 수치·기관명·자격증은 절대 추가하지 마세요. 넣고 싶은 내용이 있으면 &quot;[본인 확인 후 추가]&quot;로 표시만 해 주세요.
+- 제시된 글자 수 제한을 넘기지 마세요.</pre>
+            </div>
+          </div>
+          <div class="dblock">
+            <h4>공식 확인 포인트</h4>
+            <ul class="official-list">
+<li><strong>채용 공고 원문</strong> — 회사 채용 페이지·채용 사이트의 직무기술서와 자격 요건</li>
+<li><a href="https://www.ncs.go.kr" target="_blank" rel="noopener">국가직무능력표준 NCS</a> — 직무별 능력단위·직무기술서 확인</li>
+<li><a href="https://stdict.korean.go.kr" target="_blank" rel="noopener">표준국어대사전</a> — 국립국어원 한국어 어문·표현 확인</li>
+            </ul>
+            <p class="official-note">채용 공고의 요건과 직무 용어는 공고 원문으로, 직무 키워드는 NCS 직무기술서로 대조하세요. 번역투·어색한 표현은 국립국어원 표준국어대사전으로 확인할 수 있습니다.</p>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="student" data-tags="면접 질문 비즈니스 표현 한국어 1분 자기소개 유학생 코칭 외국인 유학생 한국어 면접 질문 &amp; 비즈니스 표현 코칭">
+        <button type="button" class="pcard-head" aria-expanded="false" aria-controls="detail-4">
+          <span class="pnum">04</span>
+          <span class="pmain">
+            <span class="pcat">외국인 유학생</span>
+            <span class="ptitle">한국어 면접 질문 &amp; 비즈니스 표현 코칭</span>
+            <span class="psummary">지원 직무에 맞춘 예상 질문 8개를 질문 의도·쉬운 답변·격식 답변 두 가지 버전으로 연습하고, 비즈니스 표현과 1분 자기소개를 준비합니다.</span>
+          </span>
+          <span class="ptoggle">자세히 보기</span>
+        </button>
+        <div class="pdetail" id="detail-4" hidden>
+          <div class="dblock">
+            <h4>사용 상황</h4>
+            <p>외국인 유학생·구직자가 한국어 면접을 앞두고 예상 질문, &#x27;쉬운 말/격식 말&#x27; 두 버전 답변, 비즈니스 표현, 1분 자기소개를 준비할 때 씁니다.</p>
+          </div>
+          <div class="dblock">
+            <h4>입력 변수</h4>
+            <ul class="var-list">
+<li><code>[지원 직무]</code></li>
+<li><code>[채용 공고 요건]</code></li>
+<li><code>[이력서·자기소개서 핵심 3줄]</code></li>
+<li><code>[한국어 수준]</code></li>
+<li><code>[면접 유형] 예: 대면 1:1 / 화상 / 다대일</code></li>
+            </ul>
+          </div>
+          <div class="dblock">
+            <h4>가상 입력 예시</h4>
+            <pre class="pre-box">[지원 직무] 회계·경리 사무 보조 (중소 제조 기업)
+[채용 공고 요건] - 세금계산서 발행 보조, 전표 정리, 엑셀 자료 정리 / - 꼼꼼함, 엑셀 기초 이상, 신입 가능
+[이력서·자기소개서 핵심 3줄] - 4년제 대학 회계학과 졸업(해외) / - 재학 중 학생회 회계 담당 1년 / - 한국어 TOPIK 4급
+[한국어 수준] TOPIK 4급, 말하기는 중급
+[면접 유형] 대면 1:1</pre>
+          </div>
+          <div class="dblock">
+            <h4>결과 예시 미리보기</h4>
+            <pre class="pre-box">■ 예상 질문 (8개 중 3개 발췌)
+| 번호 | 예상 질문 | 질문 의도 | 쉬운 답변 버전 | 격식 답변 버전 | 꼬리 질문 |
+| 1 | 지원 동기가 무엇인가요? | 직무 이해·지원 이유 확인 | 저는 회계학을 전공했고, 학생회에서 1년 동안 회비를 정리했습니다. 그래서 회계 업무를 계속 하고 싶었습니다. | 회계학 전공과 학생회 회계 경험을 살려 전표와 세금계산서 업무를 정확하게 해내는 회계 보조가 되고 싶습니다. | 회계 업무 중 어떤 일을 가장 해 보고 싶나요? |
+| 2 | 전표 정리 경험을 말씀해 주세요. | 실무 경험 확인 | 학생회 회계를 맡아서 1년 동안 영수증을 모으고 엑셀에 정리했습니다. | 학생회 회계 담당으로 1년간 영수증과 지출 내역을 엑셀로 정리하며 누락이 없도록 확인했습니다. | 실수가 났을 때 어떻게 처리했나요? |
+| 3 | 본인의 약점은 무엇인가요? | 자기 이해·보완 계획 | 저는 한국어 말하기가 아직 부족합니다. 그래서 매일 30분씩 회사에서 쓰는 말을 연습하고 있습니다. | 한국어 말하기가 아직 부족해 확인 질문을 자주 하게 됩니다. 대신 메모로 남기고 되물어 실수를 줄이는 습관을 기르고 있습니다. | 업무 중 못 알아들으면 어떻게 하나요? |
+(4~8번: 강점 / 협업 / 갈등 / 한국 생활 적응 / 마지막 한마디)
+
+■ 비즈니스 표현
+| 상황 | 표현 | 피하기 → 바꾸기 |
+| 모르는 것을 다시 묻기 | &quot;다시 한 번 말씀해 주시겠습니까?&quot; | &quot;뭐라고요?&quot; → &quot;죄송하지만 다시 말씀해 주시겠습니까?&quot; |
+| 어려운 일 말하기 | &quot;제가 맡은 일을 먼저 마치고 도와드려도 될까요?&quot; | &quot;안 돼요&quot; → &quot;먼저 할 일을 마치고 도와드리겠습니다&quot; |
+| 의견이 다를 때 | &quot;제 생각은 조금 다른데, 이렇게 해 보면 어떨까요?&quot; | &quot;그건 틀렸어요&quot; → &quot;이런 방법도 좋을 것 같습니다&quot; |
+| 확인 요청 | &quot;제가 이해한 내용이 맞는지 확인하겠습니다&quot; | &quot;알겠습니다&quot;(만 반복) → &quot;제가 이해한 내용이 ~가 맞을까요?&quot; |
+| 끝인사 | &quot;수고하셨습니다. 좋은 결과로 뵙겠습니다.&quot; | &quot;바이바이&quot; → &quot;수고하셨습니다. 감사합니다.&quot; |
+
+■ 1분 자기소개 (쉬운 버전, 약 150자)
+안녕하십니까. 회계학을 전공한 ○○○입니다. 대학에서 학생회 회계를 1년 동안 맡아 회비를 정리하고 엑셀로 장부를 만들었습니다. 꼼꼼하게 숫자를 확인하는 습관이 있습니다. 회계 보조로 정확하게 일하겠습니다.
+
+■ 발음·속도 연습 포인트
+1. 전표, 세금계산서, 거래처처럼 한자어는 천천히 또박또박
+2. &quot;확인하겠습니다&quot;의 ㅎ 발음 살리기
+3. 답변은 3문장 이내로, 끝음을 내리며 마무리
+
+■ 면접 당일 준비물·태도 체크리스트
+- [ ] 신분증, 이력서 사본, 필기도구
+- [ ] 면접 10분 전 도착, 휴대폰 무음
+- [ ] 질문은 끝까지 듣고, 모르면 정중하게 되묻기
+- [ ] 눈 맞춤과 밝은 인사
+- [ ] 마지막에 감사 인사하고 자리 정리</pre>
+          </div>
+          <div class="dblock">
+            <h4>프롬프트 본문</h4>
+            <div class="prompt-box">
+              <div class="prompt-box-head">
+                <span class="prompt-box-label">대화 맨 처음에 공통 윤리 규칙을 붙인 뒤, 아래 본문을 이어 붙여 복사하세요</span>
+                <button type="button" class="btn btn-primary btn-sm btn-copy" data-copy-target="prompt-4">프롬프트 복사</button>
+              </div>
+              <pre class="prompt-text" id="prompt-4">당신은 외국인 구직자의 한국어 면접을 코칭해 온 면접 코치입니다.
+아래 정보로 한국어 면접 예상 질문과 답변 연습 자료를 만들어 주세요.
+
+[지원 직무] [지원 직무]
+[채용 공고 요건] [채용 공고 요건]
+[이력서·자기소개서 핵심 3줄] [이력서·자기소개서 핵심 3줄]
+[한국어 수준] [한국어 수준]
+[면접 유형] [면접 유형]
+
+[출력 형식]
+1. 예상 질문 8개 표:
+   | 번호 | 예상 질문 | 질문 의도 | 쉬운 답변 버전 | 격식 답변 버전 | 꼬리 질문 |
+   - 질문은 &#x27;지원 동기·직무 경험·강점·약점·협업·갈등·한국 생활 적응·마지막 한마디&#x27; 순으로 1개씩.
+   - 쉬운 버전은 초급~중급 학습자가 말하기 쉬운 짧은 문장, 격식 버전은 면접에서 쓸 수 있는 정중한 표현으로. 두 버전 모두 같은 경험을 말해야 합니다.
+   - 답변에 쓸 경험은 &#x27;이력서·자기소개서 핵심 3줄&#x27;에 있는 내용만 사용하고, 없는 경험은 &quot;[본인 경험 추가]&quot;로 표시하세요.
+2. 비즈니스 표현 5개: | 상황 | 표현 | 피하기 → 바꾸기 |
+   예: 모르는 것을 다시 물을 때, 정중하게 거절할 때, 의견에 반대할 때, 상사·동료를 부를 때, 끝인사
+3. 1분 자기소개 2버전 (쉬운 버전 150자 내외 / 격식 버전 250자 내외) — 핵심 3줄 기준
+4. 발음·속도 연습 포인트 3개
+5. 면접 당일 준비물·태도 체크리스트 5개
+
+[주의]
+- 이력서·공고에 없는 경력·회사명을 지어내지 마세요.
+- 지원 회사 이름이 없으면 &#x27;귀사&#x27;로 표기하세요.
+- 체류·비자 관련 질문이 나올 수 있으면 답변에 &quot;(출입국·하이코리아 최신 기준 확인 필요)&quot;를 표시하세요.</pre>
+            </div>
+          </div>
+          <div class="dblock">
+            <h4>공식 확인 포인트</h4>
+            <ul class="official-list">
+<li><strong>채용 공고 원문</strong> — 회사 채용 페이지·채용 사이트의 직무기술서와 자격 요건</li>
+<li><a href="https://www.ncs.go.kr" target="_blank" rel="noopener">국가직무능력표준 NCS</a> — 직무별 능력단위·직무기술서 확인</li>
+<li><a href="https://stdict.korean.go.kr" target="_blank" rel="noopener">표준국어대사전</a> — 표현·발음 확인</li>
+            </ul>
+            <p class="official-note">면접 질문의 직무 내용은 채용 공고와 NCS 직무기술서로 대조하고, 답변에 체류·비자 이야기가 나오면 &#x27;(출입국·하이코리아 최신 기준 확인 필요)&#x27;를 표시하세요.</p>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="youth" data-tags="이주배경 청소년 청년 이중언어 문화 자산 진로 탐색 상담 질문지 이주배경 청소년·청년 이중언어·문화 자산 기반 진로 탐색 질문지">
+        <button type="button" class="pcard-head" aria-expanded="false" aria-controls="detail-5">
+          <span class="pnum">05</span>
+          <span class="pmain">
+            <span class="pcat">이주배경 청소년·청년</span>
+            <span class="ptitle">이중언어·문화 자산 기반 진로 탐색 질문지</span>
+            <span class="psummary">이주배경 청소년·청년의 언어·성장 배경을 약점이 아닌 강점으로 꺼내는 첫 상담 질문 12개와 ‘자산 언어로 바꾸기’ 표를 만듭니다.</span>
+          </span>
+          <span class="ptoggle">자세히 보기</span>
+        </button>
+        <div class="pdetail" id="detail-5" hidden>
+          <div class="dblock">
+            <h4>사용 상황</h4>
+            <p>이주배경 청소년·청년과 첫 진로 상담을 앞둔 상담사·교사가, 학생이 언어·문화 배경을 강점으로 말할 수 있도록 질문을 준비할 때 씁니다.</p>
+          </div>
+          <div class="dblock">
+            <h4>입력 변수</h4>
+            <ul class="var-list">
+<li><code>[학생 연령·학년]</code></li>
+<li><code>[사용하는 언어]</code></li>
+<li><code>[성장 배경(비식별)]</code></li>
+<li><code>[좋아하는 것·잘하는 것]</code></li>
+<li><code>[진로 고민]</code></li>
+<li><code>[보호자 동반 여부]</code></li>
+            </ul>
+          </div>
+          <div class="dblock">
+            <h4>가상 입력 예시</h4>
+            <pre class="pre-box">[학생 정보]
+- 연령·학년: 고등학교 2학년 (만 17세)
+- 사용하는 언어: 중국어(가정), 한국어(학교) — 두 언어 모두 편하게 사용
+- 성장 배경: 초등학교 시절 한국에 와서 자랐고, 방학마다 중국 친척 집에 머물렀음
+- 좋아하는 것·잘하는 것: 친구 고민 듣기, 중국 음식 만들기, 영상 편집 앱으로 숏폼 만들기
+- 진로 고민: 성적이 중간 정도라 대학을 가야 할지, 무슨 일을 해야 할지 모르겠음
+- 보호자 동반 여부: 단독 상담 (보호자는 동의)</pre>
+          </div>
+          <div class="dblock">
+            <h4>결과 예시 미리보기</h4>
+            <pre class="pre-box">■ 질문 (12개 중 4개 발췌)
+| 단계 | 번호 | 질문 | 질문 의도 | 꼬리 질문 |
+| 1. 마음 열기 | 1 | 요즘 가장 즐거웠던 일은 뭐였어요? | 부담 없이 말문 열기 | 그때 기분이 어땠어요? |
+| 1. 마음 열기 | 2 | 중국어와 한국어 중 어떤 말이 더 편해요? | 언어 사용의 실제 경험 듣기 | 상황에 따라 쓰는 말이 달라요? |
+| 1. 마음 열기 | 3 | 주말에 시간이 있으면 주로 뭘 하면서 시간을 보내요? | 흥미·몰입 경험 찾기 | 그걸 하면서 &#x27;시간 가는 줄 몰랐던&#x27; 적 있나요? |
+| 2. 자산 탐색 | 4 | 두 언어로 말할 때, 통역해 준 적 있나요? | 언어 자산 발견 | 그때 어땠고 뭐가 필요했어요? |
+| 2. 자산 탐색 | 5 | 중국 친척 집에서 지내며 새롭게 배운 점은? | 문화 이동 경험 속 적응력 찾기 | 낯선 곳에서 적응한 적이 또 있나요? |
+| 2. 자산 탐색 | 6 | 친구 고민을 들어줄 때 어떤 말을 해 주나요? | 대인 능력·공감 역량 발견 | 들어준 뒤 친구 반응은 어땠어요? |
+| 2. 자산 탐색 | 7 | 숏폼 영상을 만들며 가장 신경 쓰는 부분은? | 기획·표현·디지털 역량 | 조회수가 잘 나온 영상은 뭐가 달랐어요? |
+| 3. 직업 연결 | 8 | &#x27;사람 이야기를 듣고 정리하는 일&#x27; 중에 관심 있는 게 있나요? | 상담·콘텐츠·마케팅 직업 연결 | 어떤 사람들을 돕고 싶어요? |
+| 3. 직업 연결 | 9 | 중국어·한국어를 같이 쓰는 직업에는 무엇이 있을까요? | 이중언어의 직업 가치 발견 | 그중 어떤 일이 가장 재미있어 보여요? |
+| 3. 직업 연결 | 10 | 숏폼 편집 기술을 직업으로 잇는다면 무엇이 될까요? | 구체 직무 탐색 | 어떤 회사·분야에 그 기술이 필요할까요? |
+| 4. 다음 약속 | 11 | 이번 주에 해 볼 수 있는 작은 행동은 뭐가 좋을까요? | 자기 효능감 | 언제까지 해 볼까요? |
+| 4. 다음 약속 | 12 | 다음에 함께 찾아볼 정보는 무엇이 좋을까요? | 다음 회기 방향 합의 | 어떤 자료를 보면 좋을까요? |
+
+■ 자산 언어로 바꾸기
+| 학생이 말할 수 있는 약점 표현 | 자산 관점 재표현 | 연결되는 직업 역량 예시 |
+| &quot;한국어를 잘 못해요&quot; | &quot;두 언어를 오가며 뜻을 맞추는 힘이 있어요&quot; | 통역·상담 보조·관광·무역·고객 응대 |
+| &quot;중국 음식을 만들 줄 알아요&quot; | &quot;눈대중으로도 분량과 순서를 맞추는 요리 감각이 있어요&quot; | 조리·식품·푸드 콘텐츠 기획 |
+| &quot;숏폼 만드는 게 좋아요&quot; | &quot;사람 눈을 끄는 장면을 고르는 구성 감각이 있어요&quot; | 영상 편집·콘텐츠 기획·마케팅 |
+| &quot;친구 고민을 잘 들어줘요&quot; | &quot;말하지 않아도 마음을 읽는 경청 태도가 있어요&quot; | 상담·복지·교사·서비스 기획 |
+
+■ 피해야 할 말 → 대신 할 말
+1. &quot;넌 한국어가 부족하니까…&quot; → &quot;두 언어를 쓸 수 있다는 건 어떤 힘이 될까요?&quot;
+2. &quot;외국인이라 취업이 어려울 거야&quot; → &quot;어떤 직무에서 무엇을 더 확인해 보면 좋을지 같이 찾아보자.&quot;
+3. &quot;부모님이 원하는 걸 해야지&quot; → &quot;본인이 좋아하는 것과 잘하는 것에서 시작해 보자.&quot;
+
+■ 50분 상담 시간 배분
+도입 5분 / 1단계 10분 / 2단계 20분 / 3단계 10분 / 정리·약속 5분
+
+■ 첫 상담 후 기록 (비식별)
+- 학생이 잘하는 것·좋아하는 것에서 나온 직업 키워드 2개
+- 두 언어·문화 경험 중 직업과 이어진 사례 1개
+- 다음 회기까지 할 작은 행동 1개</pre>
+          </div>
+          <div class="dblock">
+            <h4>프롬프트 본문</h4>
+            <div class="prompt-box">
+              <div class="prompt-box-head">
+                <span class="prompt-box-label">대화 맨 처음에 공통 윤리 규칙을 붙인 뒤, 아래 본문을 이어 붙여 복사하세요</span>
+                <button type="button" class="btn btn-primary btn-sm btn-copy" data-copy-target="prompt-5">프롬프트 복사</button>
+              </div>
+              <pre class="prompt-text" id="prompt-5">당신은 이주배경 청소년·청년의 진로상담을 전문으로 해 온 진로상담사입니다.
+아래 학생이 자신의 언어·성장 배경을 약점이 아니라 강점으로 발견할 수 있도록,
+첫 상담(1회기)에서 쓸 질문지와 대화 가이드를 만들어 주세요.
+
+[학생 정보]
+- 연령·학년: [학생 연령·학년]
+- 사용하는 언어: [사용하는 언어]
+- 성장 배경: [성장 배경(비식별)]
+- 좋아하는 것·잘하는 것: [좋아하는 것·잘하는 것]
+- 진로 고민: [진로 고민]
+- 보호자 동반 여부: [보호자 동반 여부]
+
+[출력 형식]
+1. 질문 12개를 4단계로 나누어 표로:
+   | 단계 | 번호 | 질문 | 질문 의도 | 답이 짧을 때 이어 칠 꼬리 질문 |
+   - 1단계 마음 열기(3개): 배경을 &#x27;정체성&#x27;으로 묻지 말고 &#x27;좋아하는 것·편한 것&#x27;에서 시작
+   - 2단계 자산 탐색(4개): 두 언어·두 문화를 쓰며 생긴 경험, 어려움을 극복한 장면, 남을 도와본 경험
+   - 3단계 직업 세계 연결(3개): 언어·문화 경험을 직업 역량으로 연결
+   - 4단계 다음 약속(2개): 다음 회기까지 해 볼 행동, 함께 찾아볼 것
+2. &#x27;자산 언어로 바꾸기&#x27; 표:
+   | 학생이 말할 수 있는 약점 표현 | 자산 관점 재표현 | 연결되는 직업 역량 예시 |
+   - 예: &quot;한국어를 잘 못해요&quot; → &quot;두 언어를 오가며 뜻을 맞추는 힘이 있어요&quot; → 통역·상담 보조·고객 응대 등
+3. 상담자가 피해야 할 말 3가지와 대신 할 말
+4. 50분 상담 시간 배분 예시 (도입·탐색·정리)
+5. 첫 상담 후 기록할 내용 3줄 (비식별)
+
+[주의]
+- 학생의 출신국·체류자격을 단정하지 마세요. 특정 문화를 고정관념으로 설명하지 마세요.
+- 유학·비자·체류 관련 이야기는 단정하지 말고 &quot;(출입국·하이코리아 최신 기준 확인 필요)&quot;로 표시하세요.
+- 이름·학교명 등 개인정보를 넣지 말고 &#x27;○○&#x27;로 쓰세요.</pre>
+            </div>
+          </div>
+          <div class="dblock">
+            <h4>공식 확인 포인트</h4>
+            <ul class="official-list">
+<li><a href="https://www.career.go.kr" target="_blank" rel="noopener">커리어넷</a> — 직업·학과 정보, 진로검사·상담</li>
+<li><a href="https://www.work24.go.kr" target="_blank" rel="noopener">고용24 직업정보</a> — 한국직업정보시스템(KNOW) 직업정보</li>
+<li><a href="https://www.liveinkorea.kr" target="_blank" rel="noopener">다누리</a> — 다문화가족·이주민 지원 정보, 통번역 안내</li>
+<li><strong>청소년상담복지센터 1388</strong> — 청소년 상담 전화</li>
+<li><strong>다누리콜센터 1577-1366</strong> — 13개 언어 상담 전화</li>
+            </ul>
+            <p class="official-note">직업·진로 정보는 커리어넷과 고용24 직업정보로 확인하고, 이주배경 가정 지원은 다누리(가족센터·다문화가족지원센터)와 청소년상담복지센터를 안내하세요.</p>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="youth" data-tags="진학 직업훈련 장학 장학금 내일배움카드 비교표 이주배경 청년 이주배경 청소년·청년 진학·직업훈련·장학 경로 비교표">
+        <button type="button" class="pcard-head" aria-expanded="false" aria-controls="detail-6">
+          <span class="pnum">06</span>
+          <span class="pmain">
+            <span class="pcat">이주배경 청소년·청년</span>
+            <span class="ptitle">진학·직업훈련·장학 경로 비교표</span>
+            <span class="psummary">진학·직업훈련·장학 후보 2~3개를 기간·비용·자격·준비서류·‘확인 필요’ 항목으로 나란히 비교합니다. 모르는 금액은 지어내지 않고 확인처를 남깁니다.</span>
+          </span>
+          <span class="ptoggle">자세히 보기</span>
+        </button>
+        <div class="pdetail" id="detail-6" hidden>
+          <div class="dblock">
+            <h4>사용 상황</h4>
+            <p>이주배경 청소년·청년이 ‘대학에 갈까, 직업훈련을 받을까, 장학을 받을 수 있을까?’를 고민할 때, 상담사가 후보 경로를 같은 기준으로 비교해 주는 표를 만들 때 씁니다.</p>
+          </div>
+          <div class="dblock">
+            <h4>입력 변수</h4>
+            <ul class="var-list">
+<li><code>[현재 학력·상황]</code></li>
+<li><code>[관심 직무·분야]</code></li>
+<li><code>[후보 경로 2~3개]</code></li>
+<li><code>[가능한 기간]</code></li>
+<li><code>[거주 지역(시·도)]</code></li>
+<li><code>[이미 준비한 서류]</code></li>
+            </ul>
+          </div>
+          <div class="dblock">
+            <h4>가상 입력 예시</h4>
+            <pre class="pre-box">[내담자 정보]
+- 현재 학력·상황: 만 19세, 고등학교 졸업(한국), 아르바이트 경험 있음
+- 관심 직무·분야: 요리·조리, 카페·식품 서비스
+- 후보 경로: ① 전문대 조리 전공 진학 ② 직업훈련(조리·제과 과정) ③ 장학 가능한 4년제 대학 진학
+- 가능한 기간: 2년 ~ 4년
+- 거주 지역: 충청남도
+- 이미 준비한 서류: 고등학교 졸업증명서, TOPIK 4급</pre>
+          </div>
+          <div class="dblock">
+            <h4>결과 예시 미리보기</h4>
+            <pre class="pre-box">■ 경로 비교표
+| 비교 항목 | 후보 A: 전문대 조리 전공 | 후보 B: 직업훈련(조리·제과) | 후보 C: 4년제 대학 | 확인 필요 |
+| 대상·자격 요건 | 고등학교 졸업(검정 포함) 확인 필요 | 국민내일배움카드 등 참여 자격 확인 필요 | 대학별 입학 자격·외국인 전형 확인 필요 | 최신 모집요강 |
+| 소요 기간 | 2년(전문대) | 과정별 상이(수개월~1년) 확인 필요 | 4년 | 훈련과정 일정 |
+| 본인 부담 비용 | 등록금 확인 필요 | 훈련비 지원 여부·자부담 확인 필요 | 등록금·장학 확인 필요 | 최신 공고 확인 필요 |
+| 취득 자격·학위 | 조리 관련 학위·자격증 확인 필요 | 수료증·자격시험 응시 요건 확인 필요 | 학위 | — |
+| 준비 서류 | 졸업증명서, 성적, 어학(TOPIK) 확인 필요 | 신분증, 카드 발급 신청서 등 | 입학 지원 서류 | 대학별 안내 |
+| 신청 시기·방법 | 입학 일정 확인 필요 | 훈련기관·고용24 상시 확인 | 입학 일정 확인 필요 | 확인 필요 |
+| 운영 기관(확인처) | 전문대 입학처, 대학 누리집 | 고용24, 직업훈련기관 | 대학 입학처, 한국장학재단 | — |
+| 장점 | 학위와 자격을 함께 준비 가능 | 빠르게 실무 시작, 비용 부담이 낮을 수 있음 | 폭넓은 선택지 | — |
+| 유의점 | 등록금 부담·학교 생활 적응 | 자격 인정 범위 확인 필요 | 4년의 시간·비용 | — |
+
+■ 먼저 확인할 것
+1. 국민내일배움카드 발급 자격과 조리·제과 훈련과정 목록 — 고용24·거주지 고용센터
+2. 전문대·4년제 입학처 외국인 전형 모집요강(TOPIK 요건·서류) — 각 대학 입학처
+3. 한국장학재단 장학금 종류·신청 자격(소득·성적 기준) — 한국장학재단
+4. 조리·제과 자격시험 응시 요건 — 한국산업인력공단 Q-Net
+5. 학교·훈련기관의 한국어 지원·상담 프로그램 — 대학·훈련기관
+
+■ 2주 실행 순서
+1주차: 고용24에서 조리·제과 훈련과정 검색 → 관심 과정 3개 저장·상담 예약 / 관심 대학 2곳 입학처에 외국인 전형 문의
+2주차: 훈련기관 방문·견학 / 한국장학재단 장학금 자격 확인 / 가족과 비용·기간 비교표 함께 보기
+
+■ 대안 경로
+- 고등학교 졸업 후 바로 일하면서 자격증을 취득하는 &#x27;선 취업·후 학위&#x27; 경로
+- 지역 평생교육원·요리 학원 단기 과정
+
+■ 스스로 결정할 질문
+1. 나는 빨리 일을 시작하고 싶은가, 2년 더 공부하고 싶은가?
+2. 나는 이론 공부보다 손으로 만들고 움직이는 활동이 더 잘 맞는가?
+3. 비용은 나와 가족이 어느 정도까지 감당할 수 있는가?</pre>
+          </div>
+          <div class="dblock">
+            <h4>프롬프트 본문</h4>
+            <div class="prompt-box">
+              <div class="prompt-box-head">
+                <span class="prompt-box-label">대화 맨 처음에 공통 윤리 규칙을 붙인 뒤, 아래 본문을 이어 붙여 복사하세요</span>
+                <button type="button" class="btn btn-primary btn-sm btn-copy" data-copy-target="prompt-6">프롬프트 복사</button>
+              </div>
+              <pre class="prompt-text" id="prompt-6">당신은 이주배경 청년의 진학·직업훈련·장학 상담을 해 온 진로상담사입니다.
+아래 정보를 바탕으로 후보 경로 2~3개를 같은 기준으로 비교하는 표를 만들어 주세요.
+
+[내담자 정보]
+- 현재 학력·상황: [현재 학력·상황]
+- 관심 직무·분야: [관심 직무·분야]
+- 후보 경로: [후보 경로 2~3개]
+- 가능한 기간: [가능한 기간]
+- 거주 지역: [거주 지역(시·도)]
+- 이미 준비한 서류: [이미 준비한 서류]
+
+[출력 형식]
+1. 경로 비교표:
+   | 비교 항목 | 후보 A: (이름) | 후보 B: (이름) | 후보 C: (이름) | 확인 필요 |
+   비교 항목은 ① 대상·자격 요건 ② 소요 기간 ③ 본인 부담 비용 ④ 취득 가능한 자격·학위 ⑤ 준비 서류 ⑥ 신청 시기·방법 ⑦ 운영 기관(확인처) ⑧ 장점 ⑨ 유의점
+   - 모르는 값은 지어내지 말고 &#x27;확인 필요&#x27;로 적고, 어디에 문의해야 하는지 함께 적어 주세요.
+2. 먼저 확인할 것 5가지 (우선순위, 각각 확인처 포함)
+3. 2주 실행 순서 (1주차·2주차, 날짜는 상대적으로)
+4. 후보가 맞지 않을 때의 대안 경로 1~2개
+5. 내담자가 스스로 결정할 수 있게 돕는 질문 3개 (예: &#x27;나는 빨리 일을 시작하고 싶은가, 2년 더 공부하고 싶은가?&#x27;)
+
+[주의]
+- 등록금·훈련비·장학금 금액, 신청 기간, 자격 요건을 지어내지 말고 &#x27;최신 공고 확인 필요&#x27;로 표시하세요.
+- 장학 제도는 대상·소득 기준·체류자격 요건이 해마다 달라지므로 &quot;(공식 공고 최신 기준 확인 필요)&quot;로 표시하세요.
+- 비자·체류 관련 내용은 단정하지 말고 &quot;(출입국·하이코리아 최신 기준 확인 필요)&quot;로 표시하세요.</pre>
+            </div>
+          </div>
+          <div class="dblock">
+            <h4>공식 확인 포인트</h4>
+            <ul class="official-list">
+<li><a href="https://www.work24.go.kr" target="_blank" rel="noopener">고용24</a> — 국민내일배움카드·직업훈련 과정 정보</li>
+<li><a href="https://www.hrd.go.kr" target="_blank" rel="noopener">직업훈련포털 HRD-Net</a> — 훈련과정·훈련기관 정보</li>
+<li><a href="https://www.kosaf.go.kr" target="_blank" rel="noopener">한국장학재단</a> — 장학금 종류·신청 자격·일정</li>
+<li><a href="https://www.q-net.go.kr" target="_blank" rel="noopener">큐넷 Q-Net</a> — 국가기술자격 종목·응시 요건</li>
+<li><strong>각 대학 입학처</strong> — 모집요강·외국인 전형 안내</li>
+            </ul>
+            <p class="official-note">등록금·훈련비·장학금 금액과 신청 기간은 매년 공고가 달라지므로 고용24·한국장학재단·각 대학 입학처의 최신 공고를 확인하세요. 체류자격 관련 사항은 하이코리아 최신 기준을 확인하세요.</p>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="youth" data-tags="학부모 보호자 가정통신문 안내문 쉬운 한국어 문자 카카오톡 이주배경 이주배경 청소년·청년 보호자·학부모용 쉬운 한국어 진로 안내문">
+        <button type="button" class="pcard-head" aria-expanded="false" aria-controls="detail-7">
+          <span class="pnum">07</span>
+          <span class="pmain">
+            <span class="pcat">이주배경 청소년·청년</span>
+            <span class="ptitle">보호자·학부모용 쉬운 한국어 진로 안내문</span>
+            <span class="psummary">진로 상담·프로그램 내용을 전문용어 없이 학부모가 한 번에 이해하는 가정통신문과 문자 초안으로 바꿉니다.</span>
+          </span>
+          <span class="ptoggle">자세히 보기</span>
+        </button>
+        <div class="pdetail" id="detail-7" hidden>
+          <div class="dblock">
+            <h4>사용 상황</h4>
+            <p>학교·기관 담당자·상담사가 이주배경 학생의 보호자(한국어가 편하지 않을 수 있음)에게 상담 결과·행사·준비물·일정을 알려야 할 때 씁니다.</p>
+          </div>
+          <div class="dblock">
+            <h4>입력 변수</h4>
+            <ul class="var-list">
+<li><code>[안내할 내용: 일정·장소·대상·내용·준비물·비용·신청 방법]</code></li>
+<li><code>[학생 학년·구분(비식별)]</code></li>
+<li><code>[보호자의 한국어 수준]</code></li>
+<li><code>[전달 방법] 예: 가정통신문 / 문자 / 카카오톡</code></li>
+<li><code>[문의처]</code></li>
+            </ul>
+          </div>
+          <div class="dblock">
+            <h4>가상 입력 예시</h4>
+            <pre class="pre-box">[안내 내용]
+- 일시: 2027년 1월 14일(목) 오후 3시 ~ 5시
+- 장소: ○○고등학교 진로활동실 (2층)
+- 대상: 1~2학년 중 신청 학생 15명 (이주배경 학생 포함)
+- 내용: 내가 좋아하는 것과 잘하는 것으로 직업 알아보기, 진로 카드 활동
+- 준비물: 필기도구, 물
+- 비용: 무료
+- 신청: 담임선생님께 1월 8일(금)까지
+
+[학생 구분] 고등학교 1학년
+[보호자의 한국어 수준] 기초~초급 (일상 대화는 가능, 긴 글이나 한자어는 어려움)
+[전달 방법] 가정통신문 + 카카오톡 문자
+[문의처] 진로상담실 041-000-0000 (평일 9시~16시)</pre>
+          </div>
+          <div class="dblock">
+            <h4>결과 예시 미리보기</h4>
+            <pre class="pre-box">■ 제목
+겨울방학 진로 활동 안내
+
+■ 본문
+학부모님, 안녕하십니까.
+우리 학교에서 겨울방학 동안 &#x27;진로 활동&#x27; 수업을 엽니다.
+아이가 좋아하는 것과 잘하는 것을 찾아 보고, 그와 어울리는 직업을 알아보는 시간입니다.
+
+- 언제: 2027년 1월 14일(목요일) 오후 3시 ~ 5시
+- 어디서: ○○고등학교 진로활동실 (2층)
+- 누가: 1~2학년 학생 15명 (신청한 학생)
+- 무엇을: 진로 카드로 직업 알아보기
+- 돈: 무료입니다
+- 신청: 1월 8일(금요일)까지 담임선생님께 말해 주세요.
+
+궁금한 점이 있으시면 진로상담실(041-000-0000, 평일 9시~4시)로 전화해 주세요.
+감사합니다.
+
+■ 꼭 챙겨 주세요
+1. 1월 8일(금)까지 담임선생님께 신청해 주세요.
+2. 아이가 필기도구와 물을 챙겨 갈 수 있게 해 주세요.
+3. 수업은 5시에 끝납니다. 귀가 시간을 확인해 주세요.
+
+■ 일정·준비물 표
+| 날짜 | 시간 | 장소 | 준비물 | 비용 |
+| 2027. 1. 14.(목) | 15:00~17:00 | 진로활동실(2층) | 필기도구, 물 | 무료 |
+
+■ 카카오톡·문자 짧은 버전
+[○○고등학교] 학부모님, 겨울방학 진로 활동을 안내드립니다.
+1월 14일(목) 오후 3~5시, 진로활동실(2층)입니다.
+좋아하는 것과 잘하는 것으로 직업을 알아보는 수업이며 무료입니다.
+신청은 1월 8일(금)까지 담임선생님께 말씀해 주세요.
+준비물: 필기도구, 물
+문의: 진로상담실 041-000-0000
+
+■ 어려운 말 → 쉬운 말
+| 진로 탐색 | 하고 싶은 일 알아보기 |
+| 진로 역량 | 직업에 필요한 힘 |
+| 진로활동실 | 진로 활동을 하는 교실 |
+| 참가 신청 | 신청하기 |
+| 귀가 | 집에 가기 |
+
+■ 보호자가 물어볼 수 있는 질문
+1. &quot;아이를 꼭 보내야 하나요?&quot; → 신청한 학생만 참여하는 무료 수업입니다.
+2. &quot;수업은 어떤 내용인가요?&quot; → 진로 카드로 좋아하는 것·잘하는 것을 찾고 직업을 알아봅니다.
+3. &quot;한국어가 어려운데 괜찮을까요?&quot; → 활동 중심이라 한국어가 조금 어려워도 참여할 수 있습니다.</pre>
+          </div>
+          <div class="dblock">
+            <h4>프롬프트 본문</h4>
+            <div class="prompt-box">
+              <div class="prompt-box-head">
+                <span class="prompt-box-label">대화 맨 처음에 공통 윤리 규칙을 붙인 뒤, 아래 본문을 이어 붙여 복사하세요</span>
+                <button type="button" class="btn btn-primary btn-sm btn-copy" data-copy-target="prompt-7">프롬프트 복사</button>
+              </div>
+              <pre class="prompt-text" id="prompt-7">당신은 이주배경 학생이 많은 학교·기관에서 학부모 소통을 담당해 온 진로상담 담당자입니다.
+아래 내용을 보호자께 보내는 &#x27;쉬운 한국어 안내문&#x27;으로 바꿔 주세요.
+
+[안내 내용] [안내할 내용: 일정·장소·대상·내용·준비물·비용·신청 방법]
+[학생 구분] [학생 학년·구분(비식별)]
+[보호자의 한국어 수준] [보호자의 한국어 수준]
+[전달 방법] [전달 방법: 가정통신문·문자·카카오톡]
+[문의처] [문의처]
+
+[출력 형식]
+1. 제목 (15자 내외, 한 줄)
+2. 본문 (짧은 문장, 한 문장에 한 가지 내용만. 중학생도 읽을 수 있는 수준으로.)
+   - 꼭 필요한 것: 언제 / 어디서 / 누가 / 무엇을 / 어떻게 / 문의는 어디에
+3. &#x27;꼭 챙겨 주세요&#x27; 3줄
+4. 일정·준비물 표: | 날짜 | 시간 | 장소 | 준비물 | 비용 |
+5. [전달 방법]에 맞게 줄인 짧은 버전 (문자·카카오톡이면 8줄 이내, 가정통신문이면 위 본문을 그대로 사용)
+6. 어려운 말 → 쉬운 말 바꾸기 표 5개 (예: &#x27;진로 탐색&#x27; → &#x27;하고 싶은 일 알아보기&#x27;)
+7. 보호자가 다시 물어볼 수 있는 질문 예시 3개와 담당자 답변 틀
+
+[주의]
+- 아이의 성적·진로를 부정적으로 말하거나 불안을 부추기는 표현을 쓰지 마세요.
+- 날짜·장소·비용·연락처는 입력에 있는 것만 쓰고, 없는 것은 &quot;[확인 후 입력]&quot;으로 표시하세요.
+- 전문용어, 한자어, 외래어를 최소화하고, 필요하면 괄호 안에 풀어 쓰세요.</pre>
+            </div>
+          </div>
+          <div class="dblock">
+            <h4>공식 확인 포인트</h4>
+            <ul class="official-list">
+<li><strong>학교·기관 담당자</strong> — 일정·장소·문의처·신청 방법 최종 확인</li>
+<li><a href="https://www.liveinkorea.kr" target="_blank" rel="noopener">다누리</a> — 다국어 안내·통번역 서비스 안내</li>
+<li><strong>다누리콜센터 1577-1366</strong> — 13개 언어 상담 전화</li>
+<li><strong>외국인종합안내센터 1345</strong> — 외국인 생활 안내 전화</li>
+            </ul>
+            <p class="official-note">일정·문의처는 학교·기관 담당자의 최종 확인을 거쳐 보내고, 더 쉬운 설명이나 통번역이 필요하면 다누리(가족센터)와 다누리콜센터 1577-1366을 안내하세요.</p>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="staff" data-tags="상담일지 비식별 개인정보 기록 체류 언어 취업 정주 상담사 대학·지자체·상담사 실무 비식별 유학생·이주민 상담일지 정리">
+        <button type="button" class="pcard-head" aria-expanded="false" aria-controls="detail-8">
+          <span class="pnum">08</span>
+          <span class="pmain">
+            <span class="pcat">대학·지자체·상담사 실무</span>
+            <span class="ptitle">비식별 유학생·이주민 상담일지 정리</span>
+            <span class="psummary">상담 메모를 ‘체류 / 언어 / 취업 / 생활·정주’ 4축 표와 다음 회기 확인 사항으로 정리하고, 남아 있는 식별 정보를 점검합니다.</span>
+          </span>
+          <span class="ptoggle">자세히 보기</span>
+        </button>
+        <div class="pdetail" id="detail-8" hidden>
+          <div class="dblock">
+            <h4>사용 상황</h4>
+            <p>상담사가 상담 직후 간단히 적은 메모를 4축 표로 정리해 기록으로 남기고, 다음 회기 할 일을 뽑을 때 씁니다. 개인정보를 빼고 정리합니다.</p>
+          </div>
+          <div class="dblock">
+            <h4>입력 변수</h4>
+            <ul class="var-list">
+<li><code>[상담일시]</code></li>
+<li><code>[회기]</code></li>
+<li><code>[대상 구분] 예: 외국인 유학생(학부 3학년)</code></li>
+<li><code>[상담 메모 원문(비식별)]</code></li>
+<li><code>[다음 회기 예정]</code></li>
+            </ul>
+          </div>
+          <div class="dblock">
+            <h4>가상 입력 예시</h4>
+            <pre class="pre-box">[상담 정보]
+- 상담일시: 2027년 1월 9일(토) 오전 10시
+- 회기: 2회기
+- 대상 구분: 외국인 유학생 (학부 3학년)
+- 다음 회기 예정: 2027년 1월 23일(토) 오전 10시
+
+[상담 메모 원문]
+- 김OO 학생, ○○대학교 경영학과 3학년. 베트남 출신. 010-0000-0000 (연락처 메모)
+- 졸업은 2028년 2월 예정. 졸업 후 한국에서 일하고 싶다고 함.
+- 한국어는 중급. 회사에서 쓰는 말이 어렵다고 함. TOPIK 4급.
+- 이력서는 아직 안 만들어 봄. 인턴 경험 없음. 아르바이트는 편의점 1년.
+- 사는 곳은 학교 기숙사, 방학에는 기숙사 사용 가능한지 확인 필요하다고 함.
+- 체류 연장 신청 시기가 다가온다고 걱정함. 언제 해야 하는지 모름.
+- 다음에 이력서 초안을 같이 써 보기로 함.</pre>
+          </div>
+          <div class="dblock">
+            <h4>결과 예시 미리보기</h4>
+            <pre class="pre-box">■ 한 줄 요약
+외국인 유학생(학부 3학년)이 졸업 후 한국 취업과 체류 연장 시기를 걱정하고 있으며, 이번 회기에는 졸업 계획과 이력서 준비 필요성을 확인하고 3회기에 이력서 초안을 함께 작성하기로 했습니다.
+
+■ 4축 정리표
+| 축 | 현황 | 내담자가 직접 한 말·표현 | 미확인·확인 필요 | 다음 회기 확인사항 |
+| 체류 | 졸업 2028년 2월 예정, 체류 연장 시기 걱정 | &quot;언제 해야 하는지 모름&quot; | 현 체류자격·만료일, 연장 신청 시기·서류 (출입국·하이코리아 최신 기준 확인 필요) | 현 체류자격 확인, 관할 출입국 문의 결과 공유 |
+| 언어 | 한국어 중급, TOPIK 4급 | &quot;회사에서 쓰는 말이 어렵다&quot; | 업무 한국어 수준·시험 일정 | 업무 표현 학습 자료 정하기 |
+| 취업 | 인턴 경험 없음, 편의점 아르바이트 1년, 이력서 미작성 | &quot;이력서는 아직 안 만들어 봄&quot; | 희망 직무·산업 | 이력서 초안 작성(편의점 경험을 직무 언어로 정리) |
+| 생활·정주 | 기숙사 거주, 방학 중 사용 가능 여부 확인 필요 | &quot;방학에 기숙사 사용 가능한지 확인 필요&quot; | 방학 중 거주·주거 지원 제도 | 기숙사 담당 문의 결과 확인 |
+
+■ 다음 회기 확인 사항
+1. 현 체류자격·만료일 확인 → 관할 출입국·하이코리아 확인 결과 공유
+2. 이력서 초안 작성(편의점 아르바이트 1년을 고객 응대·재고 정리로 정리)
+3. 희망 직무 2개 정하기
+4. 방학 중 기숙사 사용 가능 여부 확인
+5. TOPIK 다음 시험 일정 확인
+
+■ 기관 연계 후보
+- 대학 국제교류처: 졸업·체류 관련 학교 지원 프로그램 안내
+- 대학 취업지원센터: 이력서·모의면접 지원
+- 외국인종합안내센터 1345: 체류·생활 관련 통역 상담
+
+■ 내담자에게 안내할 공식 확인 사항
+- 체류자격 연장 신청 시기·서류: 출입국·하이코리아 최신 기준 확인 필요
+- 졸업 후 취업 관련 체류자격: 출입국·하이코리아 최신 기준 확인 필요
+- 재학 중 아르바이트 가능 시간: 출입국·하이코리아 최신 기준 확인 필요
+
+■ 비식별 점검
+- &#x27;김OO&#x27; → &#x27;내담자 A&#x27; (성 이니셜도 보관 시에는 대체 권장)
+- &#x27;○○대학교&#x27; → 외부 공유 시 &#x27;충청권 4년제 대학&#x27; 등으로
+- &#x27;010-0000-0000&#x27; → 삭제 (기관 내 별도 연락처 관리)
+- 변경한 항목: 이름, 학교명, 연락처</pre>
+          </div>
+          <div class="dblock">
+            <h4>프롬프트 본문</h4>
+            <div class="prompt-box">
+              <div class="prompt-box-head">
+                <span class="prompt-box-label">대화 맨 처음에 공통 윤리 규칙을 붙인 뒤, 아래 본문을 이어 붙여 복사하세요</span>
+                <button type="button" class="btn btn-primary btn-sm btn-copy" data-copy-target="prompt-8">프롬프트 복사</button>
+              </div>
+              <pre class="prompt-text" id="prompt-8">당신은 외국인 유학생·이주민 상담 기록을 정리해 온 상담 실무자입니다.
+아래 상담 메모를 &#x27;비식별 상담일지&#x27;로 정리해 주세요.
+
+[상담 정보]
+- 상담일시: [상담일시]
+- 회기: [회기]
+- 대상 구분: [대상 구분]
+- 다음 회기 예정: [다음 회기 예정]
+
+[상담 메모 원문]
+[상담 메모 원문(비식별)]
+
+[출력 형식]
+1. 한 줄 요약 (내담자의 핵심 상황과 이번 회기 주제)
+2. 4축 정리표:
+   | 축 | 현황 | 내담자가 직접 한 말·표현 | 미확인·확인 필요 | 다음 회기 확인사항 |
+   - 축은 반드시 &#x27;체류 / 언어 / 취업 / 생활·정주&#x27; 4개로 고정
+   - 메모에 없는 내용은 &#x27;기록 없음&#x27;으로 두고 지어내지 마세요.
+3. 다음 회기 확인 사항 체크리스트 (최대 5개, 우선순위)
+4. 기관 연계 후보 2~3개 (어떤 상황일 때 연계하는지 한 줄)
+5. 내담자에게 안내할 공식 확인 사항 (예: 체류 관련은 &quot;(출입국·하이코리아 최신 기준 확인 필요)&quot;로 표시)
+6. 비식별 점검: 원문에 남아 있는 이름·학교명·연락처·등록번호 같은 식별 정보가 있으면 모두 &#x27;○○&#x27;로 바꾸고, 바꾼 항목을 목록으로 적어 주세요.
+
+[주의]
+- 메모에 없는 내용을 추측해서 채우지 마세요.
+- 진단·평가·낙인 표현(예: &quot;문제가 있음&quot;)을 쓰지 마세요.
+- 비자·체류자격에 대한 판단을 쓰지 말고, 확인이 필요한 항목으로만 남기세요.</pre>
+            </div>
+          </div>
+          <div class="dblock">
+            <h4>공식 확인 포인트</h4>
+            <ul class="official-list">
+<li><a href="https://www.hikorea.go.kr" target="_blank" rel="noopener">하이코리아</a> — 체류자격·연장·변경 민원안내</li>
+<li><strong>외국인종합안내센터 1345</strong> — 체류·생활 안내 전화</li>
+<li><a href="https://www.privacy.go.kr" target="_blank" rel="noopener">개인정보 보호위원회</a> — 개인정보 처리·비식별 기준 안내</li>
+<li><strong>기관 내부 규정</strong> — 상담 기록 보관·파기 규정 확인</li>
+            </ul>
+            <p class="official-note">상담일지는 기관의 개인정보 보호·기록 보관 규정을 따르고, 체류 관련 안내는 하이코리아 최신 기준을 확인한 내용만 남기세요.</p>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="staff" data-tags="기획안 제안서 프로그램 차시 성과지표 국제교류처 지자체 유학생 취업 정주 대학·지자체·상담사 실무 유학생 취업·정주 프로그램 기획안 초안">
+        <button type="button" class="pcard-head" aria-expanded="false" aria-controls="detail-9">
+          <span class="pnum">09</span>
+          <span class="pmain">
+            <span class="pcat">대학·지자체·상담사 실무</span>
+            <span class="ptitle">유학생 취업·정주 프로그램 기획안 초안</span>
+            <span class="psummary">대학 국제교류처·지자체 제안용으로 목적·대상·차시·성과지표 뼈대를 잡은 기획안 초안을 만듭니다. 사업명·금액을 지어내지 않고 확인처를 남깁니다.</span>
+          </span>
+          <span class="ptoggle">자세히 보기</span>
+        </button>
+        <div class="pdetail" id="detail-9" hidden>
+          <div class="dblock">
+            <h4>사용 상황</h4>
+            <p>대학 국제교류처·지자체에 외국인 유학생 취업·정주 프로그램을 제안해야 할 때, 기획안 뼈대를 빠르게 만드는 용도입니다.</p>
+          </div>
+          <div class="dblock">
+            <h4>입력 변수</h4>
+            <ul class="var-list">
+<li><code>[제안 대상 기관 유형]</code></li>
+<li><code>[대상: 학년·전공·인원]</code></li>
+<li><code>[운영 기간·차시]</code></li>
+<li><code>[예산 규모]</code></li>
+<li><code>[보유 자원: 강사·교구·장소 등]</code></li>
+<li><code>[성과 목표]</code></li>
+            </ul>
+          </div>
+          <div class="dblock">
+            <h4>가상 입력 예시</h4>
+            <pre class="pre-box">[제안 대상 기관 유형] 4년제 대학 국제교류처 (충청권)
+[대상] 외국인 유학생 2~4학년, 전공 무관, 20명 내외
+[운영 기간·차시] 2027년 3월~5월, 총 6차시(주 1회, 90분)
+[예산 규모] 총 300만 원 내외 (강사비·교구비 포함)
+[보유 자원] 진로·취업 강사, 교구 &#x27;내 길 찾기 카드&#x27;, 한국어 지원 강사
+[성과 목표] 참여 학생 80% 이상 이력서·자기소개서 초안 완성, 5명 이상 인턴·취업 지원서 제출</pre>
+          </div>
+          <div class="dblock">
+            <h4>결과 예시 미리보기</h4>
+            <pre class="pre-box">■ 사업명 제안
+1. 유학생 취업 첫걸음 6주 과정
+2. 글로벌 인재 진로 디자인 캠프
+3. 유학생 취업·정주 준비 스쿨
+
+■ 사업 개요
+- 목적: 외국인 유학생이 졸업 전에 취업 준비를 시작하고, 체류·진로 경로를 스스로 점검하도록 지원한다.
+- 배경: 한국 기업 취업을 희망하는 유학생이 늘고 있으나, 이력서·면접 준비와 체류 제도 정보 부족으로 졸업 후 준비가 늦어지는 경우가 많다. (기관 내부 통계는 [기관 확인 필요])
+- 대상·인원: 외국인 유학생 2~4학년, 20명 내외
+- 장소: [기관 확인 필요] (대학 내 강의실)
+- 운영 기간: 2027년 3월~5월, 주 1회 90분, 6차시
+
+■ 차시 구성표
+| 회차 | 주제 | 주요 활동 | 활용 교구·자료 | 산출물 |
+| 1 | 내 체류·진로 경로 점검 | 체류·취업 경로 점검표 작성, 졸업까지 할 일 정리 | 체류·진로 경로 점검표 | 내 경로 점검표 1장 |
+| 2 | 나의 강점 찾기 | 경험 카드로 강점·직무 키워드 찾기 | 진로 카드(내 길 찾기 카드) | 강점·키워드 목록 |
+| 3 | 이력서 쓰기 | 경험을 직무 언어로 바꿔 이력서 초안 작성 | 이력서 양식, 직무 키워드 표 | 이력서 초안 |
+| 4 | 자기소개서 쓰기 | 문장 다듬기, 직무 연결 | 자기소개서 체크리스트 | 자기소개서 초안 |
+| 5 | 면접 연습 | 예상 질문 8개, 쉬운/격식 답변 연습 | 면접 질문 카드 | 1분 자기소개 |
+| 6 | 발표·피드백 | 개인별 1분 발표, 피드백, 다음 단계 | 피드백 시트 | 개인별 실행 계획 |
+
+■ 운영 방식
+- 강사: 진로·취업 강사 1명, 한국어 지원 강사 1명(협의)
+- 진행: 매 회차 도입 10분-활동 70분-정리 10분, 개인 작업 중심
+- 안전·비식별: 학생 이름·연락처 등 개인정보는 수집하지 않거나 최소화하고, 사례 공유 시 비식별
+
+■ 성과지표
+| 지표 | 측정 방법 | 목표 수준 | 확인 시점 |
+| 이력서·자기소개서 초안 완성률 (결과) | 산출물 확인 | 참여 학생 80% 이상 | 6차시 종료 시 |
+| 인턴·취업 지원서 제출 인원 (결과) | 자가 보고 | 5명 이상 | 종료 후 1개월 |
+| 회차별 만족도 (과정) | 설문 5점 척도 | 평균 4.0 이상 | 매 회차 |
+| 출석률 (과정) | 출석부 | 80% 이상 | 종료 시 |
+
+■ 예산 항목 뼈대
+| 항목 | 산출 내역 | 금액 |
+| 강사비 | 회차 수 × 강사 수 기준 | 300만 원 범위 내 협의 |
+| 교구·자료비 | 교구 세트·활동지 인쇄 | 협의 |
+| 운영비 | 다과·홍보물 등 | 협의 |
+(단가는 기관 기준에 맞춰 확정 — 금액 확인 필요)
+
+■ 기관 기대효과
+1. 유학생 취업 지원 실적 확보 (국제교류처·대학 취업률 지표에 기여)
+2. 유학생의 졸업 후 지역 정주·취업 연계 강화
+3. 기관별 맞춤 프로그램으로 확장 가능한 모델 확보
+
+■ 제안 전 확인 필요 사항
+| 확인 항목 | 확인처 |
+| 기관 내 유학생 취업 지원 예산·사업 공고 | 대학 국제교류처·지자체 청년 담당 부서 |
+| 정부·지자체 유학생 취업 지원 사업 공고 | 기업마당, 지자체 누리집 |
+| 졸업 후 취업·체류 관련 제도 | 법무부 출입국·외국인정책본부·하이코리아 (출입국·하이코리아 최신 기준 확인 필요) |
+| 사회통합프로그램 연계 가능성 | 사회통합프로그램 누리집 |</pre>
+          </div>
+          <div class="dblock">
+            <h4>프롬프트 본문</h4>
+            <div class="prompt-box">
+              <div class="prompt-box-head">
+                <span class="prompt-box-label">대화 맨 처음에 공통 윤리 규칙을 붙인 뒤, 아래 본문을 이어 붙여 복사하세요</span>
+                <button type="button" class="btn btn-primary btn-sm btn-copy" data-copy-target="prompt-9">프롬프트 복사</button>
+              </div>
+              <pre class="prompt-text" id="prompt-9">당신은 외국인 유학생 취업·정주 지원 프로그램을 기획해 온 사업기획자입니다.
+아래 조건으로 대학 국제교류처 또는 지자체에 제안할 기획안 초안을 만들어 주세요.
+
+[제안 대상 기관 유형] [제안 대상 기관 유형]
+[대상] [대상: 학년·전공·인원]
+[운영 기간·차시] [운영 기간·차시]
+[예산 규모] [예산 규모]
+[보유 자원] [보유 자원]
+[성과 목표] [성과 목표]
+
+[출력 형식]
+1. 사업명 (2~3개 제안) — 기관의 목표에 맞는 이름
+2. 사업 개요: 목적 / 배경(2~3문장) / 대상·인원 / 장소 / 운영 기간
+3. 차시 구성표: | 회차 | 주제 | 주요 활동 | 활용 교구·자료 | 산출물 |
+   - 회차 수는 입력에 맞춰 모두. 각 회차는 도입-활동-정리 흐름이 보이게.
+4. 운영 방식: 강사 구성, 진행 방식, 내담자 안전·비식별 유의사항
+5. 성과지표: | 지표 | 측정 방법 | 목표 수준 | 확인 시점 |
+   - 결과 지표와 과정 지표를 구분해서 제시
+6. 예산 항목 뼈대: | 항목 | 산출 내역 | 금액 |
+   - 금액은 입력에 예산이 있으면 그 범위 안에서 예시, 없으면 &#x27;예산 규모에 맞춰 협의&#x27;로 표시. 단가를 지어내지 마세요.
+7. 기관 기대효과 3가지
+8. 제안 전 확인 필요 사항: | 확인 항목 | 확인처 |
+   - 비자·체류 관련 사항은 &quot;(출입국·하이코리아 최신 기준 확인 필요)&quot;로 표시
+   - 정부·지자체 사업 공고 연계 가능성은 &#x27;공고 확인 필요&#x27;
+
+[주의]
+- 정부 사업명, 지자체 사업명, 지원 금액을 지어내지 마세요.
+- 기관 내부 실적·재정 정보를 지어내지 말고 &#x27;[기관 확인 필요]&#x27;로 표시하세요.
+- 대상 학생의 개인정보를 넣지 마세요.</pre>
+            </div>
+          </div>
+          <div class="dblock">
+            <h4>공식 확인 포인트</h4>
+            <ul class="official-list">
+<li><a href="https://www.bizinfo.go.kr" target="_blank" rel="noopener">기업마당</a> — 정부·지자체 지원사업 공고</li>
+<li><a href="https://www.hikorea.go.kr" target="_blank" rel="noopener">하이코리아</a> — 체류자격·체류 관련 제도 확인</li>
+<li><a href="https://www.socinet.go.kr" target="_blank" rel="noopener">사회통합프로그램</a> — 사회통합프로그램 연계 가능성</li>
+<li><a href="https://www.work24.go.kr" target="_blank" rel="noopener">고용24</a> — 취업 지원·직업훈련 연계 정보</li>
+            </ul>
+            <p class="official-note">정부·지자체 사업 공고와 지원 금액은 기업마당·지자체 누리집의 최신 공고로 확인하고, 체류·취업 관련 제도는 하이코리아 최신 기준을 확인하세요.</p>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="staff" data-tags="비자 체류자격 고용 공식 확인 체크리스트 하이코리아 출입국 고용센터 상담사 대학·지자체·상담사 실무 비자·고용 안내 전 공식 확인 체크리스트">
+        <button type="button" class="pcard-head" aria-expanded="false" aria-controls="detail-10">
+          <span class="pnum">10</span>
+          <span class="pmain">
+            <span class="pcat">대학·지자체·상담사 실무</span>
+            <span class="ptitle">비자·고용 안내 전 공식 확인 체크리스트</span>
+            <span class="psummary">상담사가 내담자에게 비자·고용을 안내하기 전에 법무부·하이코리아·고용센터에서 대조할 항목만 추려 주는 체크리스트입니다.</span>
+          </span>
+          <span class="ptoggle">자세히 보기</span>
+        </button>
+        <div class="pdetail" id="detail-10" hidden>
+          <div class="dblock">
+            <h4>사용 상황</h4>
+            <p>상담사가 내담자에게 체류자격·취업 가능 여부를 안내하기 전에, 무엇을 어디서 확인해야 하는지 빠짐없이 점검할 때 씁니다.</p>
+          </div>
+          <div class="dblock">
+            <h4>입력 변수</h4>
+            <ul class="var-list">
+<li><code>[내담자 현재 상황]</code></li>
+<li><code>[알고 싶어 하는 것]</code></li>
+<li><code>[확인된 체류자격]</code></li>
+<li><code>[이미 안내한 내용]</code></li>
+            </ul>
+          </div>
+          <div class="dblock">
+            <h4>가상 입력 예시</h4>
+            <pre class="pre-box">[내담자 상황]
+- 현재 상황: 외국인 유학생(학부 4학년, 2027년 2월 졸업 예정), 졸업 후 한국 기업에 취업하고 싶어 함. 최근 아르바이트를 시작했고, 주 몇 시간까지 일할 수 있는지 궁금해함.
+- 알고 싶어 하는 것: 1) 졸업 후 취업할 수 있는 체류자격 2) 재학 중 아르바이트 가능 시간 3) 졸업 후 취업 준비 기간 동안 체류 가능 여부
+- 확인된 체류자격: 유학(학부 과정) — 여권과 외국인등록증 확인함
+- 이미 안내한 내용: &quot;졸업 후 취업 관련 제도가 있다&quot;는 일반 안내만 했고, 요건은 안내하지 않음</pre>
+          </div>
+          <div class="dblock">
+            <h4>결과 예시 미리보기</h4>
+            <pre class="pre-box">■ 공식 확인 체크리스트
+| 번호 | 확인 항목 | 왜 확인해야 하나 | 공식 확인처 | 확인 방법 | 내담자에게 되물을 것 |
+| 1 | 재학 중 아르바이트 가능 시간·허가 절차 | 체류자격별로 시간 제한·허가 요건이 달라 위반 시 불이익이 생길 수 있음 | 하이코리아 / 관할 출입국 | 누리집 체류자격별 안내 → &#x27;유학&#x27; 민원안내 확인, 1345 전화 | 현재 근무처·주당 근무 시간, 허가를 받았는지 |
+| 2 | 졸업 후 취업 관련 체류자격 요건 | 전공·직무 관련성, 고용주 요건이 확인되어야 안내 가능 | 하이코리아 / 법무부 출입국·외국인정책본부 | 누리집 민원안내·보도자료, 관할 출입국 상담 | 졸업 예정일, 희망 직무, 전공 |
+| 3 | 졸업 후 취업 준비 기간 체류 가능 여부 | 졸업과 동시에 체류자격이 끝날 수 있어 시점 확인 필요 | 관할 출입국·외국인청 | 방문·전화 상담, 하이코리아 | 졸업 후 언제까지 신청할 수 있는지 |
+| 4 | 체류자격 변경·연장 신청 시기·구비 서류 | 기간을 놓치면 체류에 문제가 생길 수 있음 | 하이코리아 / 관할 출입국 | 하이코리아 민원서식·안내 확인 | 현재 체류자격 만료일 |
+| 5 | 취업 가능한 직종·사업장 제한 여부 | 직종·사업장 요건이 따로 있는 경우가 있음 | 관할 출입국 / 고용24 | 관할 출입국 확인, 고용24 공고 확인 | 희망 업무·사업장 |
+| 6 | 졸업 후 지역 정주·취업 지원 제도 해당 여부 | 지자체·정부 사업은 공고 시점마다 다름 | 지자체 담당 부서 / 기업마당 | 최신 공고 확인 | 거주 예정 지역 |
+
+■ 지금 바로 확인할 3개
+1. 재학 중 아르바이트 가능 시간·허가 절차 (하이코리아 → &#x27;유학&#x27; 체류자격 안내 / 1345)
+2. 졸업 후 취업 관련 체류자격 요건 (하이코리아 민원안내, 관할 출입국)
+3. 현재 체류자격 만료일과 변경·연장 신청 시기 (외국인등록증 확인 + 관할 출입국)
+
+■ 안내 문장 틀
+&quot;재학 중 아르바이트 가능 시간은 체류자격과 허가 여부에 따라 달라집니다. 하이코리아와 관할 출입국에서 최신 기준을 확인한 뒤 다시 안내드리겠습니다. 확인처는 하이코리아와 외국인종합안내센터 1345입니다.&quot;
+
+■ 확인하지 않고 안내하면 생길 수 있는 위험
+1. 체류자격 위반으로 과태료·출국 등 불이익 가능
+2. 잘못된 기대(취업 가능 여부)로 내담자의 계획이 어긋남
+3. 기관·상담사의 신뢰 상실
+
+■ 다음 상담 전까지 할 일
+- [ ] 하이코리아에서 &#x27;유학&#x27; 체류자격 아르바이트 기준 출력·저장
+- [ ] 관할 출입국(1345) 전화 상담 후 상담 일시·담당자·안내 내용 기록
+- [ ] 졸업 후 취업 관련 체류자격 민원안내 페이지 확인
+- [ ] 확인 결과를 바탕으로 다음 회기 안내문 준비</pre>
+          </div>
+          <div class="dblock">
+            <h4>프롬프트 본문</h4>
+            <div class="prompt-box">
+              <div class="prompt-box-head">
+                <span class="prompt-box-label">대화 맨 처음에 공통 윤리 규칙을 붙인 뒤, 아래 본문을 이어 붙여 복사하세요</span>
+                <button type="button" class="btn btn-primary btn-sm btn-copy" data-copy-target="prompt-10">프롬프트 복사</button>
+              </div>
+              <pre class="prompt-text" id="prompt-10">당신은 외국인 취업·체류 상담을 하며 &#x27;안내 전 공식 확인&#x27; 절차를 지켜 온 상담 전문가입니다.
+아래 내담자 상황에서 상담사가 비자·고용을 안내하기 전에
+법무부·출입국(하이코리아)·고용센터 등 공식 출처에서 반드시 대조해야 할 항목만 추려 주세요.
+
+[내담자 상황]
+- 현재 상황: [내담자 현재 상황]
+- 알고 싶어 하는 것: [알고 싶어 하는 것]
+- 확인된 체류자격: [확인된 체류자격(확인된 것만)]
+- 이미 안내한 내용: [이미 안내한 내용]
+
+[출력 형식]
+1. 공식 확인 체크리스트 표:
+   | 번호 | 확인 항목 | 왜 확인해야 하나 | 공식 확인처 | 확인 방법(누리집 메뉴·전화) | 내담자에게 되물을 것 |
+   - 공식 확인처는 법무부 출입국·외국인정책본부, 하이코리아, 관할 출입국·외국인청, 고용노동부 고용센터(고용24), 외국인종합안내센터 1345, 사회통합프로그램, 지자체 담당 부서 중에서 고르기
+   - 5~7개 항목으로 추리기
+2. 지금 바로 확인할 3개 (가장 시급한 순)
+3. 내담자에게 안내할 때 쓸 문장 틀:
+   &quot;○○에 대해서는 공식 기관의 최신 기준을 확인한 뒤 다시 안내드리겠습니다. 확인처는 ○○입니다.&quot;
+   - 단정하지 않고, 확인 전 약속하지 않는 표현으로
+4. 확인하지 않고 안내하면 생길 수 있는 위험 3가지
+5. 다음 상담 전까지 상담사가 해 둘 일 목록 (체크리스트)
+
+[주의]
+- 비자 종류·체류 기간·취업 가능 시간·임금 조건 같은 숫자나 요건을 지어내지 마세요.
+- 확실하지 않은 제도명은 쓰지 말고, 확인이 필요한 항목명만 제시하세요.
+- 입력에 이미 확인된 내용은 &#x27;확인됨&#x27;으로 표시하세요.</pre>
+            </div>
+          </div>
+          <div class="dblock">
+            <h4>공식 확인 포인트</h4>
+            <ul class="official-list">
+<li><a href="https://www.hikorea.go.kr" target="_blank" rel="noopener">하이코리아</a> — 체류자격·민원안내·확인 방법</li>
+<li><a href="https://www.immigration.go.kr" target="_blank" rel="noopener">법무부 출입국·외국인정책본부</a> — 제도·정책 안내</li>
+<li><a href="https://www.work24.go.kr" target="_blank" rel="noopener">고용24</a> — 고용센터·취업 지원 정보</li>
+<li><strong>외국인종합안내센터 1345</strong> — 체류·생활 안내 전화</li>
+<li><a href="https://www.socinet.go.kr" target="_blank" rel="noopener">사회통합프로그램</a> — 사회통합프로그램 일정·신청</li>
+<li><a href="https://www.bizinfo.go.kr" target="_blank" rel="noopener">기업마당</a> — 정부·지자체 지원사업 공고</li>
+            </ul>
+            <p class="official-note">안내 전에는 반드시 하이코리아와 관할 출입국·외국인청, 고용센터의 최신 안내를 대조하고, 확인 날짜·담당자·안내 내용을 기록으로 남기세요.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="empty" id="emptyState" hidden>검색 결과가 없습니다. 다른 검색어를 입력하거나 ‘전체 10’을 선택해 보세요.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-links">
+      <a href="https://kcpi.kr/">한국커리어정책연구소 홈페이지</a>
+      <a href="https://kcpi.kr/recruit/">협력강사 등록</a>
+      <a href="mailto:kcpikorea@gmail.com">kcpikorea@gmail.com</a>
+    </div>
+    <p class="footer-note">v1 초안 · 실제 비자·체류자격 결정 전 법무부 출입국·외국인정책본부 및 하이코리아 최신 기준 확인 필수</p>
+    © 2026 한국커리어정책연구소 (Korea Career Policy Research Institute) · 대표 박미정
+  </div>
+</footer>
+
+<script>
+
+  (function () {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.pcard'));
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+    var searchInput = document.getElementById('searchInput');
+    var resultCount = document.getElementById('resultCount');
+    var emptyState = document.getElementById('emptyState');
+    var activeCat = 'all';
+
+    function cardText(card) {
+      var extra = card.getAttribute('data-tags') || '';
+      return (card.textContent + ' ' + extra).toLowerCase();
+    }
+
+    function applyFilter() {
+      var q = (searchInput.value || '').trim().toLowerCase();
+      var shown = 0;
+      cards.forEach(function (card) {
+        var okCat = activeCat === 'all' || card.getAttribute('data-cat') === activeCat;
+        var okText = !q || cardText(card).indexOf(q) !== -1;
+        var show = okCat && okText;
+        card.hidden = !show;
+        if (show) shown += 1;
+      });
+      resultCount.textContent = '프롬프트 ' + shown + '개 표시 중 (전체 ' + cards.length + '개)';
+      emptyState.hidden = shown !== 0;
+    }
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        chips.forEach(function (c) { c.classList.remove('active'); c.setAttribute('aria-pressed', 'false'); });
+        chip.classList.add('active');
+        chip.setAttribute('aria-pressed', 'true');
+        activeCat = chip.getAttribute('data-filter');
+        applyFilter();
+      });
+    });
+
+    searchInput.addEventListener('input', applyFilter);
+
+    cards.forEach(function (card) {
+      var head = card.querySelector('.pcard-head');
+      var detail = card.querySelector('.pdetail');
+      var toggle = card.querySelector('.ptoggle');
+      head.addEventListener('click', function () {
+        var open = card.classList.toggle('open');
+        detail.hidden = !open;
+        head.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.textContent = open ? '접기' : '자세히 보기';
+      });
+    });
+
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.left = '-1000px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function feedback(btn, ok) {
+      var original = btn.getAttribute('data-label') || btn.textContent;
+      btn.setAttribute('data-label', original);
+      btn.textContent = ok ? '복사됨' : '복사 실패 — 본문을 직접 선택해 주세요';
+      if (ok) btn.classList.add('copied');
+      if (btn._copyTimer) clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(function () {
+        btn.textContent = original;
+        btn.classList.remove('copied');
+      }, 1800);
+    }
+
+    var copyButtons = Array.prototype.slice.call(document.querySelectorAll('[data-copy-target]'));
+    copyButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = document.getElementById(btn.getAttribute('data-copy-target'));
+        if (!target) return;
+        var text = target.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () {
+            feedback(btn, true);
+          }).catch(function () {
+            feedback(btn, fallbackCopy(text));
+          });
+        } else {
+          feedback(btn, fallbackCopy(text));
+        }
+      });
+    });
+
+    applyFilter();
+  })();
+
+</script>
+</body>
+</html>
