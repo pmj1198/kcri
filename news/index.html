@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y1YHDW5TLQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-Y1YHDW5TLQ');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>소식 | 한국커리어정책연구소</title>
+<meta name="description" content="한국커리어정책연구소가 이민정책·유학생 정주, 진로·취업 트렌드, AI·디지털 교육 분야의 주요 기사와 연구보고서를 골라 제목·출처·날짜와 짧은 요약, 연구소의 시사점으로 정리하는 소식 코너입니다. 매주 화·금요일 저녁에 업데이트합니다." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="소식 | 한국커리어정책연구소" />
+<meta property="og:description" content="이민정책·유학생 정주, 진로·취업 트렌드, AI·디지털 교육 분야의 주요 기사와 연구보고서를 연구소의 짧은 요약과 시사점으로 정리해 소개합니다." />
+<meta property="og:url" content="https://kcpi.kr/news/" />
+<link rel="canonical" href="https://kcpi.kr/news/" />
+<meta property="og:image" content="https://kcpi.kr/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-soft: #f6f8fa;
+    --text: #18202c;
+    --text-muted: #4b5563;
+    --text-light: #6b7280;
+    --border: #e5e7eb;
+    --primary: #14284b;
+    --primary-soft: #1f3d6e;
+    --accent: #1b5c63;
+    --accent-soft: #eef5f5;
+    --gold: #8a5a19;
+    --gold-soft: #f7f3eb;
+    --radius: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    padding-bottom: calc(32px + env(safe-area-inset-bottom));
+  }
+  a { color: inherit; text-decoration: none; }
+  .container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  /* Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 60px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+    color: var(--primary);
+  }
+  .brand-logo-wrap {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 3px 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    flex-shrink: 0;
+  }
+  .brand-logo-img { height: 30px; width: auto; display: block; object-fit: contain; }
+  .brand-sub {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-light);
+    letter-spacing: 0.02em;
+  }
+  .nav-links {
+    display: none;
+    gap: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+    align-items: center;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a.nav-active { color: var(--primary); }
+  @media (min-width: 860px) {
+    .nav-links { display: flex; }
+  }
+
+  /* Mobile navigation (below 860px) */
+  .mobile-menu-btn { display: none; }
+  .mobile-quick-nav { display: none; }
+  @media (max-width: 480px) {
+    .brand-sub { display: none; }
+  }
+  @media (max-width: 859.98px) {
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--primary);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .mobile-menu-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .topbar.menu-open .mobile-menu-btn { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 4px 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      z-index: 50;
+    }
+    .topbar.menu-open .nav-links { display: flex; }
+    .nav-links a { display: block; padding: 12px 20px; border-bottom: 1px solid #eef0f3; }
+    .nav-links a:last-child { border-bottom: none; }
+    .nav-links a:active { background: var(--surface-soft); }
+    .mobile-quick-nav {
+      display: flex;
+      align-items: stretch;
+      padding: 0 4px;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+    }
+    .mobile-quick-nav a {
+      flex: 1 1 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 2px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+      color: var(--text-muted);
+      white-space: nowrap;
+      text-align: center;
+      border-bottom: 2px solid transparent;
+    }
+    .mobile-quick-nav a.active {
+      color: var(--primary);
+      font-weight: 700;
+      border-bottom-color: var(--accent);
+    }
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--surface-soft);
+    color: var(--text);
+    padding: 44px 0 40px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-badge {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.01em;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-size: clamp(25px, 4.4vw, 37px);
+    line-height: 1.28;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--primary);
+    margin-bottom: 14px;
+    max-width: 760px;
+  }
+  .hero p {
+    font-size: clamp(15px, 2vw, 16.5px);
+    color: var(--text-muted);
+    max-width: 700px;
+    margin-bottom: 0;
+  }
+
+  /* Theme tabs */
+  .view-tabs-wrap {
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+  }
+  .view-tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .view-tab {
+    appearance: none;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 15px 18px 12px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text-muted);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .view-tab:hover { color: var(--accent); }
+  .view-tab.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+  }
+  .view-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+  /* News list */
+  .news-section { padding: 28px 0 8px; }
+  .news-list { display: flex; flex-direction: column; gap: 14px; }
+  .ncard {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px 16px;
+  }
+  .ncard[hidden] { display: none; }
+  .nmeta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    margin-bottom: 8px;
+  }
+  .ncat {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 4px;
+    padding: 2px 8px;
+    line-height: 1.5;
+  }
+  .nsrc { font-size: 12.5px; color: var(--text-light); font-weight: 600; }
+  .ntitle {
+    font-size: 17.5px;
+    font-weight: 800;
+    line-height: 1.45;
+    letter-spacing: -0.02em;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+  .ntitle a:hover { color: var(--accent); }
+  .nsummary { font-size: 14.5px; color: var(--text-muted); margin-bottom: 12px; }
+  .ninsight {
+    background: var(--gold-soft);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 6px 6px 0;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+  }
+  .ninsight-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.01em;
+    margin-bottom: 2px;
+  }
+  .ninsight p { font-size: 13.5px; color: var(--text); line-height: 1.65; }
+  .nfoot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px 12px;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+  }
+  .ncite { font-size: 12.5px; color: var(--text-light); }
+  .nlink { font-size: 13px; font-weight: 700; color: var(--primary); white-space: nowrap; margin-left: auto; }
+  .nlink:hover { color: var(--accent); }
+  .news-empty {
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+    padding: 34px 20px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14.5px;
+  }
+  .news-empty[hidden] { display: none; }
+  .news-note {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-top: 18px;
+    line-height: 1.6;
+  }
+  @media (max-width: 640px) {
+    .view-tab { padding: 14px 14px 11px; font-size: 14.5px; }
+    .ncard { padding: 16px 16px 14px; }
+    .ntitle { font-size: 16px; }
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    margin-top: 44px;
+    padding: 24px 0 12px;
+    font-size: 12.5px;
+    color: var(--text-light);
+    text-align: center;
+  }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; margin-bottom: 8px; }
+  footer a:hover { color: var(--accent); }
+  .footer-note {
+    max-width: 760px;
+    margin: 0 auto 8px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+  }
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a href="https://kcpi.kr/" class="brand">
+      <span class="brand-logo-wrap">
+        <img class="brand-logo-img" src="/logo2.png" alt="KCPI 한국커리어정책연구소 로고">
+      </span>
+      <span>
+        한국커리어정책연구소
+        <span class="brand-sub">PEOPLE · OPPORTUNITY · BETTER SOCIETY</span>
+      </span>
+    </a>
+    <nav class="nav-links" id="primaryNav" aria-label="주요 메뉴">
+      <a href="/news/" class="nav-active" aria-current="page">소식</a>
+      <a href="/notes/">프롬프트북</a>
+      <a href="/recruit/">협력강사 등록</a>
+      <a href="https://kcpi.kr/">홈페이지</a>
+    </nav>
+    <button class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="primaryNav">메뉴</button>
+  </div>
+  <nav class="mobile-quick-nav" aria-label="빠른 메뉴">
+    <a href="https://kcpi.kr/">홈</a>
+    <a href="/recruit/">협력강사 등록</a>
+    <a href="/notes/">프롬프트북</a>
+    <a href="/notes/#links">유용한 사이트</a>
+    <a href="/news/" class="active" aria-current="page">소식</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">한국커리어정책연구소 · 소식</div>
+    <h1>이민정책·진로·AI 교육, 현장에 필요한 소식</h1>
+    <p>
+      국내외 주요 기사와 연구보고서 가운데 강의·상담·정책 현장에 도움이 되는 소식을 매주 화·금요일 저녁에 골라 정리합니다.
+      원문을 전재하지 않고 제목·출처·날짜와 연구소의 짧은 요약, 한 줄 시사점만 싣고 원문 링크를 함께 답니다.
+    </p>
+  </div>
+</section>
+
+<section class="view-tabs-wrap" aria-label="테마 선택">
+  <div class="container">
+    <div class="view-tabs" role="group" aria-label="테마별 소식 보기">
+      <button type="button" class="view-tab active" data-theme="all" aria-pressed="true">전체</button>
+      <button type="button" class="view-tab" data-theme="migration" aria-pressed="false">이민정책 · 유학생 정주</button>
+      <button type="button" class="view-tab" data-theme="career" aria-pressed="false">진로 · 취업 트렌드</button>
+      <button type="button" class="view-tab" data-theme="ai" aria-pressed="false">AI · 디지털 교육</button>
+    </div>
+  </div>
+</section>
+
+<main>
+<section class="news-section">
+  <div class="container">
+    <div class="news-list" id="newsList">
+
+      <article class="ncard" data-theme="migration">
+        <div class="nmeta">
+          <span class="ncat">이민정책 · 유학생 정주</span>
+          <span class="nsrc">이투데이 · 2026-12-31</span>
+        </div>
+        <h2 class="ntitle"><a href="https://www.etoday.co.kr/news/view/2666866" target="_blank" rel="noopener">[유치 넘어 정착 ①] 일본·독일·캐나다의 유학생 정주 제도 비교</a></h2>
+        <p class="nsummary">일본의 2027년 4월 육성취업제도 시행, 독일의 숙련인력 정착허가·EU 블루카드·기회카드, 캐나다 경험이민(CEC)·주정부지명(PNP) 등 주요국의 정주 전략을 비교했습니다. 정책 예측 가능성을 높이기 위한 &#x27;비자제도 사전예고제&#x27;(최소 6개월 전 공표) 도입도 제언했습니다.</p>
+        <div class="ninsight">
+          <span class="ninsight-label">연구소 시사점</span>
+          <p>유학생이 한국에 머무를지 결정하는 데에는 제도 완화만큼 예측 가능한 체류 경로와 사전 안내 체계가 핵심 변수입니다.</p>
+        </div>
+        <div class="nfoot">
+          <a class="nlink" href="https://www.etoday.co.kr/news/view/2666866" target="_blank" rel="noopener">원문 보기 ↗</a>
+        </div>
+      </article>
+
+      <article class="ncard" data-theme="migration">
+        <div class="nmeta">
+          <span class="ncat">이민정책 · 유학생 정주</span>
+          <span class="nsrc">이투데이 · 2026-12-31</span>
+        </div>
+        <h2 class="ntitle"><a href="https://www.etoday.co.kr/news/view/2666992" target="_blank" rel="noopener">[유치 넘어 정착 ②] 2026년 유학생 35만 명 시대, 체류율·취업률과 1345 대응 현황</a></h2>
+        <p class="nsummary">2026년 외국인 유학생이 35만 3,099명으로 급증한 가운데 졸업 후 체류율은 전문학사 73.6%, 학사 28.2%, 석사 28.7%, 박사 18.7%로 집계됐습니다. 2027년부터 이공계 유학생 숙련기능인력 비자 전환 경로 신설 및 TOPIK 급수별 구직기간 차등 부여가 추진됩니다.</p>
+        <div class="ninsight">
+          <span class="ninsight-label">연구소 시사점</span>
+          <p>학위·전공·한국어 능력에 따라 체류와 취업 경로가 크게 달라지므로, 입학 초기부터 단계별 진로·비자 로드맵 교육이 중요합니다.</p>
+        </div>
+        <div class="nfoot">
+          <a class="nlink" href="https://www.etoday.co.kr/news/view/2666992" target="_blank" rel="noopener">원문 보기 ↗</a>
+        </div>
+      </article>
+
+      <article class="ncard" data-theme="migration">
+        <div class="nmeta">
+          <span class="ncat">이민정책 · 유학생 정주</span>
+          <span class="nsrc">이투데이 · 2026-12-31</span>
+        </div>
+        <h2 class="ntitle"><a href="https://www.etoday.co.kr/news/view/2666930" target="_blank" rel="noopener">[유치 넘어 정착 ③] 유학생 유치·산업인력 수요 &#x27;엇박자&#x27;</a></h2>
+        <p class="nsummary">대학의 비인기 전공 충원 수요와 기업의 이공계 인력 선호 사이 괴리가 크고, 부처별 역할 분산(교육부·법무부·고용노동부·산업통상부·지자체)으로 컨트롤타워가 부재하다는 지적이 나왔습니다. 선발·교육의 질과 중소기업 채용·비자 절차 지원이 함께 뒷받침되어야 한다는 전문가 의견을 전했습니다.</p>
+        <div class="ninsight">
+          <span class="ninsight-label">연구소 시사점</span>
+          <p>모든 유학생을 지역 인력난 해소 수단으로만 보기보다, 잔류·취업·귀국 등 진로별 경로 설계와 비자 정보 접근성 개선이 우선입니다.</p>
+        </div>
+        <div class="nfoot">
+          <a class="nlink" href="https://www.etoday.co.kr/news/view/2666930" target="_blank" rel="noopener">원문 보기 ↗</a>
+        </div>
+      </article>
+
+      <article class="ncard" data-theme="migration">
+        <div class="nmeta">
+          <span class="ncat">이민정책 · 유학생 정주</span>
+          <span class="nsrc">산업연구원(KIET) 수시연구보고서 · 2026-06-16</span>
+        </div>
+        <h2 class="ntitle"><a href="https://www.kiet.re.kr/research/redataView?redata_no=164" target="_blank" rel="noopener">외국인 유학생의 지역경제 영향과 지역인재로의 정착·활용 방안</a></h2>
+        <p class="nsummary">유학생 사례조사(N=76)에서 국내 잔류 의향은 66%였고, 체류 사유 1위는 &#x27;살기 좋고 안전한 환경&#x27;(58%)으로 나타났습니다. 기업 인사담당자 81.1%가 생산성 핵심으로 한국어를 꼽으며 &#x27;유치–교육–취업–정주&#x27; 전 주기 연계와 일학습병행제 도입을 제언했습니다.</p>
+        <div class="ninsight">
+          <span class="ninsight-label">연구소 시사점</span>
+          <p>지역 정주 정책과 대학 진로·취업 교육은 비자 안내를 넘어 한국어·전공 연계 실습까지 함께 설계해야 실질적인 정착으로 이어집니다.</p>
+        </div>
+        <div class="nfoot">
+          <span class="ncite">서성민·김준호(2026), 연구자료 2026-05</span>
+          <a class="nlink" href="https://www.kiet.re.kr/research/redataView?redata_no=164" target="_blank" rel="noopener">원문 보기 ↗</a>
+        </div>
+      </article>
+
+    </div>
+    <p class="news-empty" id="newsEmpty" hidden>매주 화·금요일 저녁에 새 소식이 업데이트됩니다.</p>
+    <p class="news-note">각 글의 요약과 연구소 시사점은 한국커리어정책연구소의 해설이며, 원문의 저작권은 각 언론사·기관에 있습니다.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-links">
+      <a href="https://kcpi.kr/">한국커리어정책연구소 홈페이지</a>
+      <a href="https://kcpi.kr/recruit/">협력강사 등록</a>
+      <a href="https://kcpi.kr/notes/">프롬프트북</a>
+      <a href="mailto:kcpikorea@gmail.com">kcpikorea@gmail.com</a>
+    </div>
+    <p class="footer-note">본문과 사진은 전재하지 않으며, 제목·출처·날짜·원문 링크와 연구소의 요약·시사점만 게시합니다.</p>
+    © 2026 한국커리어정책연구소 (Korea Career Policy Research Institute) · 대표 박미정
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.view-tab[data-theme]'));
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.ncard'));
+    var empty = document.getElementById('newsEmpty');
+    if (!tabs.length) return;
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        tabs.forEach(function (t) {
+          t.classList.remove('active');
+          t.setAttribute('aria-pressed', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-pressed', 'true');
+        var theme = tab.getAttribute('data-theme');
+        var shown = 0;
+        cards.forEach(function (card) {
+          var match = theme === 'all' || card.getAttribute('data-theme') === theme;
+          card.hidden = !match;
+          if (match) shown++;
+        });
+        if (empty) empty.hidden = shown !== 0;
+      });
+    });
+  })();
+</script>
+
+<script>
+  (function () {
+    var topbar = document.querySelector('.topbar');
+    if (!topbar) return;
+    var menuBtn = topbar.querySelector('.mobile-menu-btn');
+    var nav = topbar.querySelector('.nav-links');
+    if (!menuBtn || !nav) return;
+    function setMenuOpen(open) {
+      topbar.classList.toggle('menu-open', open);
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.textContent = open ? '닫기' : '메뉴';
+    }
+    menuBtn.addEventListener('click', function () {
+      setMenuOpen(!topbar.classList.contains('menu-open'));
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('a')) setMenuOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && topbar.classList.contains('menu-open')) {
+        setMenuOpen(false);
+        menuBtn.focus();
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>
