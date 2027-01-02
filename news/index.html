@@ -170,7 +170,7 @@
       border-top: 1px solid var(--border);
     }
     .mobile-quick-nav a {
-      flex: 1 1 0;
+      flex: 1 1 auto;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -232,7 +232,10 @@
     gap: 4px;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
+  .view-tabs::-webkit-scrollbar { display: none; }
   .view-tab {
     appearance: none;
     background: none;
