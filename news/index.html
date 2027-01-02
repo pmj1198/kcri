@@ -344,7 +344,13 @@
     line-height: 1.6;
   }
   @media (max-width: 640px) {
-    .view-tab { padding: 14px 14px 11px; font-size: 14.5px; }
+    .view-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 4px;
+      overflow-x: visible;
+    }
+    .view-tab { padding: 11px 6px 9px; font-size: 13.5px; text-align: center; }
     .ncard { padding: 16px 16px 14px; }
     .ntitle { font-size: 16px; }
   }
